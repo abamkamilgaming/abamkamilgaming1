@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edl
 FOOT = sys.argv[1]
 OUT = os.path.join(edl.ROOT, "assets", "clips"); os.makedirs(OUT, exist_ok=True)
-ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30", "-g", "15",
+ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "60", "-g", "30",
        "-movflags", "+faststart", "-an"]
 CROP = {}
 PAD = 0.5   # tail handle for zoom/transition overlap
@@ -26,7 +26,7 @@ slots, t0, t1 = edl.everyone_cuts(peaks)
 def cut_ev(args):
     k, p, (a, c) = args
     d = c - a
-    nf = round((c - slots[0][0]) * 30) - round((a - slots[0][0]) * 30)
+    nf = round((c - slots[0][0]) * 60) - round((a - slots[0][0]) * 60)
     out = os.path.join(OUT, f"ev_{k:02d}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{p - d / 2:.3f}", "-i",
                     os.path.join(FOOT, "Content/Everyone"), "-frames:v", str(nf),
@@ -35,7 +35,7 @@ def cut_ev(args):
 
 def cut_group():
     src = os.path.join(FOOT, edl.GROUP_SRC)
-    fc = "".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1,fps=30[v{i}];" for i, (a, b, _) in enumerate(edl.GROUP_SEGS))
+    fc = "".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1,fps=60[v{i}];" for i, (a, b, _) in enumerate(edl.GROUP_SEGS))
     fc += "".join(f"[v{i}]" for i in range(len(edl.GROUP_SEGS))) + f"concat=n={len(edl.GROUP_SEGS)}:v=1:a=0[o]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", fc, "-map", "[o]"] + ENC + [os.path.join(OUT, "group.mp4")], check=True, stdin=subprocess.DEVNULL)
     return "group"
