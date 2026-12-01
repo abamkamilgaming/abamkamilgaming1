@@ -20,8 +20,8 @@ BASE = {"preset": "vintage-wash", "intensity": 0.55,
         "details": {"vignette": 0.14, "grain": 0.1, "grainSize": 0.2, "grainRoughness": 0.6}}
 TWEAK = {   # per-shot lighting (exposure / highlights)
     "everyone": {"exposure": -0.1, "highlights": -0.42, "whites": -0.2},
-    "chant": {"exposure": 0.02, "highlights": -0.4, "shadows": 0.14}, "siap": {"exposure": 0.02, "highlights": -0.4, "shadows": 0.14},
-    "hook": {"exposure": -0.06, "highlights": -0.38},
+    "group": {"exposure": 0.02, "highlights": -0.4, "shadows": 0.14},
+    "hook": {"exposure": -0.04, "highlights": -0.36},
 }
 def grade(sid):
     g = json.loads(json.dumps(BASE)); g["adjust"].update(TWEAK.get(sid, {})); return g
@@ -52,19 +52,17 @@ for i, (s, e, words, gold) in enumerate(LYR):
              f'<div class="lyr-in">{spans}</div></div>')
 lyr_html = "\n".join(P); P.clear()
 
-siap, chant = SHOTS[-2], SHOTS[-1]
-QUOTES = [
-    (siap["start"], chant["start"], "“Ok, siap?”", "", ""),
-    (chant["start"], chant["start"] + 4.15, "“Assalamualaikum warahmatullahi wabarakatuh.”", "", "PERMATA HATI TAHUN 6"),
-    (chant["start"] + 4.2, END_START, "“Terima kasih, cikgu!”", "big", "PERMATA HATI TAHUN 6"),
-]
+QUOTES, _t = [], edl.T_SIAP
+for k, (a, b, txt) in enumerate(edl.GROUP_SEGS):
+    QUOTES.append((_t, _t + (b - a), txt, "big" if k else "", "PERMATA HATI TAHUN 6" if k else ""))
+    _t += b - a
 for i, (s, e, txt, cls, who) in enumerate(QUOTES):
     w = f'<div class="qt-who">— {who}</div>' if who else ""
     P.append(f'      <div id="qt-{i}" class="clip qt" data-start="{f(s)}" data-duration="{f(e - s)}" data-track-index="7">'
              f'<div class="qt-in"><div class="qt-txt {cls}">{html.escape(txt)}</div>{w}</div></div>')
 qt_html = "\n".join(P); P.clear()
 
-LEAKS = [("leak-a", 1.55, 2.2), ("leak-b", END_START - 0.8, 2.4)]
+LEAKS = [("leak-a", 1.55, 2.2), ("leak-b", END_START - 0.5, 1.8)]
 for cid, s, d in LEAKS:
     P.append(f'      <div id="{cid}" class="clip leak" data-layout-allow-overflow data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" '
              f'data-start="{f(s)}" data-duration="{f(d)}" data-width="1080" data-height="1920" data-track-index="9"></div>')
@@ -84,7 +82,7 @@ ev_shot = next(s for s in SHOTS if s["id"] == "everyone")
 bars = [t for t in edl.BEATS if EV["t0"] - 0.01 <= t <= EV["t1"]][::4]
 T = {"total": TOTAL, "shots": SHOTS, "end_start": END_START, "hook_end": edl.T_STORY0, "hook_sub": 0.85,
      "title": [edl.T_STORY0, 6.6], "ev": {"t0": EV["t0"], "t1": EV["t1"], "slots": EV["slots"], "bars": bars},
-     "flashes": [[edl.T_STORY0, 0.25, 0.5], [edl.T_EV0, 0.55, 0.35], [edl.T_EV1, 0.3, 0.4], [END_START, 0.45, 0.6]]}
+     "flashes": [[edl.T_STORY0, 0.25, 0.5], [edl.T_EV0, 0.55, 0.35], [edl.T_EV1, 0.3, 0.4], [END_START, 0.45, 0.6]] + [[edl.T_SIAP + sum(b - a for a, b, _ in edl.GROUP_SEGS[:k]), 0.22, 0.3] for k in (1, 2)]}
 
 page = open(os.path.join(ROOT, "build", "template.html")).read()
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{SHOTS}}": shots_html, "{{LYRICS}}": lyr_html, "{{QUOTES}}": qt_html,

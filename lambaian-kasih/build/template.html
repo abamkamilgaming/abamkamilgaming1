@@ -76,11 +76,11 @@
         margin-bottom: 10px; text-shadow: 0 2px 10px #000; }
 
       /* spoken quotes (crowd / teacher) — reference style: upright serif in quotation marks */
-      .qt { position: absolute; left: 0; right: 0; top: 1250px; height: 320px; z-index: 82; text-align: center; }
+      .qt { position: absolute; left: 0; right: 0; top: 350px; height: 320px; z-index: 82; text-align: center; }
       .qt-in { position: absolute; left: 100px; right: 130px; top: 0; }
       .qt-txt { font-family: var(--quote); font-weight: 500; font-size: 62px; line-height: 1.2; color: var(--ink);
         text-shadow: 0 3px 20px rgba(0,0,0,0.9); }
-      .qt-txt.big { font-size: 96px; font-weight: 700; color: var(--gold); }
+      .qt-txt.big { font-size: 92px; font-weight: 700; color: var(--gold); }
       .qt-who { font-family: var(--sans); font-weight: 600; font-size: 26px; letter-spacing: 0.34em; color: var(--gold);
         margin-top: 18px; text-shadow: 0 2px 10px #000; }
 
@@ -184,9 +184,9 @@
           });
         } else if (s.id === "hook") {
           tl.fromTo(el, { scale: 1.16 }, { scale: 1.04, duration: d, ease: "power1.out" }, s.start);
-        } else if (s.id === "chant" || s.id === "siap") {
-          tl.fromTo(el, { scale: 1.0 }, { scale: s.id === "chant" ? 1.12 : 1.04, duration: d, ease: "sine.inOut" }, s.start);
-          tl.set(el, { transformOrigin: "50% 30%" }, s.start);
+        } else if (s.id === "group") {
+          // everyone must stay in frame: ease out of a slight push to the full frame, then hold
+          tl.fromTo(el, { scale: 1.05 }, { scale: 1.0, duration: 1.2, ease: "power2.out" }, s.start);
         } else {
           const dir = i % 2 ? 1 : -1;
           tl.fromTo(el, { scale: 1.1, x: -14 * dir }, { scale: 1.02, x: 14 * dir, duration: d, ease: "none" }, s.start);

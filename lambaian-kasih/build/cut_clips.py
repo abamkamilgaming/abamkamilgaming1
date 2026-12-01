@@ -8,7 +8,7 @@ FOOT = sys.argv[1]
 OUT = os.path.join(edl.ROOT, "assets", "clips"); os.makedirs(OUT, exist_ok=True)
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30", "-g", "15",
        "-movflags", "+faststart", "-an"]
-CROP = {"siap": "crop=1440:2560:360:1250", "chant": "crop=1440:2560:360:1250"}   # tighter on the group
+CROP = {}
 PAD = 0.5   # tail handle for zoom/transition overlap
 
 def cut(s):
@@ -18,8 +18,9 @@ def cut(s):
                     "-t", str(s["dur"] + PAD), "-vf", vf] + ENC + [out], check=True, stdin=subprocess.DEVNULL)
     return s["id"]
 
-BAD = {231.0, 259.0, 292.9, 357.1}           # handover hidden / student too far from camera
-peaks = [p for p in json.load(open(os.path.join(edl.ROOT, "build", "ev_peaks.json"))) if p not in BAD]
+# one hand-checked moment per student: standing still with the teacher, holding the gift
+peaks = json.load(open(os.path.join(edl.ROOT, "build", "ev_pose.json")))
+EV_CROP = "crop=1104:1960:792:520,"   # zoom on the handover spot
 slots, t0, t1 = edl.everyone_cuts(peaks)
 
 def cut_ev(args):
@@ -27,17 +28,28 @@ def cut_ev(args):
     d = c - a
     nf = round((c - slots[0][0]) * 30) - round((a - slots[0][0]) * 30)
     out = os.path.join(OUT, f"ev_{k:02d}.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{p - max(0.12, d * 0.55):.3f}", "-i",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{p - d / 2:.3f}", "-i",
                     os.path.join(FOOT, "Content/Everyone"), "-frames:v", str(nf),
-                    "-vf", "scale=1080:1920:flags=lanczos,setsar=1"] + ENC + [out], check=True, stdin=subprocess.DEVNULL)
+                    "-vf", EV_CROP + "scale=1080:1920:flags=lanczos,setsar=1"] + ENC + [out], check=True, stdin=subprocess.DEVNULL)
     return out
+
+def cut_group():
+    src = os.path.join(FOOT, edl.GROUP_SRC)
+    fc = "".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1,fps=30[v{i}];" for i, (a, b, _) in enumerate(edl.GROUP_SEGS))
+    fc += "".join(f"[v{i}]" for i in range(len(edl.GROUP_SEGS))) + f"concat=n={len(edl.GROUP_SEGS)}:v=1:a=0[o]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", fc, "-map", "[o]"] + ENC + [os.path.join(OUT, "group.mp4")], check=True, stdin=subprocess.DEVNULL)
+    return "group"
 
 if __name__ == "__main__":
     only = [a.split("=")[1] for a in sys.argv if a.startswith("--only=")]
     shots = [s for s in edl.timeline() if s["src"] and (not only or s["id"] in only[0].split(","))] if "--ev-only" not in sys.argv else []
-    if only: [print("cut", r) for r in map(cut, shots)]; sys.exit(0)
+    if only:
+        [print("cut", r) for r in map(cut, shots)]
+        if "group" in only[0]: print("cut", cut_group())
+        sys.exit(0)
     with ThreadPoolExecutor(4) as ex:
         for r in ex.map(cut, shots): print("cut", r, flush=True)
+        if "--ev-only" not in sys.argv: print("cut", cut_group())
         parts = list(ex.map(cut_ev, [(k, p, sl) for k, (p, sl) in enumerate(zip(peaks, slots))]))
     lst = os.path.join(OUT, "ev_list.txt")
     open(lst, "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))

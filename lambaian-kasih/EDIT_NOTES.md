@@ -8,14 +8,13 @@
 
 | Time | Section | Footage | Text / audio |
 |---|---|---|---|
-| 0.00–2.39 | **HOOK** | 143615 @22.4s (student shows the photo frame) | "TAHUN 6 · 2026 / *Enam tahun.* / Satu **lambaian** terakhir." (visible from frame 0 = thumbnail) + light leak |
+| 0.00–2.39 | **HOOK** | 131323 @12.6s (long table full of students, so no single student is featured) | "TAHUN 6 · 2026 / *Enam tahun.* / Satu **lambaian** terakhir." (visible from frame 0 = thumbnail) + light leak |
 | 2.39–6.6 | Title | s01–s02 | "Lambaian Kasih · PERMATA HATI TAHUN 6 · 2026 · SK Bunut Payong" |
 | 2.39–28.3 | Story (cut every 4 beats) | hall, food, students waving/smiling, eating together, guests, teachers serving food, cake, photo frames, gift handover | lyrics: *Ada senang, ada sedih bersama / Terukir di dinding hati selamanya / Teman sejati tak pernah bertanya / Menghulurkan tangan tanpa diminta* |
-| 28.3–43.26 | **EVERYONE fast cut** | 46 students, one per beat (some half-beats), auto-detected from the 7.4-minute clip | viewfinder frame + "SETIAP PERMATA HATI"; lyrics *Apa yang bisa lebih berharga / Persahabatan seperti emas / Bersinar selamanya* |
-| 43.26–45.0 | Students leaving | 143615 @0.3s | *Percaya, bersama semua bisa* |
-| 45.0–46.15 | "Ok, siap?" | 143516 (group photo) | **song ducked to 17%**, original voice |
-| 46.15–53.7 | **Crowd chant** | 143549 (group photo, 1.33× crop) | "Assalamualaikum warahmatullahi wabarakatuh." → "**Terima kasih, cikgu!**", song stays ducked so the voices aren't buried |
-| 53.7–61.16 | End card | poster in a polaroid + blurred group background | "Langkahmu bermula di sini, kejayaanmu menanti di sana." / *Terima kasih, cikgu.* / song back to full → fade to black |
+| 28.3–43.26 | **EVERYONE fast cut** | 51 students, one per beat (some half-beats). Each shows the moment the student **stands still with the teacher holding the gift** (hand-picked, list in `build/ev_pose.json`), zoomed on the handover spot | viewfinder frame + "SETIAP PERMATA HATI"; lyrics *Apa yang bisa lebih berharga / Persahabatan seperti emas / Bersinar selamanya* |
+| 43.26–45.0 | Student shows the photo frame | 143615 @22.4s (moved here from the hook) | *Percaya, bersama semua bisa* |
+| 45.0–52.95 | **Crowd chant** | 143516 group photo, **full frame, everyone fits** | "Ok, siap?" → "**Selamat tinggal SKBP!**" → "**Terima kasih, cikgu!**" (pauses between the shouts trimmed), **song ducked to 17%**, text above the group |
+| 52.95–61.16 | End card | poster in a polaroid + blurred group background | "Langkahmu bermula di sini, kejayaanmu menanti di sana." / *Terima kasih, cikgu.* / song back to full → fade to black |
 
 ## What was done
 - Transcribed all clips (Whisper medium, ms). The song was transcribed and its lyrics checked against the subtitles in the reference video.
@@ -28,8 +27,7 @@
 
 ## Please check
 1. The lyric **"Percaya, bersama semua bisa"** (43.5 s) comes from the transcription only. It did not appear in the reference video. Correct it if it's wrong.
-2. The crowd chant: "Assalamualaikum warahmatullahi wabarakatuh. Terima kasih cikgu!" (from Whisper).
-3. Approve → final render: `npx hyperframes render -q delivery -o renders/final.mp4`
+2. Approve → final render: `npx hyperframes render -q delivery -o renders/final.mp4`
 
 ## Rebuild
 ```

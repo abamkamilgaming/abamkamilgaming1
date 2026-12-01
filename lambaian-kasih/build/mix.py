@@ -10,16 +10,14 @@ LOW = 0.17
 FO0, FO1 = 59.6, edl.SONG_DUR
 vol = (f"if(lt(t,{D0}),1,if(lt(t,{D0+0.3}),1-(1-{LOW})*(t-{D0})/0.3,if(lt(t,{D1}),{LOW},"
        f"if(lt(t,{D1+0.5}),{LOW}+(1-{LOW})*(t-{D1})/0.5,if(lt(t,{FO0}),1,max(0,1-(t-{FO0})/{FO1-FO0}))))))")
-siap = edl.timeline()[-2]; chant = edl.timeline()[-1]
-fc = (f"[0:a]aresample=48000,volume='{vol}':eval=frame[m];"
-      f"[1:a]atrim={siap['inp']}:{siap['inp']+siap['dur']},asetpts=PTS-STARTPTS,highpass=f=120,afade=t=out:st={siap['dur']-0.08}:d=0.08,"
-      f"volume=4.5,adelay={int(siap['start']*1000)}:all=1[a1];"
-      f"[2:a]atrim={chant['inp']}:{chant['inp']+chant['dur']},asetpts=PTS-STARTPTS,highpass=f=120,"
-      f"acompressor=threshold=0.1:ratio=4:attack=10:release=200,volume=3.6,afade=t=in:d=0.05,"
-      f"afade=t=out:st={chant['dur']-0.3}:d=0.3,adelay={int(chant['start']*1000)}:all=1[a2];"
-      f"[m][a1][a2]amix=inputs=3:normalize=0:duration=first,atrim=0:{edl.SONG_DUR},"
-      f"loudnorm=I=-14:TP=-1.5:LRA=11[o]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", song, "-i", os.path.join(foot, siap["src"]),
-                "-i", os.path.join(foot, chant["src"]), "-filter_complex", fc, "-map", "[o]", "-ar", "48000",
-                "-ac", "2", out], check=True)
+src = os.path.join(foot, edl.GROUP_SRC)
+segs = "".join(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.05}:d=0.05[s{i}];"
+               for i, (a, b, _) in enumerate(edl.GROUP_SEGS))
+cat = "".join(f"[s{i}]" for i in range(len(edl.GROUP_SEGS))) + f"concat=n={len(edl.GROUP_SEGS)}:v=0:a=1,"
+fc = (f"[0:a]aresample=48000,volume='{vol}':eval=frame[m];" + segs + cat +
+      f"highpass=f=120,acompressor=threshold=0.1:ratio=4:attack=10:release=200,volume=3.6,"
+      f"afade=t=out:st={edl.GROUP_LEN-0.3}:d=0.3,adelay={int(edl.T_SIAP*1000)}:all=1[sp];"
+      f"[m][sp]amix=inputs=2:normalize=0:duration=first,atrim=0:{edl.SONG_DUR},loudnorm=I=-14:TP=-1.5:LRA=11[o]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", song, "-i", src, "-filter_complex", fc, "-map", "[o]",
+                "-ar", "48000", "-ac", "2", out], check=True)
 print("wrote", out)
