@@ -1,38 +1,38 @@
 # Lambaian Kasih — Permata Hati Tahun 6 · SK Bunut Payong 2026
 
 **Status:** PREVIEW only. The final render has not been made yet; waiting for approval.
-**Format:** 1080×1920 (9:16 TikTok), 30 fps, **61.16 s** (matches the length of the "Teman Sejati" song)
+**Format:** 1080×1920 (9:16 TikTok), 30 fps, **87.0 s**. Song: "Teman Sejati - Nidji" (full recording, aligned +0.583 s to the old start), ends right after "Terukir menjadi memori indah".
 **Style:** follows "Rujukan video": italic serif lyrics in the lower third, quotes in quotation marks, warm film grade, polaroid ending.
 
 ## Timeline
 
 | Time | Section | Footage | Text / audio |
 |---|---|---|---|
-| 0.00–2.39 | **HOOK** | 131323 @12.6s (long table full of students, so no single student is featured) | "TAHUN 6 · 2026 / *Enam tahun.* / Satu **lambaian** terakhir." (visible from frame 0 = thumbnail) + light leak |
-| 2.39–6.6 | Title | s01–s02 | "Lambaian Kasih · PERMATA HATI TAHUN 6 · 2026 · SK Bunut Payong" |
-| 2.39–28.3 | Story (cut every 4 beats) | hall, food, students waving/smiling, eating together, guests, teachers serving food, cake, photo frames, gift handover | lyrics: *Ada senang, ada sedih bersama / Terukir di dinding hati selamanya / Teman sejati tak pernah bertanya / Menghulurkan tangan tanpa diminta* |
-| 28.3–43.26 | **EVERYONE fast cut** | 51 students, one per beat (some half-beats). Each shows the moment the student **stands still with the teacher holding the gift** (hand-picked, list in `build/ev_pose.json`), zoomed on the handover spot | viewfinder frame + "SETIAP PERMATA HATI"; lyrics *Apa yang bisa lebih berharga / Persahabatan seperti emas / Bersinar selamanya* |
-| 43.26–45.0 | Student shows the photo frame | 143615 @22.4s (moved here from the hook) | *Percaya, bersama semua bisa* |
-| 45.0–52.95 | **Crowd chant** | 143516 group photo, **full frame, everyone fits** | "Ok, siap?" → "**Selamat tinggal SKBP!**" → "**Terima kasih, cikgu!**" (pauses between the shouts trimmed), **song ducked to 17%**, text above the group |
-| 52.95–61.16 | End card | poster in a polaroid + blurred group background | "Langkahmu bermula di sini, kejayaanmu menanti di sana." / *Terima kasih, cikgu.* / song back to full → fade to black |
+| 0.00–2.39 | **HOOK** | 131323 @12.6s (long table full of students, no single student featured) | "TAHUN 6 · 2026 / *Enam tahun.* / Satu **lambaian** terakhir." (frame 0 = thumbnail) |
+| 2.39–28.3 | Title + story (cut every 4 beats) | hall, food, students, guests, teachers serving food, cake, photo frames, gift handover | *Ada senang, ada sedih bersama / Terukir di dinding hati selamanya / Teman sejati tak pernah bertanya / Menghulurkan tangan tanpa diminta* |
+| 28.3–55.03 | **EVERYONE** | 51 students, 1–2 beats each (0.4–0.8 s), each **standing still with the teacher holding the gift** (`build/ev_pose.json`) | *Apa lagi yang lebih bermakna / Persahabatan begitu berharga / Percaya, bersama semua bisa* ×2 |
+| 55.03–57.07 | Photo frame | 143615 @22.4s | — |
+| 57.07–64.97 | **Crowd chant** | 143516 full frame (everyone fits) | "Ok, siap?" → "**Selamat tinggal SKBP!**" → "**Terima kasih, cikgu!**", song ducked to 17% |
+| 64.97–77.76 | Leaving with gifts | 143615 @0, 5, 9.3, 16, 36.6, 39.4, 43.2, 30 (the hall empties) | *Ada senang, ada sedih bersama* (verse 2) |
+| 77.76–87.0 | End card | poster polaroid | lyric ***Terukir menjadi memori indah.*** → *Terima kasih, cikgu.* → fade to black |
 
 ## What was done
 - Transcribed all clips (Whisper medium, ms). The song was transcribed and its lyrics checked against the subtitles in the reference video.
 - Awkward pauses / repetition: only the best moment of each clip is used (around 1.6 s per shot). Clips repeating the same food table (130747, 131442, 131506) and the static clips (131534, 131933, 132003, 132055, 132258) were dropped.
-- "Everyone": motion detection found 50 moments of students passing the camera. 4 were dropped (student too far away or blocked), leaving 46.
+- "Everyone": the handover moment for 51 students was picked by hand from the whole 7.4-minute clip and checked frame by frame.
 - Colour grade: HyperFrames "Film Memory" (vintage-wash 0.55) + highlight recovery (strong daylight / white floor), +warm, vignette 0.14, fine grain. Lighting tuned per shot (Everyone & group photo: highlights −0.4).
 - Motion: slow push-in/drift on each shot, beat punch on the fast cuts, warm flashes at section changes, organic light leak (hook→title, chant→end card), lyrics appear word by word following the singing.
 - SFX: whoosh + sparkle (title), riser → soft impact (into Everyone), whoosh (leaving), chime + sparkle (end card).
 - Mix: −14 LUFS, chant ≈ 6 dB above the ducked song.
 
 ## Please check
-1. The lyric **"Percaya, bersama semua bisa"** (43.5 s) comes from the transcription only. It did not appear in the reference video. Correct it if it's wrong.
+1. Verse 1 lyrics (28–55 s) follow the transcription of this recording (*Apa lagi yang lebih bermakna / Persahabatan begitu berharga / Percaya, bersama semua bisa*), not the reference video.
 2. Approve → final render: `npx hyperframes render -q delivery -o renders/final.mp4`
 
 ## Rebuild
 ```
 python3 build/cut_clips.py "<Drive>/Footage"            # 1080x1920 clips + Everyone montage
-python3 build/mix.py <song.wav> "<Drive>/Footage"        # song + speech + ducking
+python3 build/mix.py <aligned Teman Sejati - Nidji.wav> "<Drive>/Footage"        # song + speech + ducking
 python3 build/gen.py                                     # index.html
 npm run check && npx hyperframes preview --background
 ```

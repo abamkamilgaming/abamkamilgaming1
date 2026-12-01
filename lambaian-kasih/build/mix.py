@@ -5,9 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edl
 song, foot = sys.argv[1], sys.argv[2]
 out = os.path.join(edl.ROOT, "assets", "audio", "soundtrack.wav")
-D0, D1 = edl.T_SIAP - 0.25, edl.T_END - 0.1      # duck window
+D0, D1 = edl.T_SIAP - 0.25, edl.T_GRP_END - 0.1  # duck window
 LOW = 0.17
-FO0, FO1 = 59.6, edl.SONG_DUR
+FO0, FO1 = edl.SONG_DUR - 1.4, edl.SONG_DUR
 vol = (f"if(lt(t,{D0}),1,if(lt(t,{D0+0.3}),1-(1-{LOW})*(t-{D0})/0.3,if(lt(t,{D1}),{LOW},"
        f"if(lt(t,{D1+0.5}),{LOW}+(1-{LOW})*(t-{D1})/0.5,if(lt(t,{FO0}),1,max(0,1-(t-{FO0})/{FO1-FO0}))))))")
 src = os.path.join(foot, edl.GROUP_SRC)

@@ -41,14 +41,19 @@ LYR = [  # (start, end, [(word, offset)], gold words)
     (7.85, 14.3, [("Terukir", .09), ("di", 2.59), ("dinding", 3.03), ("hati", 3.75), ("selamanya", 4.65)], {"hati"}),
     (14.45, 20.7, [("Teman", .09), ("sejati", 1.63), ("tak", 2.83), ("pernah", 3.57), ("bertanya", 4.43)], {"sejati"}),
     (20.8, 28.1, [("Menghulurkan", .08), ("tangan", 3.46), ("tanpa", 4.96), ("diminta", 6.28)], {"tangan"}),
-    (28.2, 34.55, [("Apa", .08), ("yang", 1.64), ("bisa", 2.44), ("lebih", 2.86), ("berharga", 3.74)], {"berharga"}),
-    (34.65, 38.3, [("Persahabatan", .11), ("seperti", 2.5), ("emas", 3.0)], {"emas"}),
-    (38.35, 43.4, [("Bersinar", .05), ("selamanya", 1.5)], {"selamanya"}),
-    (43.55, 44.98, [("Percaya,", .08), ("bersama", .45), ("semua", .7), ("bisa", .9)], set()),
+    # verse 1 as actually sung in "Teman Sejati - Nidji" (transcribed twice)
+    (28.2, 34.55, [("Apa", .08), ("lagi", 1.6), ("yang", 2.45), ("lebih", 2.88), ("bermakna", 3.73)], {"bermakna"}),
+    (34.65, 42.15, [("Persahabatan", .1), ("begitu", 2.5), ("berharga", 3.73)], {"berharga"}),
+    (42.3, 48.35, [("Percaya,", .1), ("bersama", 1.46), ("semua", 4.16), ("bisa", 5.6)], {"bersama"}),
+    (48.45, 54.9, [("Percaya,", .13), ("bersama", 2.11), ("semua", 3.75), ("bisa", 5.51)], {"bisa"}),
+    # verse 2 over the leaving montage
+    (72.75, 77.65, [("Ada", .09), ("senang,", 1.49), ("ada", 2.89), ("sedih", 3.73), ("bersama", 4.63)], {"bersama"}),
 ]
-for i, (s, e, words, gold) in enumerate(LYR):
+END_LYR = (79.45, 86.2, [("Terukir", .05), ("menjadi", 2.4), ("memori", 3.45), ("indah.", 4.7)], {"memori", "indah."})
+T_THANKS = 84.55
+for i, (s, e, words, gold) in enumerate(LYR + [END_LYR]):
     spans = "".join(f'<span class="lw{" g" if w.strip(",.") in gold else ""}" data-at="{o}">{html.escape(w)}</span>' for w, o in words)
-    P.append(f'      <div id="lyr-{i}" class="clip lyr" data-start="{f(s)}" data-duration="{f(e - s)}" data-track-index="6">'
+    P.append(f'      <div id="lyr-{i}" class="clip lyr{" endlyr" if i == len(LYR) else ""}" data-start="{f(s)}" data-duration="{f(e - s)}" data-track-index="6">'
              f'<div class="lyr-in">{spans}</div></div>')
 lyr_html = "\n".join(P); P.clear()
 
@@ -71,7 +76,7 @@ leak_html = "\n".join(P); P.clear()
 SFX_DUR = {"impact-bass-1": 2.12, "whoosh": 0.57, "whoosh-short": 0.57, "riser": 10.03, "sparkle": 1.8, "chime": 2.5}
 SFX = [("whoosh", 2.25, 0.22, 0), ("sparkle", 2.45, 0.28, 0), ("riser", edl.T_EV0 - 1.6, 0.26, 1.4),
        ("impact-bass-1", edl.T_EV0 - 0.02, 0.32, 0), ("whoosh-short", edl.T_EV1 - 0.1, 0.22, 0),
-       ("chime", END_START + 0.05, 0.3, 0), ("sparkle", END_START + 2.4, 0.2, 0)]
+       ("chime", END_START + 0.05, 0.3, 0), ("sparkle", T_THANKS, 0.2, 0)]
 for i, (n, s, v, ms) in enumerate(SFX):
     d = min(SFX_DUR[n] - ms, TOTAL - s)
     P.append(f'      <audio id="sfx-{i}" class="clip" src="assets/sfx/{n}.mp3" data-start="{f(s)}" data-duration="{f(d)}" '
@@ -80,7 +85,7 @@ sfx_html = "\n".join(P); P.clear()
 
 ev_shot = next(s for s in SHOTS if s["id"] == "everyone")
 bars = [t for t in edl.BEATS if EV["t0"] - 0.01 <= t <= EV["t1"]][::4]
-T = {"total": TOTAL, "shots": SHOTS, "end_start": END_START, "hook_end": edl.T_STORY0, "hook_sub": 0.85,
+T = {"total": TOTAL, "shots": SHOTS, "end_start": END_START, "thanks": T_THANKS, "hook_end": edl.T_STORY0, "hook_sub": 0.85,
      "title": [edl.T_STORY0, 6.6], "ev": {"t0": EV["t0"], "t1": EV["t1"], "slots": EV["slots"], "bars": bars},
      "flashes": [[edl.T_STORY0, 0.25, 0.5], [edl.T_EV0, 0.55, 0.35], [edl.T_EV1, 0.3, 0.4], [END_START, 0.45, 0.6]] + [[edl.T_SIAP + sum(b - a for a, b, _ in edl.GROUP_SEGS[:k]), 0.22, 0.3] for k in (1, 2)]}
 
