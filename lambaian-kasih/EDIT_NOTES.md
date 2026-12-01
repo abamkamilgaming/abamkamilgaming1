@@ -46,3 +46,10 @@ ffmpeg -i renders/master_60fps.mp4 $X -x265-params pass=1:stats=x265.log -an -f 
 ffmpeg -i renders/master_60fps.mp4 $X -x265-params pass=2:stats=x265.log:vbv-maxrate=13000:vbv-bufsize=22000 \
   -c:a aac -b:a 320k -movflags +faststart Lambaian_Kasih_Tahun6_SKBP_2026_1080p60_HEVC.mp4
 ```
+
+H.264 version (`Lambaian_Kasih_Tahun6_SKBP_2026_1080p60_H264.mp4`, High@4.2, 11 Mbps 2-pass), from the same master:
+```
+X="-c:v libx264 -preset slow -profile:v high -level 4.2 -b:v 11M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -g 120"
+ffmpeg -i renders/master_60fps.mp4 $X -pass 1 -an -f null /dev/null
+ffmpeg -i renders/master_60fps.mp4 $X -pass 2 -maxrate 13M -bufsize 22M -c:a aac -b:a 320k -movflags +faststart Lambaian_Kasih_Tahun6_SKBP_2026_1080p60_H264.mp4
+```
