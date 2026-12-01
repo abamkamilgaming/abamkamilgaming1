@@ -1,6 +1,6 @@
 # Lambaian Kasih — Permata Hati Tahun 6 · SK Bunut Payong 2026
 
-**Status:** PREVIEW only. The final render has not been made yet; waiting for approval.
+**Status:** FINAL rendered: `Lambaian_Kasih_Tahun6_SKBP_2026_1080p60_HEVC.mp4` (1080×1920, 60 fps, HEVC hvc1 11 Mbps 2-pass, AAC 320k, 87.0 s, 122 MB). Not in git (over 100 MB).
 **Format:** 1080×1920 (9:16 TikTok), 30 fps, **87.0 s**. Song: "Teman Sejati - Nidji" (full recording, aligned +0.583 s to the old start), ends right after "Terukir menjadi memori indah".
 **Style:** follows "Rujukan video": italic serif lyrics in the lower third, quotes in quotation marks, warm film grade, polaroid ending.
 
@@ -37,3 +37,12 @@ python3 build/gen.py                                     # index.html
 npm run check && npx hyperframes preview --background
 ```
 Song: `song.wav` = audio from "Background song/Screen_Recording_…TikTok.mp4". Beats in `build/beats.json`, student detection in `build/ev_peaks.json`.
+
+## Final export
+```
+npx hyperframes render --fps 60 -q delivery -o renders/master_60fps.mp4
+X="-c:v libx265 -preset slow -b:v 11M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -tag:v hvc1"
+ffmpeg -i renders/master_60fps.mp4 $X -x265-params pass=1:stats=x265.log -an -f null /dev/null
+ffmpeg -i renders/master_60fps.mp4 $X -x265-params pass=2:stats=x265.log:vbv-maxrate=13000:vbv-bufsize=22000 \
+  -c:a aac -b:a 320k -movflags +faststart Lambaian_Kasih_Tahun6_SKBP_2026_1080p60_HEVC.mp4
+```
