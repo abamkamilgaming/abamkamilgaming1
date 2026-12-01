@@ -1,0 +1,76 @@
+"""Edit decision list for Lambaian Kasih (song-timed, 1080x1920).
+Times are song seconds. Beat grid from librosa (build/beats.json)."""
+import json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BEATS = json.load(open(os.path.join(ROOT, "build", "beats.json")))
+SONG_DUR = 61.27
+
+def b(i):  # beat time
+    return BEATS[i]
+
+# (id, source file relative to Footage/, in-point s, note)
+STORY = [
+    ("s01", "Intro/20261201_131643.mp4", 0.3, "dewan wide"),
+    ("s02", "Intro/20261201_130710.mp4", 4.0, "juadah"),
+    ("s03", "Intro/20261201_130829.mp4", 5.0, "budak lambai"),
+    ("s04", "Intro/20261201_131323.mp4", 6.8, "budak perempuan senyum"),
+    ("s05", "Intro/20261201_130915.mp4", 2.5, "aktiviti meja"),
+    ("s06", "Intro/20261201_132126.mp4", 4.5, "tetamu lambai"),
+    ("s07", "Intro/20261201_133631.mp4", 0.5, "makan bersama dekat"),
+    ("s08", "Intro/20261201_133631.mp4", 31.0, "kawan makan"),
+    ("s09", "Intro/20261201_130829.mp4", 12.0, "meja budak lelaki"),
+    ("s10", "Intro/20261201_132502.mp4", 6.0, "cikgu + murid di mic"),
+    ("s11", "Intro/20261201_133752.mp4", 4.5, "cikgu hidang makanan"),
+    ("s12", "Intro/20261201_133752.mp4", 13.5, "hidang"),
+    ("s13", "Intro/20261201_133835.mp4", 4.5, "cikgu makan"),
+    ("s14", "Intro/20261201_135231.mp4", 30.0, "kek"),
+    ("s15", "Content/20261201_141220.mp4", 8.5, "bingkai gambar"),
+    ("s16", "Content/20261201_141220.mp4", 17.8, "serah beg hadiah"),
+]
+HOOK = ("hook", "Outro _ End scene/20261201_143615.mp4", 22.4, "murid tunjuk bingkai")
+LEAVE = ("leave", "Outro _ End scene/20261201_143615.mp4", 0.3, "keluar bawa hadiah")
+SIAP = ("siap", "Outro _ End scene/20261201_143516.mp4", 0.0, "Ok, siap?")
+CHANT = ("chant", "Outro _ End scene/20261201_143549.mp4", 0.35, "Assalamualaikum... Terima kasih cikgu!")
+
+# timeline
+T_STORY0 = b(3)                     # 2.39
+story_cuts = [b(3 + 4 * k) for k in range(len(STORY) + 1)]   # every 4 beats
+T_EV0 = story_cuts[-1]              # ~28.31
+T_EV1 = 43.26
+T_SIAP = 45.0
+T_CHANT = 46.15
+CHANT_LEN = 7.55
+T_END = round(T_CHANT + CHANT_LEN, 2)   # ~53.7
+
+def timeline():
+    shots = [dict(id=HOOK[0], src=HOOK[1], inp=HOOK[2], start=0.0, dur=T_STORY0)]
+    for k, (sid, src, inp, _) in enumerate(STORY):
+        shots.append(dict(id=sid, src=src, inp=inp, start=story_cuts[k], dur=story_cuts[k + 1] - story_cuts[k]))
+    shots.append(dict(id="everyone", src=None, inp=0, start=T_EV0, dur=T_EV1 - T_EV0))
+    shots.append(dict(id=LEAVE[0], src=LEAVE[1], inp=LEAVE[2], start=T_EV1, dur=T_SIAP - T_EV1))
+    shots.append(dict(id=SIAP[0], src=SIAP[1], inp=SIAP[2], start=T_SIAP, dur=T_CHANT - T_SIAP))
+    shots.append(dict(id=CHANT[0], src=CHANT[1], inp=CHANT[2], start=T_CHANT, dur=CHANT_LEN))
+    for s in shots:
+        s["start"] = round(s["start"], 3); s["dur"] = round(s["dur"], 3)
+    return shots
+
+def everyone_cuts(peaks):
+    """beat-locked cuts between T_EV0 and T_EV1; split some beats in half so every student fits"""
+    i0 = min(range(len(BEATS)), key=lambda i: abs(BEATS[i] - T_EV0))
+    i1 = min(range(len(BEATS)), key=lambda i: abs(BEATS[i] - T_EV1))
+    beats = BEATS[i0:i1 + 1]
+    nb = len(beats) - 1
+    extra = max(0, len(peaks) - nb)
+    # split beats evenly spread through the middle of the run (keep first + last few full)
+    split = set(round(4 + j * (nb - 8) / max(1, extra)) for j in range(extra)) if extra else set()
+    slots = []
+    for j in range(nb):
+        a, c = beats[j], beats[j + 1]
+        if j in split:
+            m = (a + c) / 2; slots += [(a, m), (m, c)]
+        else:
+            slots.append((a, c))
+    return slots[:len(peaks)], beats[0], beats[-1]
+
+if __name__ == "__main__":
+    for s in timeline(): print(s)

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant"; font-style: italic; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant"; font-style: italic; font-weight: 600; src: url("assets/fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant"; font-style: italic; font-weight: 700; src: url("assets/fonts/cormorant-garamond-latin-700-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant"; font-style: normal; font-weight: 600; src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair"; font-style: normal; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair"; font-style: normal; font-weight: 700; src: url("assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair"; font-style: italic; font-weight: 500; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500; src: url("assets/fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; src: url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+      :root {
+        --ground: #07060a;
+        --ink: #fffaf0;
+        --gold: #e9c98a;
+        --gold-deep: #c9974a;
+        --serif: "Cormorant", "Playfair", Georgia, serif;
+        --quote: "Playfair", Georgia, serif;
+        --sans: "Montserrat", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+
+      .shotwrap { position: absolute; inset: 0; transform-origin: 50% 50%; overflow: hidden; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #endbg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* soft cinematic beds for text (top + lower third) */
+      #bed-t { position: absolute; left: 0; right: 0; top: 0; height: 640px; z-index: 50; pointer-events: none;
+        background: linear-gradient(180deg, rgba(7,6,10,0.6) 0%, rgba(7,6,10,0.35) 55%, rgba(7,6,10,0) 100%); }
+      #title-bed { position: absolute; left: -100px; right: -100px; top: -120px; height: 620px;
+        background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(7,6,10,0.62), rgba(7,6,10,0)); }
+      #bed-b { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 50; pointer-events: none;
+        background: linear-gradient(0deg, rgba(7,6,10,0.78) 0%, rgba(7,6,10,0.55) 38%, rgba(7,6,10,0) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 90; background: #fff6e6; opacity: 0; pointer-events: none; }
+      #fade { position: absolute; inset: 0; z-index: 95; background: #000; opacity: 0; pointer-events: none; }
+      .leak { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+
+      /* hook */
+      #hook { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 75; text-align: center; }
+      #hook-in { position: absolute; left: 70px; right: 70px; top: 1060px; }
+      .hk-kick { font-family: var(--sans); font-weight: 600; font-size: 30px; letter-spacing: 0.42em; color: var(--gold);
+        text-shadow: 0 2px 14px rgba(0,0,0,0.8); }
+      .hk-big { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 150px; line-height: 0.98; color: var(--ink);
+        margin-top: 18px; text-shadow: 0 6px 40px rgba(0,0,0,0.75); }
+      .hk-sub { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 84px; line-height: 1.05; color: var(--ink);
+        margin-top: 16px; text-shadow: 0 4px 30px rgba(0,0,0,0.85); }
+      .hk-sub b { font-weight: 700; color: var(--gold); }
+
+      /* title card */
+      #title { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 74; text-align: center; }
+      #title-in { position: absolute; left: 60px; right: 60px; top: 330px; }
+      .tt-rule { width: 0; height: 2px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+      .tt-main { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 136px; line-height: 1.0; margin-top: 26px; white-space: nowrap;
+        color: var(--gold); background: linear-gradient(180deg, #fff6e0 0%, #f0d49c 50%, #d3a55a 100%);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 6px 26px rgba(0,0,0,0.65)); }
+      .tt-sub { font-family: var(--sans); font-weight: 600; font-size: 29px; letter-spacing: 0.28em; color: var(--ink);
+        margin-top: 26px; text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
+      .tt-school { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 64px; color: var(--ink);
+        margin-top: 12px; margin-bottom: 26px; text-shadow: 0 3px 20px rgba(0,0,0,0.9); }
+
+      /* lyrics — lower third, italic serif like the reference */
+      .lyr { position: absolute; left: 0; right: 0; top: 1150px; height: 200px; z-index: 80; text-align: center; }
+      .lyr-in { position: absolute; left: 100px; right: 120px; top: 0; }
+      .lw { display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 74px; line-height: 1.1;
+        color: var(--ink); text-shadow: 0 3px 18px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.6); margin: 0 0.12em; }
+      .lw.g { color: var(--gold); }
+      .note { font-family: var(--sans); font-weight: 500; font-size: 26px; letter-spacing: 0.3em; color: var(--gold); opacity: 0.9;
+        margin-bottom: 10px; text-shadow: 0 2px 10px #000; }
+
+      /* spoken quotes (crowd / teacher) — reference style: upright serif in quotation marks */
+      .qt { position: absolute; left: 0; right: 0; top: 1250px; height: 320px; z-index: 82; text-align: center; }
+      .qt-in { position: absolute; left: 100px; right: 130px; top: 0; }
+      .qt-txt { font-family: var(--quote); font-weight: 500; font-size: 62px; line-height: 1.2; color: var(--ink);
+        text-shadow: 0 3px 20px rgba(0,0,0,0.9); }
+      .qt-txt.big { font-size: 96px; font-weight: 700; color: var(--gold); }
+      .qt-who { font-family: var(--sans); font-weight: 600; font-size: 26px; letter-spacing: 0.34em; color: var(--gold);
+        margin-top: 18px; text-shadow: 0 2px 10px #000; }
+
+      /* everyone section */
+      #ev { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 76; pointer-events: none; }
+      #ev-tag { position: absolute; left: 0; right: 0; top: 340px; text-align: center; }
+      #ev-tag-in { display: inline-block; padding: 14px 34px; border: 2px solid rgba(233,201,138,0.85); border-radius: 999px;
+        background: rgba(7,6,10,0.35); font-family: var(--sans); font-weight: 600; font-size: 28px; letter-spacing: 0.34em; color: var(--ink); }
+      #ev-tag-in b { color: var(--gold); font-weight: 600; }
+      #ev-big { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; font-family: var(--serif); font-style: italic;
+        font-weight: 700; font-size: 104px; line-height: 1; color: var(--ink); text-shadow: 0 4px 30px rgba(0,0,0,0.85); }
+      .frame-corner { position: absolute; width: 90px; height: 90px; border-color: rgba(255,250,240,0.85); border-style: solid; border-width: 0; z-index: 77; }
+      #fc-tl { left: 56px; top: 290px; border-left-width: 4px; border-top-width: 4px; }
+      #fc-tr { right: 56px; top: 290px; border-right-width: 4px; border-top-width: 4px; }
+      #fc-bl { left: 56px; bottom: 420px; border-left-width: 4px; border-bottom-width: 4px; }
+      #fc-br { right: 56px; bottom: 420px; border-right-width: 4px; border-bottom-width: 4px; }
+
+      /* end card */
+      #endcard { position: absolute; inset: 0; z-index: 85; }
+      #ec-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(30,22,14,0.25), rgba(7,6,10,0.82)); }
+      #polaroid { position: absolute; left: 150px; top: 300px; width: 780px; height: 700px; background: #fbf8f1; border-radius: 6px;
+        box-shadow: 0 40px 90px rgba(0,0,0,0.6), 0 6px 16px rgba(0,0,0,0.35); transform-origin: 50% 60%; }
+      #pol-img { position: absolute; left: 34px; top: 34px; width: 712px; height: 475px; object-fit: cover; }
+      #pol-cap { position: absolute; left: 0; right: 0; top: 548px; text-align: center; font-family: var(--serif); font-style: italic;
+        font-weight: 600; font-size: 60px; color: #2a2420; }
+      #pol-sub { position: absolute; left: 0; right: 0; top: 626px; text-align: center; font-family: var(--sans); font-weight: 500;
+        font-size: 28px; letter-spacing: 0.28em; color: #6f655b; }
+      #ec-quote { position: absolute; left: 90px; right: 90px; top: 1090px; text-align: center; font-family: var(--quote); font-weight: 500;
+        font-size: 60px; line-height: 1.22; color: var(--ink); text-shadow: 0 3px 20px rgba(0,0,0,0.9); }
+      #ec-thanks { position: absolute; left: 60px; right: 60px; top: 1320px; text-align: center; font-family: var(--serif); font-style: italic;
+        font-weight: 700; font-size: 92px; color: var(--gold); text-shadow: 0 4px 26px rgba(0,0,0,0.8); }
+      #ec-foot { position: absolute; left: 60px; right: 60px; top: 1490px; text-align: center; font-family: var(--sans); font-weight: 600;
+        font-size: 28px; letter-spacing: 0.22em; line-height: 1.6; color: rgba(255,250,240,0.82); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.16" data-width="1080" data-height="1920">
+      <div class="shotwrap" id="w-hook" style="z-index:10">
+        <video id="v-hook" class="clip shot" src="assets/clips/hook.mp4" data-start="0" data-duration="2.392" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.06,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.38,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s01" style="z-index:11">
+        <video id="v-s01" class="clip shot" src="assets/clips/s01.mp4" data-start="2.392" data-duration="1.556" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s02" style="z-index:12">
+        <video id="v-s02" class="clip shot" src="assets/clips/s02.mp4" data-start="3.947" data-duration="1.649" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s03" style="z-index:13">
+        <video id="v-s03" class="clip shot" src="assets/clips/s03.mp4" data-start="5.596" data-duration="1.602" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s04" style="z-index:14">
+        <video id="v-s04" class="clip shot" src="assets/clips/s04.mp4" data-start="7.198" data-duration="1.625" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s05" style="z-index:15">
+        <video id="v-s05" class="clip shot" src="assets/clips/s05.mp4" data-start="8.824" data-duration="1.625" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s06" style="z-index:16">
+        <video id="v-s06" class="clip shot" src="assets/clips/s06.mp4" data-start="10.449" data-duration="1.625" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s07" style="z-index:17">
+        <video id="v-s07" class="clip shot" src="assets/clips/s07.mp4" data-start="12.074" data-duration="1.602" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s08" style="z-index:18">
+        <video id="v-s08" class="clip shot" src="assets/clips/s08.mp4" data-start="13.677" data-duration="1.695" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s09" style="z-index:19">
+        <video id="v-s09" class="clip shot" src="assets/clips/s09.mp4" data-start="15.372" data-duration="1.533" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s10" style="z-index:20">
+        <video id="v-s10" class="clip shot" src="assets/clips/s10.mp4" data-start="16.904" data-duration="1.625" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s11" style="z-index:21">
+        <video id="v-s11" class="clip shot" src="assets/clips/s11.mp4" data-start="18.53" data-duration="1.625" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s12" style="z-index:22">
+        <video id="v-s12" class="clip shot" src="assets/clips/s12.mp4" data-start="20.155" data-duration="1.649" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s13" style="z-index:23">
+        <video id="v-s13" class="clip shot" src="assets/clips/s13.mp4" data-start="21.804" data-duration="1.579" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s14" style="z-index:24">
+        <video id="v-s14" class="clip shot" src="assets/clips/s14.mp4" data-start="23.382" data-duration="1.672" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s15" style="z-index:25">
+        <video id="v-s15" class="clip shot" src="assets/clips/s15.mp4" data-start="25.054" data-duration="1.602" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-s16" style="z-index:26">
+        <video id="v-s16" class="clip shot" src="assets/clips/s16.mp4" data-start="26.657" data-duration="1.649" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-everyone" style="z-index:27">
+        <video id="v-everyone" class="clip shot" src="assets/clips/everyone.mp4" data-start="28.305" data-duration="14.955" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.1,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.42,&quot;whites&quot;:-0.2,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-leave" style="z-index:28">
+        <video id="v-leave" class="clip shot" src="assets/clips/leave.mp4" data-start="43.26" data-duration="1.74" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.32,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.08,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-siap" style="z-index:29">
+        <video id="v-siap" class="clip shot" src="assets/clips/siap.mp4" data-start="45" data-duration="1.15" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:0.02,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.4,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.14,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <div class="shotwrap" id="w-chant" style="z-index:30">
+        <video id="v-chant" class="clip shot" src="assets/clips/chant.mp4" data-start="46.15" data-duration="7.55" data-track-index="1" muted playsinline data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:0.02,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.4,&quot;whites&quot;:-0.12,&quot;shadows&quot;:0.14,&quot;temperature&quot;:0.05,&quot;vibrance&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6}}"></video>
+      </div>
+      <img id="endbg" class="clip" src="assets/img/group_blur.jpg" data-start="53.7" data-duration="7.46" data-track-index="2" alt="" />
+      <div id="bed-t"></div>
+      <div id="bed-b"></div>
+      <div id="leak-a" class="clip leak" data-layout-allow-overflow data-composition-id="leak-a" data-composition-src="compositions/leak-a.html" data-start="1.55" data-duration="2.2" data-width="1080" data-height="1920" data-track-index="9"></div>
+      <div id="leak-b" class="clip leak" data-layout-allow-overflow data-composition-id="leak-b" data-composition-src="compositions/leak-b.html" data-start="52.9" data-duration="2.4" data-width="1080" data-height="1920" data-track-index="9"></div>
+
+      <div id="hook" class="clip" data-start="0" data-duration="2.392" data-track-index="4">
+        <div id="hook-in">
+          <div class="hk-kick" id="hk-kick">TAHUN 6 · 2026</div>
+          <div class="hk-big" id="hk-big">Enam tahun.</div>
+          <div class="hk-sub" id="hk-sub">Satu <b>lambaian</b> terakhir.</div>
+        </div>
+      </div>
+
+      <div id="title" class="clip" data-start="2.392" data-duration="4.208" data-track-index="4">
+        <div id="title-bed"></div>
+        <div id="title-in">
+          <div class="tt-rule" id="tt-rule1"></div>
+          <div class="tt-main" id="tt-main">Lambaian Kasih</div>
+          <div class="tt-sub" id="tt-sub">PERMATA HATI TAHUN 6 · 2026</div>
+          <div class="tt-school" id="tt-school">SK Bunut Payong</div>
+          <div class="tt-rule" id="tt-rule2"></div>
+        </div>
+      </div>
+
+      <div id="ev" class="clip" data-start="28.305" data-duration="14.955" data-track-index="4">
+        <div class="frame-corner" id="fc-tl"></div><div class="frame-corner" id="fc-tr"></div>
+        <div class="frame-corner" id="fc-bl"></div><div class="frame-corner" id="fc-br"></div>
+        <div id="ev-tag"><div id="ev-tag-in">SETIAP <b>PERMATA HATI</b></div></div>
+      </div>
+
+      <div id="lyr-0" class="clip lyr" data-start="2.2" data-duration="5.55" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0">Ada</span><span class="lw" data-at="0.36">senang,</span><span class="lw" data-at="2.18">ada</span><span class="lw" data-at="2.96">sedih</span><span class="lw g" data-at="3.76">bersama</span></div></div>
+      <div id="lyr-1" class="clip lyr" data-start="7.85" data-duration="6.45" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.09">Terukir</span><span class="lw" data-at="2.59">di</span><span class="lw" data-at="3.03">dinding</span><span class="lw g" data-at="3.75">hati</span><span class="lw" data-at="4.65">selamanya</span></div></div>
+      <div id="lyr-2" class="clip lyr" data-start="14.45" data-duration="6.25" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.09">Teman</span><span class="lw g" data-at="1.63">sejati</span><span class="lw" data-at="2.83">tak</span><span class="lw" data-at="3.57">pernah</span><span class="lw" data-at="4.43">bertanya</span></div></div>
+      <div id="lyr-3" class="clip lyr" data-start="20.8" data-duration="7.3" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.08">Menghulurkan</span><span class="lw g" data-at="3.46">tangan</span><span class="lw" data-at="4.96">tanpa</span><span class="lw" data-at="6.28">diminta</span></div></div>
+      <div id="lyr-4" class="clip lyr" data-start="28.2" data-duration="6.35" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.08">Apa</span><span class="lw" data-at="1.64">yang</span><span class="lw" data-at="2.44">bisa</span><span class="lw" data-at="2.86">lebih</span><span class="lw g" data-at="3.74">berharga</span></div></div>
+      <div id="lyr-5" class="clip lyr" data-start="34.65" data-duration="3.65" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.11">Persahabatan</span><span class="lw" data-at="2.5">seperti</span><span class="lw g" data-at="3.0">emas</span></div></div>
+      <div id="lyr-6" class="clip lyr" data-start="38.35" data-duration="5.05" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.05">Bersinar</span><span class="lw g" data-at="1.5">selamanya</span></div></div>
+      <div id="lyr-7" class="clip lyr" data-start="43.55" data-duration="1.43" data-track-index="6"><div class="lyr-in"><span class="lw" data-at="0.08">Percaya,</span><span class="lw" data-at="0.45">bersama</span><span class="lw" data-at="0.7">semua</span><span class="lw" data-at="0.9">bisa</span></div></div>
+      <div id="qt-0" class="clip qt" data-start="45" data-duration="1.15" data-track-index="7"><div class="qt-in"><div class="qt-txt ">“Ok, siap?”</div></div></div>
+      <div id="qt-1" class="clip qt" data-start="46.15" data-duration="4.15" data-track-index="7"><div class="qt-in"><div class="qt-txt ">“Assalamualaikum warahmatullahi wabarakatuh.”</div><div class="qt-who">— PERMATA HATI TAHUN 6</div></div></div>
+      <div id="qt-2" class="clip qt" data-start="50.35" data-duration="3.35" data-track-index="7"><div class="qt-in"><div class="qt-txt big">“Terima kasih, cikgu!”</div><div class="qt-who">— PERMATA HATI TAHUN 6</div></div></div>
+
+      <div id="endcard" class="clip" data-start="53.7" data-duration="7.46" data-track-index="8">
+        <div id="ec-dim"></div>
+        <div id="polaroid">
+          <img id="pol-img" src="assets/img/poster.jpg" alt="" />
+          <div id="pol-cap">Tahun 6 · 2026</div>
+          <div id="pol-sub">KENANGAN TERINDAH</div>
+        </div>
+        <div id="ec-quote">“Langkahmu bermula di sini, kejayaanmu menanti di sana.”</div>
+        <div id="ec-thanks">Terima kasih, cikgu.</div>
+        <div id="ec-foot">MAJLIS LAMBAIAN KASIH<br />PERMATA HATI TAHUN 6 · 2026<br />SK BUNUT PAYONG</div>
+      </div>
+
+      <div id="flash"></div>
+      <div id="fade"></div>
+
+      <audio id="soundtrack" class="clip" src="assets/audio/soundtrack.wav" data-start="0" data-duration="61.16" data-volume="1" data-track-index="11"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.25" data-duration="0.57" data-volume="0.22" data-track-index="12"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/sparkle.mp3" data-start="2.45" data-duration="1.8" data-volume="0.28" data-track-index="12"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/riser.mp3" data-start="26.705" data-duration="8.63" data-media-start="1.4" data-volume="0.26" data-track-index="12"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="28.285" data-duration="2.12" data-volume="0.32" data-track-index="12"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="43.16" data-duration="0.57" data-volume="0.22" data-track-index="12"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/chime.mp3" data-start="53.75" data-duration="2.5" data-volume="0.3" data-track-index="12"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/sparkle.mp3" data-start="56.1" data-duration="1.8" data-volume="0.2" data-track-index="12"></audio>
+    </div>
+    <script>
+      const T = {"total": 61.16, "shots": [{"id": "hook", "src": "Outro _ End scene/20261201_143615.mp4", "inp": 22.4, "start": 0.0, "dur": 2.392}, {"id": "s01", "src": "Intro/20261201_131643.mp4", "inp": 0.3, "start": 2.392, "dur": 1.556}, {"id": "s02", "src": "Intro/20261201_130710.mp4", "inp": 4.0, "start": 3.947, "dur": 1.649}, {"id": "s03", "src": "Intro/20261201_130829.mp4", "inp": 5.0, "start": 5.596, "dur": 1.602}, {"id": "s04", "src": "Intro/20261201_131323.mp4", "inp": 6.8, "start": 7.198, "dur": 1.625}, {"id": "s05", "src": "Intro/20261201_130915.mp4", "inp": 2.5, "start": 8.824, "dur": 1.625}, {"id": "s06", "src": "Intro/20261201_132126.mp4", "inp": 4.5, "start": 10.449, "dur": 1.625}, {"id": "s07", "src": "Intro/20261201_133631.mp4", "inp": 0.5, "start": 12.074, "dur": 1.602}, {"id": "s08", "src": "Intro/20261201_133631.mp4", "inp": 31.0, "start": 13.677, "dur": 1.695}, {"id": "s09", "src": "Intro/20261201_130829.mp4", "inp": 12.0, "start": 15.372, "dur": 1.533}, {"id": "s10", "src": "Intro/20261201_132502.mp4", "inp": 6.0, "start": 16.904, "dur": 1.625}, {"id": "s11", "src": "Intro/20261201_133752.mp4", "inp": 4.5, "start": 18.53, "dur": 1.625}, {"id": "s12", "src": "Intro/20261201_133752.mp4", "inp": 13.5, "start": 20.155, "dur": 1.649}, {"id": "s13", "src": "Intro/20261201_133835.mp4", "inp": 4.5, "start": 21.804, "dur": 1.579}, {"id": "s14", "src": "Intro/20261201_135231.mp4", "inp": 30.0, "start": 23.382, "dur": 1.672}, {"id": "s15", "src": "Content/20261201_141220.mp4", "inp": 8.5, "start": 25.054, "dur": 1.602}, {"id": "s16", "src": "Content/20261201_141220.mp4", "inp": 17.8, "start": 26.657, "dur": 1.649}, {"id": "everyone", "src": null, "inp": 0, "start": 28.305, "dur": 14.955}, {"id": "leave", "src": "Outro _ End scene/20261201_143615.mp4", "inp": 0.3, "start": 43.26, "dur": 1.74}, {"id": "siap", "src": "Outro _ End scene/20261201_143516.mp4", "inp": 0.0, "start": 45.0, "dur": 1.15}, {"id": "chant", "src": "Outro _ End scene/20261201_143549.mp4", "inp": 0.35, "start": 46.15, "dur": 7.55}], "end_start": 53.7, "hook_end": 2.391655328798186, "hook_sub": 0.85, "title": [2.391655328798186, 6.6], "ev": {"t0": 28.305124716553287, "t1": 43.25877551020408, "slots": [[28.305, 28.7], [28.7, 29.071], [29.071, 29.466], [29.466, 29.884], [29.884, 30.081], [30.081, 30.279], [30.279, 30.72], [30.72, 31.115], [31.115, 31.324], [31.324, 31.533], [31.533, 31.927], [31.927, 32.345], [32.345, 32.543], [32.543, 32.74], [32.74, 33.135], [33.135, 33.553], [33.553, 33.971], [33.971, 34.168], [34.168, 34.366], [34.366, 34.76], [34.76, 35.155], [35.155, 35.376], [35.376, 35.596], [35.596, 36.014], [36.014, 36.455], [36.455, 36.653], [36.653, 36.85], [36.85, 37.222], [37.222, 37.616], [37.616, 37.825], [37.825, 38.034], [38.034, 38.429], [38.429, 38.824], [38.824, 39.195], [39.195, 39.393], [39.393, 39.59], [39.59, 40.008], [40.008, 40.426], [40.426, 40.623], [40.623, 40.821], [40.821, 41.215], [41.215, 41.61], [41.61, 42.005], [42.005, 42.423], [42.423, 42.841], [42.841, 43.259]], "bars": [28.305124716553287, 29.88408163265306, 31.532698412698412, 33.13487528344671, 34.76027210884354, 36.45532879818594, 38.034285714285716, 39.59002267573696, 41.21541950113379, 42.840816326530614]}, "flashes": [[2.391655328798186, 0.25, 0.5], [28.305124716553287, 0.55, 0.35], [43.26, 0.3, 0.4], [53.7, 0.45, 0.6]]};
+      const tl = gsap.timeline({ paused: true });
+
+      // --- footage motion: slow push-in on story shots, beat punches on the fast cuts
+      T.shots.forEach((s, i) => {
+        const el = "#w-" + s.id, d = s.dur;
+        if (s.id === "everyone") {
+          T.ev.slots.forEach((sl, k) => {
+            const a = sl[0], len = sl[1] - sl[0];
+            tl.fromTo(el, { scale: 1.12 }, { scale: 1.02, duration: Math.min(0.22, len), ease: "power3.out" }, a);
+          });
+        } else if (s.id === "hook") {
+          tl.fromTo(el, { scale: 1.16 }, { scale: 1.04, duration: d, ease: "power1.out" }, s.start);
+        } else if (s.id === "chant" || s.id === "siap") {
+          tl.fromTo(el, { scale: 1.0 }, { scale: s.id === "chant" ? 1.12 : 1.04, duration: d, ease: "sine.inOut" }, s.start);
+          tl.set(el, { transformOrigin: "50% 30%" }, s.start);
+        } else {
+          const dir = i % 2 ? 1 : -1;
+          tl.fromTo(el, { scale: 1.1, x: -14 * dir }, { scale: 1.02, x: 14 * dir, duration: d, ease: "none" }, s.start);
+        }
+      });
+      tl.fromTo("#endbg", { scale: 1.08 }, { scale: 1.0, duration: T.total - T.end_start, ease: "none" }, T.end_start);
+
+      // --- warm flashes on section hits
+      T.flashes.forEach(([t, a, len]) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: a, duration: 0.05, ease: "none" }, Math.max(0, t - 0.05));
+        tl.to("#flash", { opacity: 0, duration: len, ease: "power2.out" }, t);
+      });
+      // fade to black at the very end
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "sine.in" }, T.total - 1.15);
+
+      // --- hook (frame 0 already reads: it is the thumbnail)
+      tl.fromTo("#hk-big", { scale: 1.08 }, { scale: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#hk-kick", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "power2.out" }, 0);
+      tl.fromTo("#hk-sub", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, T.hook_sub);
+      tl.to("#hook-in", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, T.hook_end - 0.3);
+
+      // --- title card
+      const t0 = T.title[0], t1 = T.title[1];
+      tl.fromTo(["#tt-rule1", "#tt-rule2"], { width: 0 }, { width: 520, duration: 0.7, ease: "power3.out" }, t0 + 0.05);
+      tl.fromTo("#tt-main", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, t0);
+      tl.fromTo("#tt-sub", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, t0 + 0.35);
+      tl.fromTo("#tt-school", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, t0 + 0.6);
+      tl.to("#tt-main", { scale: 1.04, duration: t1 - t0 - 0.8, ease: "none" }, t0 + 0.8);
+      tl.to(["#title-in", "#title-bed"], { opacity: 0, y: -24, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, t1 - 0.45);
+
+      // --- lyrics: words rise in one by one (soft blur), whole line drifts, fades out
+      document.querySelectorAll(".lyr").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+        const inner = el.querySelector(".lyr-in");
+        const words = el.querySelectorAll(".lw");
+        const fit = window.__hyperframes && window.__hyperframes.fitTextFontSize
+          ? window.__hyperframes.fitTextFontSize(inner.textContent, { fontFamily: "Cormorant", fontWeight: 600, maxWidth: 900, baseSize: 74, minSize: 54 })
+          : null;
+        if (fit && fit.fontSize) words.forEach((w) => (w.style.fontSize = fit.fontSize + "px"));
+        words.forEach((w, k) => {
+          const at = s + parseFloat(w.dataset.at || k * 0.09);
+          tl.fromTo(w, { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out" }, at);
+        });
+        tl.fromTo(inner, { y: 6 }, { y: -6, duration: d, ease: "none" }, s);
+        tl.to(inner, { opacity: 0, filter: "blur(6px)", duration: 0.28, ease: "power2.in" }, s + d - 0.3);
+      });
+
+      // --- spoken quotes
+      document.querySelectorAll(".qt").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+        const inner = el.querySelector(".qt-in");
+        tl.fromTo(inner, { opacity: 0, y: 22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power2.out" }, s);
+        tl.to(inner, { opacity: 0, duration: 0.2, ease: "power2.in" }, s + d - 0.22);
+      });
+
+      // --- everyone: viewfinder corners + tag, small pulse on every bar
+      const e0 = T.ev.t0, e1 = T.ev.t1;
+      tl.fromTo(".frame-corner", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", stagger: 0.05 }, e0);
+      tl.fromTo("#ev-tag-in", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, e0 + 0.2);
+      T.ev.bars.forEach((t) => {
+        tl.fromTo(".frame-corner", { scale: 1.08 }, { scale: 1, duration: 0.25, ease: "power2.out" }, t);
+      });
+      tl.to(["#ev-tag-in", ".frame-corner"], { opacity: 0, duration: 0.25 }, e1 - 0.28);
+
+      // --- end card: polaroid drops in like a photo on a table
+      const c0 = T.end_start;
+      tl.fromTo("#ec-dim", { opacity: 0 }, { opacity: 1, duration: 0.6 }, c0);
+      tl.fromTo("#polaroid", { y: -380, rotation: -14, scale: 1.15, opacity: 0 }, { y: 0, rotation: -3, scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, c0 + 0.1);
+      tl.fromTo("#pol-img", { filter: "brightness(2.2) saturate(0)" }, { filter: "brightness(1) saturate(1)", duration: 1.6, ease: "power2.out" }, c0 + 0.5);
+      tl.to("#polaroid", { rotation: -2, scale: 1.03, duration: T.total - c0 - 1.0, ease: "none" }, c0 + 1.0);
+      tl.fromTo("#ec-quote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, c0 + 1.2);
+      tl.fromTo("#ec-thanks", { opacity: 0, scale: 1.1, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, c0 + 2.4);
+      tl.fromTo("#ec-foot", { opacity: 0 }, { opacity: 1, duration: 0.8 }, c0 + 3.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
