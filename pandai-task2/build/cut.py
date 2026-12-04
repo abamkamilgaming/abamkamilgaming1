@@ -27,6 +27,8 @@ SUFFIX = f"_{VARIANT}" if VARIANT else ""
 if VARIANT == "45":   # tight cut: ~45 s
     REPL = {"s04_ust": ("s04b_ust", "akt_ust", 3.30, 5.60, [])}
     SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
+    i = [x[0] for x in SEGS].index("s04b_ust") + 1
+    SEGS.insert(i, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))   # PK HEM: DELIMa + Pandai
 
 def parts(a, b, cuts):
     out, s = [], a

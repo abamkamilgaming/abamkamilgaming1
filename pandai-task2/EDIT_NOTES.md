@@ -42,7 +42,7 @@ npx hyperframes check --safe-zone tiktok
 npx hyperframes render -q looks --fps 30 -o renders/final.mp4   # SELEPAS approve
 ```
 
-## Versi 45s (`index-45s.html`, 45.8 s) — PILIHAN USER
+## Versi 45s (`index-45s.html`, 48.9 s) — PILIHAN USER
 
 Sama dengan versi penuh, kecuali: klip "hadiah" PK Pentadbiran dan "Semoga... pandai-pandai" Guru Besar dibuang, Ustazah (Soalan 1) terus ke "murid boleh mencuba kuis online", end card 2.0 s, muzik lebih kuat (0.45 bawah suara, 0.95 end card).
 
@@ -52,3 +52,4 @@ npx hyperframes render -c index-45s.html -q looks --fps 30 -o renders/final-45s.
 ```
 
 v4: nama Guru Besar disebut penuh ("Guru Besar SK Bunut Payong"); klip nama PKHEM berhenti tepat selepas "PK HEM" (bunyi "S" dibuang) — terpakai pada kedua-dua versi.
+v5 (45s sahaja): klip aktiviti PK HEM ditambah dalam Soalan 1 selepas Ustazah: "Penggunaan DELIMa yang menggunakan apps Pandai" (3.1 s). Chip soalan dikekalkan. Final: H.264 1080x1920 60 fps 10 Mbps.

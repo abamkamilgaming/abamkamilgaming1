@@ -34,7 +34,7 @@ PEOPLE = {
 }
 NAMES = [("n1_gb", "gb"), ("n2_pkp", "pkp"), ("n3_pkhem", "pkhem"), ("n4_ust", "ust"), ("n5_daris", "daris")]
 NAME_SPEED = 1.12
-LOWER = [("s03_daris", "daris"), ("s04_ust", "ust"), ("s05_pkp", "pkp"),
+LOWER = [("s03_daris", "daris"), ("s04_ust", "ust"), ("s05_pkp", "pkp"), ("s06_pkhem", "pkhem"),
          ("s07_ust", "ust"), ("s08_pkp", "pkp"), ("s09_gb", "gb"), ("s10_ust", "ust")]
 
 # ---- captions: (segment, text, start, end) in verified source seconds; *word* = highlight ----
@@ -47,6 +47,7 @@ CAPS = [
     ("s05_pkp", "Menyediakan *hadiah* yang paling menarik", 0.00, 1.62),
     ("s05_pkp", "untuk murid-murid sertai game", 1.62, 3.08),
     ("s05_pkp", "di dalam apps *Pandai DELIMa*", 3.08, 5.40),
+    ("s06_pkhem", "Penggunaan *DELIMa* yang menggunakan apps *Pandai*", 0.00, 3.0),
     ("s07_ust", "Impaknya, murid *teruja* untuk mencuba.", 0.00, 2.75),
     ("s08_pkp", "Dengan adanya apps *Pandai*,", 0.00, 1.44),
     ("s08_pkp", "murid akan *aktif* di DELIMa", 1.44, 2.84),

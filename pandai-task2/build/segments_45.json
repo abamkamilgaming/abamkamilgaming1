@@ -45,6 +45,11 @@
   "dur": 2.233
  },
  {
+  "id": "s06_pkhem",
+  "src": "akt_pkhem",
+  "dur": 3.1
+ },
+ {
   "id": "s07_ust",
   "src": "imp_ust",
   "dur": 2.767
