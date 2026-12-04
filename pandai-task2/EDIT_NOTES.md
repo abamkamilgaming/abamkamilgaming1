@@ -11,7 +11,7 @@
 | 4.4 | INTRO | 2 murid hos + logo kecil | "Apa pendapat mereka tentang Pandai School Tour?" (penuh hingga hujung) |
 | 7.9 | KENALI MEREKA | Pn. Suzila bt Darus (Guru Besar) | "Saya Suzila binti Darus, Guru Besar SK Bunut Payong" |
 | 12.3 | | Pn. Julaiha binti Dollah (PK Pentadbiran) | "Saya Cikgu Julaiha binti Dollah, Penolong Kanan Pentadbiran" |
-| 15.1 | | En. Zulkifli bin Razali (PK HEM) | "Saya Cikgu Zulkifli bin Razali, PK HEM" |
+| 15.1 | | En. Zulkifli bin Razali (PK HEM) | "Saya Cikgu Zulkifli bin Razali, PK HEM" (potong sebelum "SK...") |
 | 17.3 | | Ustazah Hasroha | "Saya Cikgu Hasroha dari SK Bunut Payong" |
 | 19.6 | | Ahmad Daris Hasif (5 Cemerlang) | "Nama saya Ahmad Daris Hasif dari kelas 5 Cemerlang" |
 | 22.9 | SOALAN 1/3 | Daris → Ustazah → PK Pentadbiran | aktiviti paling best |
@@ -42,11 +42,13 @@ npx hyperframes check --safe-zone tiktok
 npx hyperframes render -q looks --fps 30 -o renders/final.mp4   # SELEPAS approve
 ```
 
-## Versi 45s (`index-45s.html`, 44.8 s)
+## Versi 45s (`index-45s.html`, 45.8 s) — PILIHAN USER
 
-Sama dengan versi penuh, kecuali: klip "hadiah" PK Pentadbiran dan "Semoga... pandai-pandai" Guru Besar dibuang, Ustazah (Soalan 1) terus ke "murid boleh mencuba kuis online", nama Guru Besar berhenti pada "...Guru Besar", end card 2.0 s, muzik lebih kuat (0.45 bawah suara, 0.95 end card).
+Sama dengan versi penuh, kecuali: klip "hadiah" PK Pentadbiran dan "Semoga... pandai-pandai" Guru Besar dibuang, Ustazah (Soalan 1) terus ke "murid boleh mencuba kuis online", end card 2.0 s, muzik lebih kuat (0.45 bawah suara, 0.95 end card).
 
 ```
 VARIANT=45 python3 build/cut.py && VARIANT=45 python3 build/gen.py && VARIANT=45 python3 build/grade.py
 npx hyperframes render -c index-45s.html -q looks --fps 30 -o renders/final-45s.mp4   # SELEPAS approve
 ```
+
+v4: nama Guru Besar disebut penuh ("Guru Besar SK Bunut Payong"); klip nama PKHEM berhenti tepat selepas "PK HEM" (bunyi "S" dibuang) — terpakai pada kedua-dua versi.

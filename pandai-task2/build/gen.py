@@ -17,7 +17,7 @@ AROLL_END = round(t, 3)
 END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands after "Jom layari Pandai!"
 TOTAL = round(END_START + (2.0 if VARIANT == "45" else 2.6), 2)
 BED, BED_END = (0.45, 0.95) if VARIANT == "45" else (0.34, 0.85)
-ALIAS = {"s04_ust": "s04b_ust", "n1_gb": "n1b_gb"} if VARIANT == "45" else {}
+ALIAS = {"s04_ust": "s04b_ust"} if VARIANT == "45" else {}
 S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
 
 def at(seg, x, sped=True):

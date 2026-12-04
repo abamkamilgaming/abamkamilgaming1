@@ -9,7 +9,7 @@ SEGS = [
   ("s02_intro", "intro",     0.55, 4.22, []),
   ("n1_gb",     "nama_gb",   1.92, 6.80, []),
   ("n2_pkp",    "nama_pkp",  0.55, 3.62, []),
-  ("n3_pkhem",  "nama_pkhem",2.00, 4.42, []),
+  ("n3_pkhem",  "nama_pkhem",2.00, 4.16, []),
   ("n4_ust",    "nama_ust",  1.28, 3.80, []),
   ("n5_daris",  "nama_daris",0.00, 3.58, []),
   ("s03_daris", "akt_daris", 0.35, 4.05, []),
@@ -25,7 +25,7 @@ SEGS = [
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
 if VARIANT == "45":   # tight cut: ~45 s
-    REPL = {"n1_gb": ("n1b_gb", "nama_gb", 1.92, 5.45, []), "s04_ust": ("s04b_ust", "akt_ust", 3.30, 5.60, [])}
+    REPL = {"s04_ust": ("s04b_ust", "akt_ust", 3.30, 5.60, [])}
     SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
 
 def parts(a, b, cuts):
