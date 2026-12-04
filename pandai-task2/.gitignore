@@ -1,0 +1,13 @@
+# source proxies (re-create from the Drive folder, see EDIT_NOTES.md)
+src/
+# scratch review output
+build/sheets/
+build/snap*/
+build/grid*.jpg
+build/hook_sheet.jpg
+build/ref_*.jpg
+build/draft*.mp4
+build/check.json
+build/check.err
+build/.draft*
+renders/
