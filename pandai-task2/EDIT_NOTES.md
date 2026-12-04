@@ -1,31 +1,33 @@
-# Pandai Lensa Challenge — Task 2: Feedback Guru & Murid (SK Bunut Payung)
+# Pandai Lensa Challenge — Task 2: Feedback Guru & Murid (SK Bunut Payong)
 
-**Format:** 1080×1920 (9:16), 30 fps, **44.9 s**
-**Status:** PREVIEW. Final render belum dibuat (tunggu approval).
+**Format:** 1080×1920 (9:16), 30 fps, **58.7 s**
+**Status:** PREVIEW v2. Final render belum dibuat (tunggu approval).
 
-## Struktur (timeline)
+## Struktur (timeline v2)
 
-| Masa | Babak | Siapa | Ayat (selepas buang pause/filler) |
+| Masa | Babak | Siapa | Ayat |
 |---|---|---|---|
-| 0.0 | HOOK | Murid nyanyi depan dewan | ♫ "It's a damn cold night" (trend I'm With You) + teks "Versi satu sekolah SK BUNUT PAYUNG!" |
-| 3.4 | INTRO | 2 murid hos + logo Pandai School Tour | "Apa pendapat mereka tentang Pandai School Tour?" |
-| 6.0 | SOALAN 1/3: Aktiviti paling best? | Ahmad Daris Hasif (murid) | "Saya suka aktiviti yang bermain game kali ni, sebab saya suka main game" |
-| 9.5 | | Ustazah Hasroha | "Aktiviti yang paling best dalam tour kali ini, murid boleh mencuba kuis online" |
-| 13.8 | | Cikgu Julaiha (PK Pentadbiran) | "Menyediakan hadiah yang paling menarik untuk murid-murid sertai game di dalam apps Pandai DELIMa" |
-| 19.1 | | Cikgu Zulkifli (PK HEM) | "Penggunaan DELIMa yang menggunakan apps Pandai" |
-| 22.2 | SOALAN 2/3: Impak pada murid? | Ustazah Hasroha | "Impaknya, murid teruja untuk mencuba" |
-| 25.0 | | Cikgu Julaiha | "Dengan adanya apps Pandai, murid akan aktif di DELIMa dan seronok untuk belajar" |
-| 29.1 | | Puan Suzilla (Guru Besar) | "Semoga dengan hari ini, murid SK Bunut Payung akan lebih pandai-pandai" |
-| 33.8 | SOALAN 3/3: Satu perkataan? | Ustazah Hasroha | "Satu perkataan yang saya boleh bagi... **MANTAP!**" (stamp + impact) |
-| 36.8 | OUTRO chant | Daris → Guru Besar | "Senangnya nak pandai!" ×2 → "Jom layari Pandai!" |
-| 42.3 | END CARD | — | Logo + "Jom layari Pandai!" + CTA "Komen MANTAP kalau setuju!" |
+| 0.0 | HOOK | Murid nyanyi depan dewan | ♫ "It's a damn cold night" + pil "I'M WITH YOU TREND"; color bar TV asal kekal (3.95–4.4s) |
+| 4.4 | INTRO | 2 murid hos + logo kecil | "Apa pendapat mereka tentang Pandai School Tour?" (penuh hingga hujung) |
+| 7.9 | KENALI MEREKA | Pn. Suzila bt Darus (Guru Besar) | "Saya Suzila binti Darus, Guru Besar SK Bunut Payong" |
+| 12.3 | | Pn. Julaiha binti Dollah (PK Pentadbiran) | "Saya Cikgu Julaiha binti Dollah, Penolong Kanan Pentadbiran" |
+| 15.1 | | En. Zulkifli bin Razali (PK HEM) | "Saya Cikgu Zulkifli bin Razali, PK HEM" |
+| 17.3 | | Ustazah Hasroha | "Saya Cikgu Hasroha dari SK Bunut Payong" |
+| 19.6 | | Ahmad Daris Hasif (5 Cemerlang) | "Nama saya Ahmad Daris Hasif dari kelas 5 Cemerlang" |
+| 22.9 | SOALAN 1/3 | Daris → Ustazah → PK Pentadbiran | aktiviti paling best |
+| 36.0 | SOALAN 2/3 | Ustazah → PK Pentadbiran → Guru Besar | impak pada murid |
+| 47.6 | SOALAN 3/3 | Ustazah | "Satu perkataan... MANTAP!" |
+| 50.6 | OUTRO | Daris → Guru Besar | "Senangnya nak pandai!" → "Jom layari Pandai!" |
+| 56.1 | END CARD | — | logo + CTA |
+
+Perubahan v2: tulisan "Versi satu sekolah..." dibuang, color bar dikekalkan, logo intro dikecilkan (tak tutup muka host), dialog host diambil penuh, lagu dikuatkan (0.34 bawah suara, 0.85 di end card), pusingan perkenalan nama ditambah (1.12×, kad nama besar), klip aktiviti PK HEM dibuang supaya bawah 60s.
 
 ## Keputusan edit
 
-- **Durasi 44.9s:** sweet spot testimoni TikTok (completion rate tinggi, rewatch). Ucapan dilajukan 1.06× (hook nyanyian kekal 1.0×).
-- **Dibuang:** semua "Okey", "Assalamualaikum", pause, klip perkenalan nama (nama+jawatan kini lower-third di skrin = syarat task), ayat berulang, "Jom kita belajar pandai" (PKP) dan chant outro PKP/PKHEM yang berulang, ayat PKHEM "impak" (audio tak jelas).
-- **Lagu:** *Ivory Check-in (1 min version)*, bermula tepat atas beat pada intro, duck ke 0.20 di bawah suara, naik ke 0.62 pada end card.
-- **SFX:** glitch+flash (hook→intro), sparkle (logo), whoosh (setiap soalan), pop/klik lembut (lower-third), impact bass (MANTAP), pop (chant), impact+sparkle (end card).
+- **Durasi 58.7s:** bawah 60s. Ucapan dilajukan 1.06×, pusingan nama 1.12× (hook nyanyian kekal 1.0×).
+- **Dibuang:** semua "Okey", "Assalamualaikum", pause, "Assalamualaikum" dalam klip nama, ayat berulang, "Jom kita belajar pandai" (PKP) dan chant outro PKP/PKHEM yang berulang, ayat PKHEM "impak" (audio tak jelas).
+- **Lagu:** *Ivory Check-in (1 min version)*, bermula tepat atas beat pada intro, duck ke 0.34 di bawah suara, naik ke 0.85 pada end card.
+- **SFX:** bunyi color bar asal (hook→intro), whoosh setiap kad nama, sparkle (logo), whoosh (setiap soalan), pop/klik lembut (lower-third), impact bass (MANTAP), pop (chant), impact+sparkle (end card).
 - **Color grade:** HyperFrames media-treatment "Natural Portrait" (skin-soft 0.6), exposure +0.04–0.10 ikut klip, shadows +0.14, highlights −0.12, suhu disejukkan (lampu dewan terlalu merah), vibrance +0.05, vignette 0.18.
 - **Audio suara:** highpass 85 Hz, noise reduction ringan, compressor, loudnorm −15 LUFS.
 - **Layout:** semua teks dalam safe zone TikTok (y 240–1260; x 120–780 di bawah y 840, elak rail butang kanan). Tiada teks tutup muka.

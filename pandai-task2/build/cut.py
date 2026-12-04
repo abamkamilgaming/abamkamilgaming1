@@ -3,13 +3,18 @@
 import subprocess, json, os
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEED = 1.06  # gentle pace-up on speech (not the singing hook)
+NAME_SPEED = 1.12  # quick-fire name round
 SEGS = [
-  ("s01_hook",  "hook",      0.00, 3.40, []),
-  ("s02_intro", "intro",     0.55, 3.25, []),
+  ("s01_hook",  "hook",      0.00, 4.36, []),
+  ("s02_intro", "intro",     0.55, 4.22, []),
+  ("n1_gb",     "nama_gb",   1.92, 6.80, []),
+  ("n2_pkp",    "nama_pkp",  0.55, 3.62, []),
+  ("n3_pkhem",  "nama_pkhem",2.00, 4.42, []),
+  ("n4_ust",    "nama_ust",  1.28, 3.80, []),
+  ("n5_daris",  "nama_daris",0.00, 3.58, []),
   ("s03_daris", "akt_daris", 0.35, 4.05, []),
   ("s04_ust",   "akt_ust",   0.81, 5.60, [(3.30, 3.58)]),
   ("s05_pkp",   "akt_pkp",   1.27, 6.80, []),
-  ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []),
   ("s07_ust",   "imp_ust",   0.20, 3.05, []),
   ("s08_pkp",   "imp_pkp",   0.48, 4.80, []),
   ("s09_gb",    "akt_gb",    7.30, 12.25, []),
@@ -30,7 +35,7 @@ for sid, src, a, b, cuts in SEGS:
         fc.append(f"[0:a]atrim={x}:{y},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={y-x-0.03:.3f}:d=0.03[a{i}]")
     cat = "".join(f"[v{i}][a{i}]" for i in range(n))
     voice = "highpass=f=85,afftdn=nr=10:nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7" if src != "hook" else "highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=9"
-    sp = 1.0 if src == "hook" else SPEED
+    sp = 1.0 if src == "hook" else (NAME_SPEED if sid.startswith("n") else SPEED)
     fc.append(f"{cat}concat=n={n}:v=1:a=1[vc0][ac0];[vc0]setpts=PTS/{sp}[vc];[ac0]atempo={sp},{voice},aresample=48000[ao]")
     out = f"{P}/assets/clips/{sid}.mp4"
     subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",f"{P}/src/{src}.mp4","-filter_complex",";".join(fc),

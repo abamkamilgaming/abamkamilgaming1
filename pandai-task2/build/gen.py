@@ -20,18 +20,20 @@ def at(seg, x, sped=True):
 
 # ---- people (name + role on screen: contest requirement) ----
 PEOPLE = {
-    "daris": ("Ahmad Daris Hasif", "Murid · SK Bunut Payung"),
-    "ust":   ("Ustazah Hasroha", "Guru · SK Bunut Payung"),
-    "pkp":   ("Cikgu Julaiha binti Dola", "Penolong Kanan Pentadbiran"),
-    "pkhem": ("Cikgu Zulkifli Barazali", "Penolong Kanan HEM"),
-    "gb":    ("Puan Suzilla binti Darus", "Guru Besar · SK Bunut Payung"),
+    "daris": ("Ahmad Daris Hasif", "Murid · Kelas 5 Cemerlang"),
+    "ust":   ("Ustazah Hasroha", "Guru · SK Bunut Payong"),
+    "pkp":   ("Pn. Julaiha binti Dollah", "PK Pentadbiran"),
+    "pkhem": ("En. Zulkifli bin Razali", "PK HEM"),
+    "gb":    ("Pn. Suzila bt Darus", "Guru Besar · SK Bunut Payong"),
 }
-LOWER = [("s03_daris", "daris"), ("s04_ust", "ust"), ("s05_pkp", "pkp"), ("s06_pkhem", "pkhem"),
+NAMES = [("n1_gb", "gb"), ("n2_pkp", "pkp"), ("n3_pkhem", "pkhem"), ("n4_ust", "ust"), ("n5_daris", "daris")]
+NAME_SPEED = 1.12
+LOWER = [("s03_daris", "daris"), ("s04_ust", "ust"), ("s05_pkp", "pkp"),
          ("s07_ust", "ust"), ("s08_pkp", "pkp"), ("s09_gb", "gb"), ("s10_ust", "ust")]
 
 # ---- captions: (segment, text, start, end) in verified source seconds; *word* = highlight ----
 CAPS = [
-    ("s02_intro", "Apa pendapat mereka tentang *Pandai School Tour?*", 0.00, 2.54),
+    ("s02_intro", "Apa pendapat mereka tentang *Pandai School Tour?*", 0.00, 2.70),
     ("s03_daris", "Saya suka aktiviti yang bermain *game* kali ni", 0.00, 2.40),
     ("s03_daris", "sebab saya suka main *game*", 2.40, 3.52),
     ("s04_ust", "Aktiviti yang paling *best* dalam tour kali ini,", 0.00, 2.30),
@@ -39,13 +41,12 @@ CAPS = [
     ("s05_pkp", "Menyediakan *hadiah* yang paling menarik", 0.00, 1.62),
     ("s05_pkp", "untuk murid-murid sertai game", 1.62, 3.08),
     ("s05_pkp", "di dalam apps *Pandai DELIMa*", 3.08, 5.40),
-    ("s06_pkhem", "Penggunaan *DELIMa* yang menggunakan apps *Pandai*", 0.00, 3.15),
     ("s07_ust", "Impaknya, murid *teruja* untuk mencuba.", 0.00, 2.75),
     ("s08_pkp", "Dengan adanya apps *Pandai*,", 0.00, 1.44),
     ("s08_pkp", "murid akan *aktif* di DELIMa", 1.44, 2.84),
     ("s08_pkp", "dan *seronok* untuk belajar.", 2.84, 4.25),
     ("s09_gb", "Semoga dengan hari ini,", 0.00, 1.74),
-    ("s09_gb", "murid SK Bunut Payung", 1.74, 3.20),
+    ("s09_gb", "murid SK Bunut Payong", 1.74, 3.20),
     ("s09_gb", "akan lebih *pandai-pandai.*", 3.20, 4.90),
     ("s10_ust", "Satu perkataan yang saya boleh bagi...", 0.00, 1.60),
 ]
@@ -92,7 +93,7 @@ for i, (seg, text, a, b) in enumerate(CAPS):
 low_times = []
 for i, (seg, who) in enumerate(LOWER):
     st, du = T[seg]
-    s0 = round(st + 0.12, 3); d0 = round(min(du - 0.25, 2.7), 3)
+    s0 = round(st + 0.12, 3); d0 = round(min(du - 0.25, 2.2), 3)
     if seg == "s10_ust": d0 = round(at("s10_ust", 1.5) - s0, 3)
     if seg == "s12_gb": d0 = 1.6
     low_times.append((s0, d0))
@@ -101,6 +102,18 @@ for i, (seg, who) in enumerate(LOWER):
         f'      <div class="lt clip" id="lt{i}" data-start="{s0}" data-duration="{d0}" data-track-index="5">'
         f'<div class="lt-in"><div class="lt-bar"></div><div class="lt-txt"><div class="lt-name">{html.escape(name)}</div>'
         f'<div class="lt-role">{html.escape(role)}</div></div></div></div>')
+
+# name round: one quick card per person
+name_cards, name_times = [], []
+for i, (seg, who) in enumerate(NAMES):
+    st, du = T[seg]
+    s0, d0 = round(st + 0.04, 3), round(du - 0.08, 3)
+    name_times.append((s0, d0))
+    nm, rl = PEOPLE[who]
+    name_cards.append(
+        f'      <div class="nc clip" id="nc{i}" data-start="{s0}" data-duration="{d0}" data-track-index="5">'
+        f'<div class="nc-in"><div class="nc-name">{html.escape(nm)}</div><div class="nc-role">{html.escape(rl)}</div></div></div>')
+ROUND = (T["n1_gb"][0], round(T["n5_daris"][0] + T["n5_daris"][1], 3))
 
 chip_times = []
 for i, (seg, lab, q) in enumerate(SECTIONS):
@@ -112,6 +125,7 @@ for i, (seg, lab, q) in enumerate(SECTIONS):
         f'<div class="chip-in"><div class="chip-lab">{lab}<span> / 3</span></div><div class="chip-q">{q}</div></div></div>')
 
 HOOK_END = T["s02_intro"][0]
+BARS = 3.95   # the clip's own TV colour-bar VFX starts here: keep it clean
 INTRO = T["s02_intro"]
 IN_D = round(INTRO[1] + 0.0, 3)
 
@@ -119,12 +133,11 @@ IN_D = round(INTRO[1] + 0.0, 3)
 bed_start = HOOK_END
 bed_dur = round(TOTAL - bed_start, 3)
 def rel(x): return round(x - bed_start, 3)
-lane = [{"t": 0, "v": 0.0}, {"t": 0.25, "v": 0.20}, {"t": rel(JOM[0]), "v": 0.20},
-        {"t": rel(END_START), "v": 0.62}, {"t": rel(TOTAL - 0.6), "v": 0.62}, {"t": rel(TOTAL), "v": 0.0}]
+lane = [{"t": 0, "v": 0.0}, {"t": 0.25, "v": 0.34}, {"t": rel(JOM[0]), "v": 0.34},
+        {"t": rel(END_START), "v": 0.85}, {"t": rel(TOTAL - 0.6), "v": 0.85}, {"t": rel(TOTAL), "v": 0.0}]
 automation = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": lane}]}).replace('"', "&quot;")
 
 SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
-    ("sfx-glitch", "glitch-1", HOOK_END, 0.82, 0.35),
     ("sfx-sparkle", "sparkle", HOOK_END + 0.25, 0.03, 0.40),
     ("sfx-wh1", "whoosh", chip_times[0][0] + 0.05, 0.16, 0.45),
     ("sfx-wh2", "whoosh-short", chip_times[1][0] + 0.05, 0.16, 0.45),
@@ -135,6 +148,8 @@ SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
     ("sfx-end", "impact-bass-2", END_START, 0.13, 0.55),
     ("sfx-end2", "sparkle", END_START + 0.15, 0.03, 0.35),
 ]
+for i, (s0, d0) in enumerate(name_times):
+    SFX.append((f"sfx-nc{i}", "whoosh-short" if i % 2 else "whoosh", s0 + 0.05, 0.16, 0.32))
 for i, (s0, d0) in enumerate(low_times):
     SFX.append((f"sfx-lt{i}", "click-soft" if i % 2 else "pop", s0 + 0.05, 0.07 if i % 2 else 0.12, 0.18))
 import subprocess
@@ -150,7 +165,7 @@ page = f"""<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Feedback Pandai School Tour — SK Bunut Payung</title>
+    <title>Feedback Pandai School Tour — SK Bunut Payong</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {{
@@ -188,6 +203,18 @@ page = f"""<!doctype html>
         color: #fff; padding: 10px 24px 14px; border-radius: 20px; background: rgba(8, 14, 12, 0.55); }}
 
       /* ---------- lower third: name + role (required by the task) ---------- */
+      #kenali {{ position: absolute; left: 0; right: 0; top: 250px; height: 140px; z-index: 58; }}
+      .kn-in {{ position: absolute; left: 124px; right: 124px; top: 0; text-align: center; }}
+      .kn-pill {{ display: inline-block; font-family: var(--font-display); font-size: 46px; color: #fff; background: var(--purple);
+        padding: 10px 28px 12px; border-radius: 16px; box-shadow: 0 8px 0 rgba(0,0,0,0.30); }}
+      .kn-count {{ display: table; margin: 14px auto 0; font-family: var(--font-ui); font-weight: 800; font-size: 30px; color: #fff;
+        background: rgba(8, 14, 12, 0.66); padding: 6px 18px; border-radius: 10px; }}
+      .nc {{ position: absolute; left: 0; right: 0; top: 1010px; height: 220px; z-index: 56; }}
+      .nc-in {{ position: absolute; left: 124px; right: 300px; top: 0; text-align: center; padding: 20px 18px 22px; border-radius: 24px;
+        background: rgba(255,255,255,0.97); box-shadow: 0 14px 34px rgba(0,0,0,0.35); border-bottom: 10px solid var(--green); }}
+      .nc-name {{ font-family: var(--font-ui); font-weight: 800; font-size: 46px; line-height: 1.1; color: #0e1a14; }}
+      .nc-role {{ display: inline-block; font-family: var(--font-ui); font-weight: 800; font-size: 32px; color: #fff; background: var(--green-deep);
+        padding: 6px 18px; border-radius: 10px; margin-top: 12px; }}
       .lt {{ position: absolute; left: 0; right: 0; top: 960px; height: 120px; z-index: 55; }}
       .lt-in {{ position: absolute; left: 124px; top: 0; display: flex; align-items: stretch; border-radius: 16px; overflow: hidden;
         background: rgba(255,255,255,0.96); box-shadow: 0 10px 30px rgba(0,0,0,0.30); }}
@@ -221,7 +248,7 @@ page = f"""<!doctype html>
       #intro {{ position: absolute; left: 124px; right: 124px; top: 248px; height: 460px; z-index: 70; text-align: center; }}
       .in-pill {{ display: inline-block; font-family: var(--font-ui); font-weight: 800; font-size: 30px; letter-spacing: 0.1em;
         color: #0e1a14; background: #fff; padding: 8px 22px; border-radius: 10px; box-shadow: 0 6px 0 rgba(0,0,0,0.35); }}
-      .in-logo {{ display: block; width: 500px; height: 355px; margin: 14px auto 0; object-fit: contain;
+      .in-logo {{ display: block; width: 330px; height: 234px; margin: 10px auto 0; object-fit: contain;
         filter: drop-shadow(0 14px 18px rgba(0,0,0,0.45)); }}
 
       /* ---------- MANTAP stamp ---------- */
@@ -263,12 +290,10 @@ page = f"""<!doctype html>
 {chr(10).join(videos)}
 
       <!-- HOOK: live "I'm With You" moment in the hall -->
-      <div id="hook" class="clip" data-start="0" data-duration="{HOOK_END}" data-track-index="3">
+      <div id="hook" class="clip" data-start="0" data-duration="{BARS}" data-track-index="3">
         <div class="hk-pill" id="hk-pill"><i>&#9835;</i> I'M WITH YOU <b>TREND</b></div>
-        <span class="hk-l1" id="hk-l1">Versi satu sekolah</span>
-        <span class="hk-l2" id="hk-l2">SK BUNUT<br />PAYUNG!</span>
       </div>
-      <div id="lyric" class="clip" data-start="0.15" data-duration="{round(HOOK_END - 0.2, 3)}" data-track-index="6">
+      <div id="lyric" class="clip" data-start="0.15" data-duration="{round(BARS - 0.15, 3)}" data-track-index="6">
         <div class="lyric-in" id="lyric-in">&#9835; It's a damn cold night &#9835;</div>
       </div>
 
@@ -280,6 +305,12 @@ page = f"""<!doctype html>
 
       <!-- Question chips -->
 {chr(10).join(chips)}
+
+      <!-- Name round: quick self-introductions -->
+      <div id="kenali" class="clip" data-start="{ROUND[0]}" data-duration="{round(ROUND[1] - ROUND[0], 3)}" data-track-index="4">
+        <div class="kn-in" id="kn-in"><span class="kn-pill">KENALI MEREKA</span><span class="kn-count" id="kn-count">5 orang &middot; 1 sekolah</span></div>
+      </div>
+{chr(10).join(name_cards)}
 
       <!-- Name + role lower thirds -->
 {chr(10).join(lowers)}
@@ -311,7 +342,7 @@ page = f"""<!doctype html>
         <img id="ec-logo" src="assets/img/pandai-school-tour.png" alt="Pandai School Tour" />
         <div id="ec-jom">Jom layari<br />Pandai!</div>
         <div id="ec-cta"><span class="ec-pill" id="ec-pill">Komen &ldquo;MANTAP&rdquo; kalau setuju!</span></div>
-        <div id="ec-tag">SK Bunut Payung &times; Pandai School Tour<br />#PandaiLensaChallenge</div>
+        <div id="ec-tag">SK Bunut Payong &times; Pandai School Tour<br />#PandaiLensaChallenge</div>
       </div>
       <div id="flash"></div>
 
@@ -336,11 +367,8 @@ page = f"""<!doctype html>
 
       // HOOK (text on frame 0 — it is the thumbnail)
       tl.fromTo("#hk-pill", {{ y: -20, opacity: 0.0 }}, {{ y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, 0);
-      tl.fromTo("#hk-l1", {{ scale: 0.9 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)" }}, 0);
-      tl.fromTo("#hk-l2", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)" }}, 0.35);
-      tl.to("#hk-l2", {{ scale: 1.06, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }}, 1.4);
       tl.fromTo("#lyric-in", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, 0.2);
-      tl.to(["#hook", "#lyric"], {{ opacity: 0, duration: 0.12 }}, {HOOK_END} - 0.12);
+      tl.to(["#hook", "#lyric"], {{ opacity: 0, duration: 0.1 }}, {BARS} - 0.1);
       tl.fromTo("#flash", {{ opacity: 0.85 }}, {{ opacity: 0, duration: 0.22, ease: "power2.out" }}, {HOOK_END});
 
       // INTRO
@@ -356,6 +384,15 @@ page = f"""<!doctype html>
         tl.to(c, {{ y: -50, opacity: 0, duration: 0.25, ease: "power2.in" }}, s + d - 0.27);
       }});
       tl.fromTo("#flash", {{ opacity: 0.35 }}, {{ opacity: 0, duration: 0.18 }}, {chip_times[1][0]});
+
+      // Name round
+      tl.fromTo("#kn-in", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }}, {ROUND[0]});
+      tl.to("#kn-in", {{ y: -40, opacity: 0, duration: 0.2, ease: "power2.in" }}, {ROUND[1]} - 0.22);
+      {json.dumps(name_times)}.forEach(([s, d], i) => {{
+        const c = "#nc" + i + " .nc-in";
+        tl.fromTo(c, {{ x: i % 2 ? -160 : 160, opacity: 0, scale: 0.9 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }}, s);
+        tl.to(c, {{ opacity: 0, duration: 0.1 }}, s + d - 0.1);
+      }});
 
       // Lower thirds: slide from left, hold, slide out
       {json.dumps(low_times)}.forEach(([s, d], i) => {{

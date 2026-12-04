@@ -2,12 +2,37 @@
  {
   "id": "s01_hook",
   "src": "hook",
-  "dur": 3.4
+  "dur": 4.4
  },
  {
   "id": "s02_intro",
   "src": "intro",
-  "dur": 2.6
+  "dur": 3.5
+ },
+ {
+  "id": "n1_gb",
+  "src": "nama_gb",
+  "dur": 4.4
+ },
+ {
+  "id": "n2_pkp",
+  "src": "nama_pkp",
+  "dur": 2.8
+ },
+ {
+  "id": "n3_pkhem",
+  "src": "nama_pkhem",
+  "dur": 2.233
+ },
+ {
+  "id": "n4_ust",
+  "src": "nama_ust",
+  "dur": 2.3
+ },
+ {
+  "id": "n5_daris",
+  "src": "nama_daris",
+  "dur": 3.3
  },
  {
   "id": "s03_daris",
@@ -23,11 +48,6 @@
   "id": "s05_pkp",
   "src": "akt_pkp",
   "dur": 5.3
- },
- {
-  "id": "s06_pkhem",
-  "src": "akt_pkhem",
-  "dur": 3.1
  },
  {
   "id": "s07_ust",
