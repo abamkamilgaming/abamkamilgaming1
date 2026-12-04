@@ -11,3 +11,4 @@ build/check.json
 build/check.err
 build/.draft*
 renders/
+__pycache__/
