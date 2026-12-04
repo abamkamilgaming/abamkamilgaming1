@@ -4,7 +4,10 @@ import json, os, html
 
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEED = 1.06
-segs = json.load(open(f"{P}/build/segments.json"))
+VARIANT = os.environ.get("VARIANT", "")
+SUFFIX = f"_{VARIANT}" if VARIANT else ""
+OUT = "index-45s.html" if VARIANT == "45" else "index.html"
+segs = json.load(open(f"{P}/build/segments{SUFFIX}.json"))
 T = {}
 t = 0.0
 for s in segs:
@@ -12,7 +15,10 @@ for s in segs:
     t += s["dur"]
 AROLL_END = round(t, 3)
 END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands after "Jom layari Pandai!"
-TOTAL = round(END_START + 2.6, 2)
+TOTAL = round(END_START + (2.0 if VARIANT == "45" else 2.6), 2)
+BED, BED_END = (0.45, 0.95) if VARIANT == "45" else (0.34, 0.85)
+ALIAS = {"s04_ust": "s04b_ust", "n1_gb": "n1b_gb"} if VARIANT == "45" else {}
+S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
 
 def at(seg, x, sped=True):
     """absolute time of a moment x (source-verified seconds) inside segment seg"""
@@ -50,6 +56,14 @@ CAPS = [
     ("s09_gb", "akan lebih *pandai-pandai.*", 3.20, 4.90),
     ("s10_ust", "Satu perkataan yang saya boleh bagi...", 0.00, 1.60),
 ]
+
+# variant: swap aliased segments, drop captions/lower thirds of removed segments
+if ALIAS:
+    NAMES = [(ALIAS.get(x, x), w) for x, w in NAMES]
+    LOWER = [(ALIAS.get(x, x), w) for x, w in LOWER]
+    CAPS = [c for c in CAPS if c[0] != "s04_ust"] + [("s04b_ust", "Murid boleh mencuba *kuis online.*", S04B[0], S04B[1])]
+LOWER = [l for l in LOWER if l[0] in T]
+CAPS = sorted([c for c in CAPS if c[0] in T], key=lambda c: T[c[0]][0] + c[2])
 
 MANTAP_T = at("s10_ust", 1.62)
 SECTIONS = [  # (segment it opens, label, question)
@@ -113,7 +127,7 @@ for i, (seg, who) in enumerate(NAMES):
     name_cards.append(
         f'      <div class="nc clip" id="nc{i}" data-start="{s0}" data-duration="{d0}" data-track-index="5">'
         f'<div class="nc-in"><div class="nc-name">{html.escape(nm)}</div><div class="nc-role">{html.escape(rl)}</div></div></div>')
-ROUND = (T["n1_gb"][0], round(T["n5_daris"][0] + T["n5_daris"][1], 3))
+ROUND = (T[NAMES[0][0]][0], round(T["n5_daris"][0] + T["n5_daris"][1], 3))
 
 chip_times = []
 for i, (seg, lab, q) in enumerate(SECTIONS):
@@ -133,8 +147,8 @@ IN_D = round(INTRO[1] + 0.0, 3)
 bed_start = HOOK_END
 bed_dur = round(TOTAL - bed_start, 3)
 def rel(x): return round(x - bed_start, 3)
-lane = [{"t": 0, "v": 0.0}, {"t": 0.25, "v": 0.34}, {"t": rel(JOM[0]), "v": 0.34},
-        {"t": rel(END_START), "v": 0.85}, {"t": rel(TOTAL - 0.6), "v": 0.85}, {"t": rel(TOTAL), "v": 0.0}]
+lane = [{"t": 0, "v": 0.0}, {"t": 0.25, "v": BED}, {"t": rel(JOM[0]), "v": BED},
+        {"t": rel(END_START), "v": BED_END}, {"t": rel(TOTAL - 0.6), "v": BED_END}, {"t": rel(TOTAL), "v": 0.0}]
 automation = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": lane}]}).replace('"', "&quot;")
 
 SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
@@ -430,5 +444,5 @@ page = f"""<!doctype html>
   </body>
 </html>
 """
-open(f"{P}/index.html", "w").write(page)
+open(f"{P}/{OUT}", "w").write(page)
 print("written", TOTAL, "s; end card at", END_START, "; mantap", MANTAP_T)

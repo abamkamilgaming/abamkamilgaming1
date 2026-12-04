@@ -22,6 +22,12 @@ SEGS = [
   ("s11_daris", "out_daris", 0.00, 1.70, []),
   ("s12_gb",    "out_gb",    0.00, 4.40, []),
 ]
+VARIANT = os.environ.get("VARIANT", "")
+SUFFIX = f"_{VARIANT}" if VARIANT else ""
+if VARIANT == "45":   # tight cut: ~45 s
+    REPL = {"n1_gb": ("n1b_gb", "nama_gb", 1.92, 5.45, []), "s04_ust": ("s04b_ust", "akt_ust", 3.30, 5.60, [])}
+    SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
+
 def parts(a, b, cuts):
     out, s = [], a
     for c0, c1 in cuts: out.append((s, c0)); s = c1
@@ -44,5 +50,5 @@ for sid, src, a, b, cuts in SEGS:
     d = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",out],capture_output=True,text=True).stdout)
     meta.append({"id": sid, "src": src, "dur": round(d, 3)})
     print(sid, round(d, 2))
-json.dump(meta, open(f"{P}/build/segments.json", "w"), indent=1)
+json.dump(meta, open(f"{P}/build/segments{SUFFIX}.json", "w"), indent=1)
 print("TOTAL", round(sum(m["dur"] for m in meta), 2))

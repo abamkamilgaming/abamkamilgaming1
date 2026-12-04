@@ -2,9 +2,12 @@
 # Measures each clip, keeps its suggested white-balance fix, layers the shared premium look on top.
 import json, subprocess, os
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-segs = json.load(open(f"{P}/build/segments.json"))
+VARIANT = os.environ.get("VARIANT", "")
+SUFFIX = f"_{VARIANT}" if VARIANT else ""
+FILE = "index-45s.html" if VARIANT == "45" else "index.html"
+segs = json.load(open(f"{P}/build/segments{SUFFIX}.json"))
 def hf(*a):
-    r = subprocess.run(["npx", "hyperframes", "media-treatment", *a, "--json"], cwd=P, capture_output=True, text=True)
+    r = subprocess.run(["npx", "hyperframes", "media-treatment", "--file", FILE, *a, "--json"], cwd=P, capture_output=True, text=True)
     return json.loads(r.stdout[r.stdout.find("{"):])
 for s in segs:
     sel = f"#v-{s['id']}"

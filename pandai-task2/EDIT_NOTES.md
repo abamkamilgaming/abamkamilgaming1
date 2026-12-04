@@ -41,3 +41,12 @@ python3 build/grade.py   # color grade (media-treatment) setiap klip
 npx hyperframes check --safe-zone tiktok
 npx hyperframes render -q looks --fps 30 -o renders/final.mp4   # SELEPAS approve
 ```
+
+## Versi 45s (`index-45s.html`, 44.8 s)
+
+Sama dengan versi penuh, kecuali: klip "hadiah" PK Pentadbiran dan "Semoga... pandai-pandai" Guru Besar dibuang, Ustazah (Soalan 1) terus ke "murid boleh mencuba kuis online", nama Guru Besar berhenti pada "...Guru Besar", end card 2.0 s, muzik lebih kuat (0.45 bawah suara, 0.95 end card).
+
+```
+VARIANT=45 python3 build/cut.py && VARIANT=45 python3 build/gen.py && VARIANT=45 python3 build/grade.py
+npx hyperframes render -c index-45s.html -q looks --fps 30 -o renders/final-45s.mp4   # SELEPAS approve
+```
