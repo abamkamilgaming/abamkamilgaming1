@@ -307,9 +307,6 @@ page = f"""<!doctype html>
 {chr(10).join(chips)}
 
       <!-- Name round: quick self-introductions -->
-      <div id="kenali" class="clip" data-start="{ROUND[0]}" data-duration="{round(ROUND[1] - ROUND[0], 3)}" data-track-index="4">
-        <div class="kn-in" id="kn-in"><span class="kn-pill">KENALI MEREKA</span><span class="kn-count" id="kn-count">5 orang &middot; 1 sekolah</span></div>
-      </div>
 {chr(10).join(name_cards)}
 
       <!-- Name + role lower thirds -->
@@ -386,8 +383,6 @@ page = f"""<!doctype html>
       tl.fromTo("#flash", {{ opacity: 0.35 }}, {{ opacity: 0, duration: 0.18 }}, {chip_times[1][0]});
 
       // Name round
-      tl.fromTo("#kn-in", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }}, {ROUND[0]});
-      tl.to("#kn-in", {{ y: -40, opacity: 0, duration: 0.2, ease: "power2.in" }}, {ROUND[1]} - 0.22);
       {json.dumps(name_times)}.forEach(([s, d], i) => {{
         const c = "#nc" + i + " .nc-in";
         tl.fromTo(c, {{ x: i % 2 ? -160 : 160, opacity: 0, scale: 0.9 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }}, s);

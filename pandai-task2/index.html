@@ -162,9 +162,6 @@
       <div data-hf-id="hf-2jcw" class="chip clip" id="chip2" data-start="47.666" data-duration="1.378" data-track-index="4"><div data-hf-id="hf-bdi3" class="chip-in"><div data-hf-id="hf-npdt" class="chip-lab">SOALAN 3<span data-hf-id="hf-s3fu"> / 3</span></div><div data-hf-id="hf-2u46" class="chip-q"><em data-hf-id="hf-11xv">Satu perkataan</em> je?</div></div></div>
 
       <!-- Name round: quick self-introductions -->
-      <div data-hf-id="hf-d0f8" id="kenali" class="clip" data-start="7.9" data-duration="15.033" data-track-index="4">
-        <div data-hf-id="hf-7yfc" class="kn-in" id="kn-in"><span data-hf-id="hf-f9c3" class="kn-pill">KENALI MEREKA</span><span data-hf-id="hf-7zkg" class="kn-count" id="kn-count">5 orang · 1 sekolah</span></div>
-      </div>
       <div data-hf-id="hf-nrg4" class="nc clip" id="nc0" data-start="7.94" data-duration="4.32" data-track-index="5"><div data-hf-id="hf-cz6n" class="nc-in"><div data-hf-id="hf-3axy" class="nc-name">Pn. Suzila bt Darus</div><div data-hf-id="hf-b321" class="nc-role">Guru Besar · SK Bunut Payong</div></div></div>
       <div data-hf-id="hf-yg67" class="nc clip" id="nc1" data-start="12.34" data-duration="2.72" data-track-index="5"><div data-hf-id="hf-lz1b" class="nc-in"><div data-hf-id="hf-6ubz" class="nc-name">Pn. Julaiha binti Dollah</div><div data-hf-id="hf-8ymt" class="nc-role">PK Pentadbiran</div></div></div>
       <div data-hf-id="hf-xrvf" class="nc clip" id="nc2" data-start="15.14" data-duration="2.153" data-track-index="5"><div data-hf-id="hf-lkqa" class="nc-in"><div data-hf-id="hf-ftwu" class="nc-name">En. Zulkifli bin Razali</div><div data-hf-id="hf-y6r9" class="nc-role">PK HEM</div></div></div>
@@ -285,8 +282,6 @@
       tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18 }, 36.066);
 
       // Name round
-      tl.fromTo("#kn-in", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 7.9);
-      tl.to("#kn-in", { y: -40, opacity: 0, duration: 0.2, ease: "power2.in" }, 22.933 - 0.22);
       [[7.94, 4.32], [12.34, 2.72], [15.14, 2.153], [17.373, 2.22], [19.673, 3.22]].forEach(([s, d], i) => {
         const c = "#nc" + i + " .nc-in";
         tl.fromTo(c, { x: i % 2 ? -160 : 160, opacity: 0, scale: 0.9 }, { x: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, s);
