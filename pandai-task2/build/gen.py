@@ -175,6 +175,9 @@ SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
     ("sfx-pop1", "pop", CHANT1[0] + 0.05, 0.12, 0.40),
     ("sfx-pop2", "pop", CHANT2[0] + 0.05, 0.12, 0.40),
     ("sfx-end", "impact-bass-2", END_START, 0.13, 0.55),
+    # user SFX (Drive "SFX"): "awkward" right after the hosts' "...Pandai School Tour, eh?"; "Fahhh" right after Ustazah's "MANTAP!"
+    ("sfx-awkward", "user-awkward-cut", T["s02_intro"][0] + 2.80, 1 / 30, 1.0),
+    ("sfx-fahhh", "user-fahhhh-cut", MANTAP_T + 0.69, 1 / 30, 1.0),
     ("sfx-end2", "sparkle", END_START + 0.15, 0.03, 0.35),
 ]
 if HOOK_ALT: SFX.append(("sfx-tepuk", "impact-bass-1", TEPUK_T + 0.05, 0.07, 0.45))

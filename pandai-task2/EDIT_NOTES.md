@@ -62,3 +62,8 @@ Untuk kes tuntutan hak cipta. Hook diganti dengan ice-breaker "Gosok... gosok...
 VARIANT=45 HOOK=alt python3 build/cut.py && VARIANT=45 HOOK=alt python3 build/gen.py && VARIANT=45 HOOK=alt python3 build/grade.py
 ```
 (`src/hook_alt.mp4` dibina dengan ffmpeg daripada klip 4K di atas + ekor color bar `src/hook.mp4`.)
+
+## SFX pengguna (Drive "SFX")
+- **Awkward**: 7.2 s, sejurus selepas hos tanya "...Pandai School Tour, eh?" (dalam ruang senyap sebelum pusingan nama).
+- **Fahhh**: 40.65 s, sejurus selepas Ustazah sebut "MANTAP!".
+Final 8 Mbps `*_SFX.mp4` dicampur terus (video disalin, tanpa encode semula); fail projek (`build/gen.py`) juga dikemaskini supaya render akan datang sama.
