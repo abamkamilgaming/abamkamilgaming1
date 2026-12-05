@@ -69,6 +69,9 @@ if ALIAS:
     NAMES = [(ALIAS.get(x, x), w) for x, w in NAMES]
     LOWER = [(ALIAS.get(x, x), w) for x, w in LOWER]
     CAPS = [c for c in CAPS if c[0] != "s04_ust"] + [("s04b_ust", "Murid boleh mencuba *kuis online.*", S04B[0], S04B[1])]
+if VARIANT == "30":
+    LOWER = LOWER + [("s09c_gb", "gb")]
+    CAPS = CAPS + [("s09c_gb", "Murid SK Bunut Payong", 0.00, 1.50), ("s09c_gb", "akan lebih *pandai-pandai.*", 1.50, 3.25)]
 LOWER = [l for l in LOWER if l[0] in T]
 NAMES = [n for n in NAMES if n[0] in T]
 CAPS = sorted([c for c in CAPS if c[0] in T], key=lambda c: T[c[0]][0] + c[2])
@@ -79,6 +82,8 @@ SECTIONS = [  # (segment it opens, label, question)
     ("s07_ust", "SOALAN 2", "<em>Impak</em> pada murid?"),
     ("s10_ust", "SOALAN 3", "<em>Satu perkataan</em> je?"),
 ]
+if VARIANT == "30":   # no Ustazah "teruja" clip: Question 2 opens on PK Pentadbiran
+    SECTIONS[1] = ("s08_pkp",) + SECTIONS[1][1:]
 
 CHANT1 = (at("s11_daris", 0.05), T["s12_gb"][0])
 CHANT2 = (T["s12_gb"][0], at("s12_gb", 1.70))

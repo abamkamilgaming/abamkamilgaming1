@@ -36,6 +36,9 @@ if VARIANT == "30":   # ~30 s: no name round (names stay as lower-thirds), no "k
     drop = ("n1_gb", "n2_pkp", "n3_pkhem", "n4_ust", "n5_daris", "s04_ust", "s05_pkp", "s09_gb")
     SEGS = [x for x in SEGS if x[0] not in drop]
     SEGS.insert([x[0] for x in SEGS].index("s03_daris") + 1, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))
+    # Guru Besar gets an answer too (not only the outro): her impact line replaces Ustazah's "teruja" clip
+    SEGS = [x for x in SEGS if x[0] != "s07_ust"]
+    SEGS.insert([x[0] for x in SEGS].index("s08_pkp") + 1, ("s09c_gb", "akt_gb", 9.00, 12.25, []))   # "murid SK Bunut Payong akan lebih pandai-pandai"
 os.makedirs(f"{P}/assets/{CLIPS}", exist_ok=True)
 # backup hooks (no "I'm With You" singing), each = a moment from Drive "Alternatives of 3 second hook" + the original TV colour bars
 #   alt  "Gosok... gosok... TEPUK!"   altB "Markah 7/10... nak sekali lagi tak? TAK!"   altC "4, 3, 2, 1... ALAMAK!"

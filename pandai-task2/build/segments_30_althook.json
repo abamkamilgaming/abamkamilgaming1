@@ -20,14 +20,14 @@
   "dur": 2.967
  },
  {
-  "id": "s07_ust",
-  "src": "imp_ust",
-  "dur": 2.667
- },
- {
   "id": "s08_pkp",
   "src": "imp_pkp",
   "dur": 4.0
+ },
+ {
+  "id": "s09c_gb",
+  "src": "akt_gb",
+  "dur": 3.033
  },
  {
   "id": "s10_ust",
