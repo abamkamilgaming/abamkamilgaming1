@@ -7,6 +7,9 @@ SPEED = 1.06
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
 OUT = "index-45s.html" if VARIANT == "45" else "index.html"
+HOOK_ALT = os.environ.get("HOOK") == "alt"
+if HOOK_ALT:
+    SUFFIX += "_althook"; OUT = OUT.replace(".html", "-althook.html")
 segs = json.load(open(f"{P}/build/segments{SUFFIX}.json"))
 T = {}
 t = 0.0
@@ -18,6 +21,7 @@ END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands aft
 TOTAL = round(END_START + (2.0 if VARIANT == "45" else 2.6), 2)
 BED, BED_END = (0.45, 0.95) if VARIANT == "45" else (0.34, 0.85)
 ALIAS = {"s04_ust": "s04b_ust"} if VARIANT == "45" else {}
+if HOOK_ALT: ALIAS = {**ALIAS, "s01_hook": "s01_hookalt"}
 S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
 
 def at(seg, x, sped=True):
@@ -141,6 +145,11 @@ for i, (seg, lab, q) in enumerate(SECTIONS):
 
 HOOK_END = T["s02_intro"][0]
 BARS = 3.95   # the clip's own TV colour-bar VFX starts here: keep it clean
+TEPUK_T = 3.35  # alt hook: the shouted "TEPUK!" + the hall's clap
+if HOOK_ALT: BARS = 4.10
+HK_PILL = "ENERGI <b>LEVEL MAX</b>" if HOOK_ALT else "<i>&#9835;</i> I'M WITH YOU <b>TREND</b>"
+HK_LYRIC = "&#9835; Gosok... gosok... &#9835;" if HOOK_ALT else "&#9835; It's a damn cold night &#9835;"
+LYRIC_END = TEPUK_T - 0.05 if HOOK_ALT else BARS
 INTRO = T["s02_intro"]
 IN_D = round(INTRO[1] + 0.0, 3)
 
@@ -163,6 +172,10 @@ SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
     ("sfx-end", "impact-bass-2", END_START, 0.13, 0.55),
     ("sfx-end2", "sparkle", END_START + 0.15, 0.03, 0.35),
 ]
+if HOOK_ALT: SFX.append(("sfx-tepuk", "impact-bass-1", TEPUK_T + 0.05, 0.07, 0.45))
+TEPUK_HTML = (f'      <div id="tepuk" class="clip" data-start="{TEPUK_T}" data-duration="{round(BARS - TEPUK_T, 3)}" data-track-index="6"><div id="tepuk-in">TEPUK!</div></div>\n') if HOOK_ALT else ""
+TEPUK_JS = (f'      tl.fromTo("#tepuk-in", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "back.out(3)" }}, {TEPUK_T});\n'
+            f'      tl.to("#tepuk", {{ opacity: 0, duration: 0.08 }}, {BARS} - 0.08);\n') if HOOK_ALT else ""
 for i, (s0, d0) in enumerate(name_times):
     SFX.append((f"sfx-nc{i}", "whoosh-short" if i % 2 else "whoosh", s0 + 0.05, 0.16, 0.32))
 for i, (s0, d0) in enumerate(low_times):
@@ -252,6 +265,9 @@ page = f"""<!doctype html>
       #hook {{ position: absolute; left: 124px; right: 124px; top: 250px; height: 470px; z-index: 70; text-align: center; }}
       .hk-pill {{ display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-ui); font-weight: 800; font-size: 30px;
         letter-spacing: 0.08em; color: #fff; background: #111; padding: 10px 22px; border-radius: 999px; border: 3px solid #fff; }}
+      #tepuk {{ position: absolute; left: 124px; right: 300px; top: 1040px; height: 200px; z-index: 72; text-align: center; }}
+      #tepuk-in {{ display: inline-block; font-family: var(--font-ui); font-weight: 900; font-size: 132px; line-height: 1; color: #ffd21f;
+        -webkit-text-stroke: 6px #111; paint-order: stroke fill; text-shadow: 0 8px 0 #111, 0 14px 30px rgba(0,0,0,.45); transform-origin: 50% 60%; }}
       .hk-pill i {{ font-style: normal; color: #fff; }}
       .hk-pill b {{ color: #fff; background: #fe2c55; padding: 0 10px; border-radius: 8px; }}
       .hk-l1, .hk-l2 {{ display: block; font-family: var(--font-display); line-height: 1.0; -webkit-text-stroke: 12px #0b1a12; paint-order: stroke fill;
@@ -306,12 +322,12 @@ page = f"""<!doctype html>
 
       <!-- HOOK: live "I'm With You" moment in the hall -->
       <div id="hook" class="clip" data-start="0" data-duration="{BARS}" data-track-index="3">
-        <div class="hk-pill" id="hk-pill"><i>&#9835;</i> I'M WITH YOU <b>TREND</b></div>
+        <div class="hk-pill" id="hk-pill">{HK_PILL}</div>
       </div>
-      <div id="lyric" class="clip" data-start="0.15" data-duration="{round(BARS - 0.15, 3)}" data-track-index="6">
-        <div class="lyric-in" id="lyric-in">&#9835; It's a damn cold night &#9835;</div>
+      <div id="lyric" class="clip" data-start="0.15" data-duration="{round(LYRIC_END - 0.15, 3)}" data-track-index="6">
+        <div class="lyric-in" id="lyric-in">{HK_LYRIC}</div>
       </div>
-
+{TEPUK_HTML}
       <!-- INTRO: presenters + Pandai School Tour logo -->
       <div id="intro" class="clip" data-start="{INTRO[0]}" data-duration="{IN_D}" data-track-index="3">
         <div class="in-pill" id="in-pill">FEEDBACK GURU &amp; MURID</div>
@@ -381,7 +397,7 @@ page = f"""<!doctype html>
       tl.fromTo("#hk-pill", {{ y: -20, opacity: 0.0 }}, {{ y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, 0);
       tl.fromTo("#lyric-in", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, 0.2);
       tl.to(["#hook", "#lyric"], {{ opacity: 0, duration: 0.1 }}, {BARS} - 0.1);
-      tl.fromTo("#flash", {{ opacity: 0.85 }}, {{ opacity: 0, duration: 0.22, ease: "power2.out" }}, {HOOK_END});
+{TEPUK_JS}      tl.fromTo("#flash", {{ opacity: 0.85 }}, {{ opacity: 0, duration: 0.22, ease: "power2.out" }}, {HOOK_END});
 
       // INTRO
       tl.fromTo("#in-pill", {{ y: -30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }}, {INTRO[0]} + 0.05);

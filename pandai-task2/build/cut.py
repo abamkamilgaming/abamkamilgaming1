@@ -24,11 +24,15 @@ SEGS = [
 ]
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
+HOOK = os.environ.get("HOOK", "")   # "alt": backup hook (no "I'm With You" singing)
 if VARIANT == "45":   # tight cut: ~45 s
     REPL = {"s04_ust": ("s04b_ust", "akt_ust", 3.30, 5.60, [])}
     SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
     i = [x[0] for x in SEGS].index("s04b_ust") + 1
     SEGS.insert(i, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))   # PK HEM: DELIMa + Pandai
+if HOOK == "alt":   # src/hook_alt.mp4 = "Gosok... gosok... TEPUK!" ice-breaker + the original TV colour bars
+    SEGS = [("s01_hookalt", "hook_alt", 0.00, 4.366, []) if x[0] == "s01_hook" else x for x in SEGS]
+    SUFFIX += "_althook"
 
 def parts(a, b, cuts):
     out, s = [], a
@@ -42,8 +46,8 @@ for sid, src, a, b, cuts in SEGS:
         fc.append(f"[0:v]trim={x}:{y},setpts=PTS-STARTPTS[v{i}]")
         fc.append(f"[0:a]atrim={x}:{y},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={y-x-0.03:.3f}:d=0.03[a{i}]")
     cat = "".join(f"[v{i}][a{i}]" for i in range(n))
-    voice = "highpass=f=85,afftdn=nr=10:nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7" if src != "hook" else "highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=9"
-    sp = 1.0 if src == "hook" else (NAME_SPEED if sid.startswith("n") else SPEED)
+    voice = "highpass=f=85,afftdn=nr=10:nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7" if not src.startswith("hook") else "highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=9"
+    sp = 1.0 if src.startswith("hook") else (NAME_SPEED if sid.startswith("n") else SPEED)
     fc.append(f"{cat}concat=n={n}:v=1:a=1[vc0][ac0];[vc0]setpts=PTS/{sp}[vc];[ac0]atempo={sp},{voice},aresample=48000[ao]")
     out = f"{P}/assets/clips/{sid}.mp4"
     subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",f"{P}/src/{src}.mp4","-filter_complex",";".join(fc),

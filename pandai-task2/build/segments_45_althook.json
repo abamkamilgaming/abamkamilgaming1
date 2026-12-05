@@ -1,0 +1,77 @@
+[
+ {
+  "id": "s01_hookalt",
+  "src": "hook_alt",
+  "dur": 4.4
+ },
+ {
+  "id": "s02_intro",
+  "src": "intro",
+  "dur": 3.5
+ },
+ {
+  "id": "n1_gb",
+  "src": "nama_gb",
+  "dur": 4.4
+ },
+ {
+  "id": "n2_pkp",
+  "src": "nama_pkp",
+  "dur": 2.8
+ },
+ {
+  "id": "n3_pkhem",
+  "src": "nama_pkhem",
+  "dur": 2.0
+ },
+ {
+  "id": "n4_ust",
+  "src": "nama_ust",
+  "dur": 2.3
+ },
+ {
+  "id": "n5_daris",
+  "src": "nama_daris",
+  "dur": 3.3
+ },
+ {
+  "id": "s03_daris",
+  "src": "akt_daris",
+  "dur": 3.533
+ },
+ {
+  "id": "s04b_ust",
+  "src": "akt_ust",
+  "dur": 2.233
+ },
+ {
+  "id": "s06_pkhem",
+  "src": "akt_pkhem",
+  "dur": 3.1
+ },
+ {
+  "id": "s07_ust",
+  "src": "imp_ust",
+  "dur": 2.767
+ },
+ {
+  "id": "s08_pkp",
+  "src": "imp_pkp",
+  "dur": 4.1
+ },
+ {
+  "id": "s10_ust",
+  "src": "kata_ust",
+  "dur": 2.967
+ },
+ {
+  "id": "s11_daris",
+  "src": "out_daris",
+  "dur": 1.667
+ },
+ {
+  "id": "s12_gb",
+  "src": "out_gb",
+  "dur": 4.2
+ }
+]

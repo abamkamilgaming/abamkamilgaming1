@@ -53,3 +53,12 @@ npx hyperframes render -c index-45s.html -q looks --fps 30 -o renders/final-45s.
 
 v4: nama Guru Besar disebut penuh ("Guru Besar SK Bunut Payong"); klip nama PKHEM berhenti tepat selepas "PK HEM" (bunyi "S" dibuang) — terpakai pada kedua-dua versi.
 v5 (45s sahaja): klip aktiviti PK HEM ditambah dalam Soalan 1 selepas Ustazah: "Penggunaan DELIMa yang menggunakan apps Pandai" (3.1 s). Chip soalan dikekalkan. Final: H.264 1080x1920 60 fps 10 Mbps.
+
+## Hook backup (`index-45s-althook.html`) — tanpa nyanyian "I'm With You"
+
+Untuk kes tuntutan hak cipta. Hook diganti dengan ice-breaker "Gosok... gosok... TEPUK!" (Drive: *Alternatives of 3 second hook* / `20261203_085455.mp4`, 14.0–15.0 s + 15.6–18.7 s): fasilitator meluru ke kamera sambil tunjuk jari, kemudian "TEPUK!" + tepukan dewan. Spektrogram disemak: tiada muzik latar, hanya suara + tepukan. Color bar TV asal (`hook.mp4` 4.10–4.36 s) dikekalkan. Teks: pil "ENERGI LEVEL MAX", lirik "♫ Gosok... gosok... ♫", "TEPUK!" besar + impact.
+
+```
+VARIANT=45 HOOK=alt python3 build/cut.py && VARIANT=45 HOOK=alt python3 build/gen.py && VARIANT=45 HOOK=alt python3 build/grade.py
+```
+(`src/hook_alt.mp4` dibina dengan ffmpeg daripada klip 4K di atas + ekor color bar `src/hook.mp4`.)
