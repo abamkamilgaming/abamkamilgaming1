@@ -30,6 +30,13 @@ if VARIANT == "45":   # tight cut: ~45 s
     SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
     i = [x[0] for x in SEGS].index("s04b_ust") + 1
     SEGS.insert(i, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))   # PK HEM: DELIMa + Pandai
+CLIPS = "clips"
+if VARIANT == "30":   # ~30 s: no name round (names stay as lower-thirds), no "kuis online", speech 1.10x
+    SPEED = 1.10; CLIPS = "clips30"
+    drop = ("n1_gb", "n2_pkp", "n3_pkhem", "n4_ust", "n5_daris", "s04_ust", "s05_pkp", "s09_gb")
+    SEGS = [x for x in SEGS if x[0] not in drop]
+    SEGS.insert([x[0] for x in SEGS].index("s03_daris") + 1, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))
+os.makedirs(f"{P}/assets/{CLIPS}", exist_ok=True)
 # backup hooks (no "I'm With You" singing), each = a moment from Drive "Alternatives of 3 second hook" + the original TV colour bars
 #   alt  "Gosok... gosok... TEPUK!"   altB "Markah 7/10... nak sekali lagi tak? TAK!"   altC "4, 3, 2, 1... ALAMAK!"
 HOOK_DUR = {"alt": 4.366, "altB": 5.333, "altC": 4.633}
@@ -52,7 +59,7 @@ for sid, src, a, b, cuts in SEGS:
     voice = "highpass=f=85,afftdn=nr=10:nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7" if not src.startswith("hook") else "highpass=f=60,loudnorm=I=-15:TP=-1.5:LRA=9"
     sp = 1.0 if src.startswith("hook") else (NAME_SPEED if sid.startswith("n") else SPEED)
     fc.append(f"{cat}concat=n={n}:v=1:a=1[vc0][ac0];[vc0]setpts=PTS/{sp}[vc];[ac0]atempo={sp},{voice},aresample=48000[ao]")
-    out = f"{P}/assets/clips/{sid}.mp4"
+    out = f"{P}/assets/{CLIPS}/{sid}.mp4"
     subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",f"{P}/src/{src}.mp4","-filter_complex",";".join(fc),
         "-map","[vc]","-map","[ao]","-c:v","libx264","-preset","medium","-crf","17","-pix_fmt","yuv420p","-r","30",
         "-c:a","aac","-b:a","192k","-movflags","+faststart",out], check=True)

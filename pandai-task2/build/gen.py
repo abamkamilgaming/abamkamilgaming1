@@ -3,10 +3,11 @@
 import json, os, html
 
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPEED = 1.06
+SPEED = 1.10 if os.environ.get("VARIANT") == "30" else 1.06
+CLIPS = "clips30" if os.environ.get("VARIANT") == "30" else "clips"
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
-OUT = "index-45s.html" if VARIANT == "45" else "index.html"
+OUT = {"45": "index-45s.html", "30": "index-30s.html"}.get(VARIANT, "index.html")
 HOOK = os.environ.get("HOOK", "")
 HOOK_ALT = bool(HOOK)
 if HOOK_ALT:
@@ -19,8 +20,8 @@ for s in segs:
     t += s["dur"]
 AROLL_END = round(t, 3)
 END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands after "Jom layari Pandai!"
-TOTAL = round(END_START + (2.0 if VARIANT == "45" else 2.6), 2)
-BED, BED_END = (0.45, 0.95) if VARIANT == "45" else (0.34, 0.85)
+TOTAL = round(END_START + {"45": 2.0, "30": 1.5}.get(VARIANT, 2.6), 2)
+BED, BED_END = (0.45, 0.95) if VARIANT in ("45", "30") else (0.34, 0.85)
 ALIAS = {"s04_ust": "s04b_ust"} if VARIANT == "45" else {}
 if HOOK_ALT: ALIAS = {**ALIAS, "s01_hook": f"s01_hook{HOOK.lower()}"}
 S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
@@ -69,6 +70,7 @@ if ALIAS:
     LOWER = [(ALIAS.get(x, x), w) for x, w in LOWER]
     CAPS = [c for c in CAPS if c[0] != "s04_ust"] + [("s04b_ust", "Murid boleh mencuba *kuis online.*", S04B[0], S04B[1])]
 LOWER = [l for l in LOWER if l[0] in T]
+NAMES = [n for n in NAMES if n[0] in T]
 CAPS = sorted([c for c in CAPS if c[0] in T], key=lambda c: T[c[0]][0] + c[2])
 
 MANTAP_T = at("s10_ust", 1.62)
@@ -95,7 +97,7 @@ videos, caps, lowers, chips = [], [], [], []
 for s in segs:
     st, du = T[s["id"]]
     videos.append(
-        f'      <div class="vwrap" id="w-{s["id"]}"><video id="v-{s["id"]}" class="clip aroll" src="assets/clips/{s["id"]}.mp4" '
+        f'      <div class="vwrap" id="w-{s["id"]}"><video id="v-{s["id"]}" class="clip aroll" src="assets/{CLIPS}/{s["id"]}.mp4" '
         f'data-start="{st}" data-duration="{du}" data-track-index="0" playsinline data-has-audio="true"></video></div>')
 
 cap_times = []
@@ -133,7 +135,7 @@ for i, (seg, who) in enumerate(NAMES):
     name_cards.append(
         f'      <div class="nc clip" id="nc{i}" data-start="{s0}" data-duration="{d0}" data-track-index="5">'
         f'<div class="nc-in"><div class="nc-name">{html.escape(nm)}</div><div class="nc-role">{html.escape(rl)}</div></div></div>')
-ROUND = (T[NAMES[0][0]][0], round(T["n5_daris"][0] + T["n5_daris"][1], 3))
+
 
 chip_times = []
 for i, (seg, lab, q) in enumerate(SECTIONS):

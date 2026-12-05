@@ -4,7 +4,7 @@ import json, subprocess, os
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
-FILE = "index-45s.html" if VARIANT == "45" else "index.html"
+FILE = {"45": "index-45s.html", "30": "index-30s.html"}.get(VARIANT, "index.html")
 HOOK = os.environ.get("HOOK", "")
 if HOOK:
     SUFFIX += f"_{HOOK.lower()}hook"; FILE = FILE.replace(".html", f"-{HOOK.lower()}hook.html")
