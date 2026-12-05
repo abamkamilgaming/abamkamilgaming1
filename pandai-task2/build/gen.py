@@ -21,7 +21,7 @@ for s in segs:
 AROLL_END = round(t, 3)
 END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands after "Jom layari Pandai!"
 TOTAL = round(END_START + {"45": 2.0, "30": 1.5}.get(VARIANT, 2.6), 2)
-BED, BED_END = (0.45, 0.95) if VARIANT in ("45", "30") else (0.34, 0.85)
+BED, BED_END = {"45": (0.45, 0.95), "30": (0.56, 1.0)}.get(VARIANT, (0.34, 0.85))
 ALIAS = {"s04_ust": "s04b_ust"} if VARIANT == "45" else {}
 if HOOK_ALT: ALIAS = {**ALIAS, "s01_hook": f"s01_hook{HOOK.lower()}"}
 S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
