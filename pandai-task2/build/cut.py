@@ -30,9 +30,12 @@ if VARIANT == "45":   # tight cut: ~45 s
     SEGS = [REPL.get(x[0], x) for x in SEGS if x[0] not in ("s05_pkp", "s09_gb")]
     i = [x[0] for x in SEGS].index("s04b_ust") + 1
     SEGS.insert(i, ("s06_pkhem", "akt_pkhem", 1.96, 5.15, []))   # PK HEM: DELIMa + Pandai
-if HOOK == "alt":   # src/hook_alt.mp4 = "Gosok... gosok... TEPUK!" ice-breaker + the original TV colour bars
-    SEGS = [("s01_hookalt", "hook_alt", 0.00, 4.366, []) if x[0] == "s01_hook" else x for x in SEGS]
-    SUFFIX += "_althook"
+# backup hooks (no "I'm With You" singing), each = a moment from Drive "Alternatives of 3 second hook" + the original TV colour bars
+#   alt  "Gosok... gosok... TEPUK!"   altB "Markah 7/10... nak sekali lagi tak? TAK!"   altC "4, 3, 2, 1... ALAMAK!"
+HOOK_DUR = {"alt": 4.366, "altB": 5.333, "altC": 4.633}
+if HOOK in HOOK_DUR:
+    SEGS = [(f"s01_hook{HOOK.lower()}", f"hook_{HOOK}", 0.00, HOOK_DUR[HOOK], []) if x[0] == "s01_hook" else x for x in SEGS]
+    SUFFIX += f"_{HOOK.lower()}hook"
 
 def parts(a, b, cuts):
     out, s = [], a

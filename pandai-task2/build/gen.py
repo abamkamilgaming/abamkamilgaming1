@@ -7,9 +7,10 @@ SPEED = 1.06
 VARIANT = os.environ.get("VARIANT", "")
 SUFFIX = f"_{VARIANT}" if VARIANT else ""
 OUT = "index-45s.html" if VARIANT == "45" else "index.html"
-HOOK_ALT = os.environ.get("HOOK") == "alt"
+HOOK = os.environ.get("HOOK", "")
+HOOK_ALT = bool(HOOK)
 if HOOK_ALT:
-    SUFFIX += "_althook"; OUT = OUT.replace(".html", "-althook.html")
+    SUFFIX += f"_{HOOK.lower()}hook"; OUT = OUT.replace(".html", f"-{HOOK.lower()}hook.html")
 segs = json.load(open(f"{P}/build/segments{SUFFIX}.json"))
 T = {}
 t = 0.0
@@ -21,7 +22,7 @@ END_START = round(T["s12_gb"][0] + 3.96 / SPEED + 0.1, 2)   # end card lands aft
 TOTAL = round(END_START + (2.0 if VARIANT == "45" else 2.6), 2)
 BED, BED_END = (0.45, 0.95) if VARIANT == "45" else (0.34, 0.85)
 ALIAS = {"s04_ust": "s04b_ust"} if VARIANT == "45" else {}
-if HOOK_ALT: ALIAS = {**ALIAS, "s01_hook": "s01_hookalt"}
+if HOOK_ALT: ALIAS = {**ALIAS, "s01_hook": f"s01_hook{HOOK.lower()}"}
 S04B = (0.0, 2.10)   # verified word span of s04b_ust (sped seconds x SPEED)
 
 def at(seg, x, sped=True):
@@ -145,10 +146,14 @@ for i, (seg, lab, q) in enumerate(SECTIONS):
 
 HOOK_END = T["s02_intro"][0]
 BARS = 3.95   # the clip's own TV colour-bar VFX starts here: keep it clean
-TEPUK_T = 3.35  # alt hook: the shouted "TEPUK!" + the hall's clap
-if HOOK_ALT: BARS = 4.10
-HK_PILL = "ENERGI <b>LEVEL MAX</b>" if HOOK_ALT else "<i>&#9835;</i> I'M WITH YOU <b>TREND</b>"
-HK_LYRIC = "&#9835; Gosok... gosok... &#9835;" if HOOK_ALT else "&#9835; It's a damn cold night &#9835;"
+# backup hooks: (colour bars start, punch time, pill, lyric line, punch word)
+ALT = {"alt":  (4.10, 3.35, "ENERGI <b>LEVEL MAX</b>", "&#9835; Gosok... gosok... &#9835;", "TEPUK!"),
+       "altB": (5.05, 4.49, "REAKSI MURID <b>NO FILTER</b>", "&ldquo;Markah 7/10... nak sekali lagi tak?&rdquo;", "TAK!"),
+       "altC": (4.35, 3.48, "KUIZ <b>DETIK CEMAS</b>", "4... 3... 2... 1...", "ALAMAK!")}
+HK_PILL = "<i>&#9835;</i> I'M WITH YOU <b>TREND</b>"
+HK_LYRIC = "&#9835; It's a damn cold night &#9835;"
+TEPUK_T, PUNCH = 3.35, "TEPUK!"
+if HOOK_ALT: BARS, TEPUK_T, HK_PILL, HK_LYRIC, PUNCH = ALT[HOOK]
 LYRIC_END = TEPUK_T - 0.05 if HOOK_ALT else BARS
 INTRO = T["s02_intro"]
 IN_D = round(INTRO[1] + 0.0, 3)
@@ -173,7 +178,7 @@ SFX = [  # (id, file, time the hit should land, peak offset in file, volume)
     ("sfx-end2", "sparkle", END_START + 0.15, 0.03, 0.35),
 ]
 if HOOK_ALT: SFX.append(("sfx-tepuk", "impact-bass-1", TEPUK_T + 0.05, 0.07, 0.45))
-TEPUK_HTML = (f'      <div id="tepuk" class="clip" data-start="{TEPUK_T}" data-duration="{round(BARS - TEPUK_T, 3)}" data-track-index="6"><div id="tepuk-in">TEPUK!</div></div>\n') if HOOK_ALT else ""
+TEPUK_HTML = (f'      <div id="tepuk" class="clip" data-start="{TEPUK_T}" data-duration="{round(BARS - TEPUK_T, 3)}" data-track-index="6"><div id="tepuk-in">{PUNCH}</div></div>\n') if HOOK_ALT else ""
 TEPUK_JS = (f'      tl.fromTo("#tepuk-in", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "back.out(3)" }}, {TEPUK_T});\n'
             f'      tl.to("#tepuk", {{ opacity: 0, duration: 0.08 }}, {BARS} - 0.08);\n') if HOOK_ALT else ""
 for i, (s0, d0) in enumerate(name_times):
