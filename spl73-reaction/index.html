@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #04060d; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 70%, #0d1a33 0%, #04060d 70%); }
+      #face-panel { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; overflow: hidden; z-index: 3; }
+      #face-shake, #face-cam { position: absolute; inset: 0; }
+      #face-cam { transform-origin: 50% 46%; }
+      #face { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; object-fit: cover; }
+      #trl-panel { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; overflow: hidden; z-index: 2; }
+      #trl-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1160px; object-fit: cover; }
+      #trl-shake, #trl-push, #trl-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1160px; }
+      #trl-cam, #trl-push { transform-origin: 50% 50%; }
+      #trl { position: absolute; left: 0; top: 325px; width: 1080px; height: 510px; }
+      #seam { position: absolute; left: 0; top: 757px; width: 1080px; height: 6px; z-index: 4;
+        background: linear-gradient(90deg, rgba(140,220,255,0) 0%, #bdefff 30%, #ffffff 50%, #bdefff 70%, rgba(140,220,255,0) 100%);
+        box-shadow: 0 0 22px rgba(140,220,255,0.75), 0 0 60px rgba(140,220,255,0.35); }
+      #captions, #overlays { z-index: 10; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-tmat" id="root" data-composition-id="main" data-start="0" data-duration="149.667" data-width="1080" data-height="1920">
+      <div data-hf-id="hf-2xc0" id="bg"></div>
+      <div data-hf-id="hf-517o" id="trl-panel">
+        <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:-0.4,&quot;contrast&quot;:0,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.1},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0.9,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-pvmy" id="trl-bg" class="clip" src="assets/media/trailer.mp4" data-start="0" data-duration="149.667" data-track-index="2" muted playsinline></video>
+        <div data-hf-id="hf-3f7k" id="trl-shake"><div data-hf-id="hf-yvnu" id="trl-push"><div data-hf-id="hf-gm7r" id="trl-cam">
+          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:0.75,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.08,&quot;shadows&quot;:0.05,&quot;whites&quot;:0,&quot;blacks&quot;:-0.04,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0.1,&quot;saturation&quot;:0.03},&quot;details&quot;:{&quot;vignette&quot;:0.2,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-ynlb" id="trl" class="clip" src="assets/media/trailer.mp4" data-start="0" data-duration="149.667" data-track-index="1" muted playsinline></video>
+        </div></div></div>
+      </div>
+      <div data-hf-id="hf-t51n" id="face-panel">
+        <div data-hf-id="hf-z8e3" id="face-shake"><div data-hf-id="hf-03c0" id="face-cam">
+          <video data-color-grading="{&quot;preset&quot;:&quot;skin-soft&quot;,&quot;intensity&quot;:0.6,&quot;adjust&quot;:{&quot;exposure&quot;:0.04,&quot;contrast&quot;:0.06,&quot;highlights&quot;:-0.1,&quot;shadows&quot;:0.12,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.03,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.05,&quot;saturation&quot;:0.04},&quot;details&quot;:{&quot;vignette&quot;:0.15,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-quw7" id="face" class="clip" src="assets/media/face.mp4" data-start="0" data-duration="149.667" data-track-index="0" muted playsinline></video>
+        </div></div>
+      </div>
+      <div data-hf-id="hf-f66z" id="seam"></div>
+      <div data-hf-id="hf-s4wn" id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="149.667" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <div data-hf-id="hf-w31m" id="overlays" data-composition-id="overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="149.667" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio data-hf-id="hf-hiem" id="mix" class="clip" src="assets/media/mix.wav" data-start="0" data-duration="149.667" data-volume="1" data-track-index="10"></audio>
+      <audio data-hf-id="hf-2yux" id="sfx0" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.23" data-duration="2.1" data-volume="0.55" data-track-index="20"></audio>
+      <audio data-hf-id="hf-h6l7" id="sfx1" class="clip" src="assets/sfx/glitch-1.mp3" data-start="3.86" data-duration="1.2" data-volume="0.32" data-track-index="21"></audio>
+      <audio data-hf-id="hf-2tfv" id="sfx2" class="clip" src="assets/sfx/pop.mp3" data-start="4.00" data-duration="0.7" data-volume="0.4" data-track-index="22"></audio>
+      <audio data-hf-id="hf-76a5" id="sfx3" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="20.39" data-duration="2.5" data-volume="0.5" data-track-index="20"></audio>
+      <audio data-hf-id="hf-liqs" id="sfx4" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="35.06" data-duration="2.1" data-volume="0.5" data-track-index="21"></audio>
+      <audio data-hf-id="hf-3mvl" id="sfx5" class="clip" src="assets/sfx/sparkle.mp3" data-start="35.33" data-duration="1.8" data-volume="0.35" data-track-index="22"></audio>
+      <audio data-hf-id="hf-zepe" id="sfx6" class="clip" src="assets/sfx/whoosh.mp3" data-start="61.05" data-duration="0.57" data-volume="0.45" data-track-index="20"></audio>
+      <audio data-hf-id="hf-1dvd" id="sfx7" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="61.15" data-duration="2.5" data-volume="0.45" data-track-index="21"></audio>
+      <audio data-hf-id="hf-vy2h" id="sfx8" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="76.09" data-duration="2.5" data-volume="0.55" data-track-index="22"></audio>
+      <audio data-hf-id="hf-1nex" id="sfx9" class="clip" src="assets/sfx/pop.mp3" data-start="76.28" data-duration="0.7" data-volume="0.4" data-track-index="20"></audio>
+      <audio data-hf-id="hf-8o2d" id="sfx10" class="clip" src="assets/sfx/riser.mp3" data-start="116.14" data-duration="3.2" data-volume="0.32" data-track-index="21"></audio>
+      <audio data-hf-id="hf-0ry2" id="sfx11" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="119.12" data-duration="2.1" data-volume="0.6" data-track-index="22"></audio>
+      <audio data-hf-id="hf-ynk0" id="sfx12" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="129.12" data-duration="0.57" data-volume="0.4" data-track-index="20"></audio>
+      <audio data-hf-id="hf-hnck" id="sfx13" class="clip" src="assets/sfx/pop.mp3" data-start="146.84" data-duration="0.7" data-volume="0.45" data-track-index="21"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+            tl.set("#trl-push", {scale: 1}, 0);
+      tl.set("#face-cam", {scale: 1}, 0);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 0);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 3.63);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 5.33);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 10.10);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 12.67);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 15.97);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 20.07);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 25.73);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 29.37);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 34.63);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 40.27);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 43.33);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 48.03);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 52.77);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 55.20);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 57.07);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 58.63);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 62.83);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 68.00);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 72.47);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 85.10);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 89.53);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 93.03);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 98.53);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 100.57);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 105.83);
+      tl.set("#trl-cam", {scale: 2.2745, x: -0.0}, 111.77);
+      tl.to("#trl-cam", {scale: 1.0, x: -0.0, duration: 0.45, ease: "power3.inOut"}, 119.00);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 123.10);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 129.17);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 132.60);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 134.27);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 138.73);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 140.33);
+      tl.set("#trl-cam", {scale: 1.0, x: -0.0}, 146.80);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 3.59, ease: "none"}, 0.00);
+      tl.set("#trl-push", {scale: 1}, 3.63);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.73, ease: "none"}, 5.33);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 2.53, ease: "none"}, 10.10);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 3.26, ease: "none"}, 12.67);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.06, ease: "none"}, 15.97);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.63, ease: "none"}, 20.07);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 3.59, ease: "none"}, 25.73);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.23, ease: "none"}, 29.37);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.59, ease: "none"}, 34.63);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 3.03, ease: "none"}, 40.27);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.66, ease: "none"}, 43.33);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.69, ease: "none"}, 48.03);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 2.39, ease: "none"}, 52.77);
+      tl.set("#trl-push", {scale: 1}, 55.20);
+      tl.set("#trl-push", {scale: 1}, 57.07);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.16, ease: "none"}, 58.63);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.13, ease: "none"}, 62.83);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.43, ease: "none"}, 68.00);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 12.59, ease: "none"}, 72.47);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 4.39, ease: "none"}, 85.10);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 3.46, ease: "none"}, 89.53);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.46, ease: "none"}, 93.03);
+      tl.set("#trl-push", {scale: 1}, 98.53);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.23, ease: "none"}, 100.57);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 5.89, ease: "none"}, 105.83);
+      tl.fromTo("#trl-push", {scale: 1}, {scale: 1.05, duration: 7.19, ease: "none"}, 111.77);
+      tl.set("#trl-push", {scale: 1}, 119.00);
+      tl.set("#trl-push", {scale: 1}, 123.10);
+      tl.set("#trl-push", {scale: 1}, 129.17);
+      tl.set("#trl-push", {scale: 1}, 132.60);
+      tl.set("#trl-push", {scale: 1}, 134.27);
+      tl.set("#trl-push", {scale: 1}, 138.73);
+      tl.set("#trl-push", {scale: 1}, 140.33);
+      tl.set("#trl-push", {scale: 1}, 146.80);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 0.06);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 0.66);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 1.46);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 2.16);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 2.86);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 3.61);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 24.76);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 25.61);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 26.33);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 29.18);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 35.93);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 39.98);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 40.65);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 43.15);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 76.46);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 77.11);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 77.86);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 78.61);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 79.26);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 81.76);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 82.56);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 85.06);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 90.06);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 93.01);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 107.92);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 109.87);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 116.68);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 118.53);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 120.14);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 122.94);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 127.47);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 134.22);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 136.75);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 140.28);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 142.62);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 143.82);
+      tl.fromTo("#face-cam", {scale: 1}, {scale: 1.16, duration: 0.14, ease: "expo.out"}, 147.04);
+      tl.to("#face-cam", {scale: 1, duration: 0.3, ease: "power2.inOut"}, 149.49);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 0.30);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 20.46);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 35.13);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 61.22);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 76.16);
+      tl.to(["#face-shake", "#trl-shake"], {keyframes: [{x: 14, y: -10}, {x: -12, y: 8}, {x: 9, y: 6}, {x: -6, y: -5}, {x: 3, y: 2}, {x: 0, y: 0}], duration: 0.36, ease: "none"}, 119.19);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

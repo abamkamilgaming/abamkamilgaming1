@@ -1,0 +1,42 @@
+"""Edit decision list for the SPL 7.3 trailer reaction (source: Main footage/1.mp4).
+Each row: (src_in, src_out, framing, note[, trailer_src]) — trailer_src swaps the lower-panel picture. framing: fill = trailer cropped to fill the
+lower panel (Thejonathon look), fit = whole 16:9 frame over a blurred copy (title cards)."""
+EDL = [
+    # HOOK — flash-forward: "No! No! No!" as Asmodeus is revealed
+    (373.72, 377.35, "fill", "HOOK no no no", 374.10),
+    # intro
+    (171.25, 172.95, "fill", "Baiklah, ini dia!", 180.20),
+    (186.55, 191.50, "fill", "Tsaritsa reveal / all votes counted"),
+    (197.85, 200.35, "fill", "It's absurd! beyond absurd"),
+    (201.95, 205.25, "fill", "The Hollowing. Started again"),
+    (205.90, 209.85, "fill", "Being loved by no god"),
+    (216.55, 222.15, "fill", "Danica card + Step aside + WOW"),
+    (228.30, 231.75, "fill", "WOOHOO"),
+    (240.10, 245.35, "fill", "survive by any means necessary"),
+    (246.55, 252.05, "fill", "Anastasya card + YAAA"),
+    (255.55, 258.60, "fill", "Oh my god"),
+    (299.55, 304.40, "fill", "External threat. Commence purge"),
+    (305.75, 310.55, "fill", "Heavenly Principles? This power"),
+    (313.25, 315.65, "fill", "Neutralizing target. Wait!"),
+    (317.25, 319.00, "fill", "Sands of Aeon charging"),
+    (319.90, 321.45, "fill", "Preparing time acceleration"),
+    (322.55, 326.60, "fill", "Moment of termination + slash"),
+    (337.65, 342.70, "fill", "one more good look at the nation"),
+    (363.95, 368.25, "fill", "Gnosis in Morax's hands"),
+    (369.85, 382.45, "fill", "Morax? The contract? NO NO NO Asmodeus!"),
+    (400.75, 405.25, "fill", "rise up in rebellion"),
+    (419.70, 423.20, "fill", "WOAH NOOO"),
+    (427.85, 433.40, "fill", "Matrix of Eternally Transcendent Algorithms"),
+    (436.55, 438.65, "fill", "Authority selected"),
+    (440.55, 445.95, "fill", "kept my promise, together again"),
+    (450.00, 455.80, "fill", "transcend this rule + Ya Tuhan"),
+    (457.25, 464.35, "fill", "I will hereby strike down a god + WOAH"),
+    (469.90, 473.85, "fit", "The World She Loves + Yo"),
+    (476.65, 482.75, "fit", "Ah! Ah! No way!"),
+    (494.85, 498.15, "fit", "Asmodee weh, Asmodee keluar weh"),
+    (514.05, 515.80, "fit", "Absolute cinema"),
+    (523.70, 528.30, "fit", "poster takde Asmode, tiba-tiba datang"),
+    (531.25, 532.80, "fit", "Main gila"),
+    (551.55, 557.95, "fit", "I cannot even comprehend", 499.0),
+    (560.55, 563.20, "fit", "mind-boggling", 506.0),
+]
