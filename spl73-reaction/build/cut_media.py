@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from edl import EDL
 SRC = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "media"); os.makedirs(OUT, exist_ok=True)
-FPS = 30
+FPS = 60
 raw = subprocess.run(["ffmpeg","-nostdin","-v","error","-i",SRC,"-vn","-ac","1","-ar","8000","-f","f32le","-"],capture_output=True).stdout
 x = np.frombuffer(raw, np.float32); w = 80
 env = 10*np.log10((x[:len(x)//w*w].reshape(-1,w)**2).mean(1)+1e-12)
