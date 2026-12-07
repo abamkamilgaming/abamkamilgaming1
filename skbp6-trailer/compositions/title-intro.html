@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+    .ti-dim { position: absolute; inset: 0; background: #14131a; }
+    .ti-anim { position: absolute; left: 0; top: -150px; width: 1080px; height: 1920px; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="title-intro" data-width="1080" data-height="1920" data-start="0" data-duration="3.73">
+
+    <div id="ti-dim" class="ti-dim"></div>
+    <video id="ti-anim" class="clip ti-anim" src="assets/anim/title_intro.webm" data-start="0" data-duration="3.73" data-media-start="0.3" muted playsinline></video>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ti-dim", {opacity: 0.86}, {opacity: 0.0, duration: 0.9, ease: "power2.inOut"}, 2.35);
+
+    window.__timelines["title-intro"] = tl;
+  </script>
+</template>

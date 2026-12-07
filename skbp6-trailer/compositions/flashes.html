@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+    .fl { position: absolute; inset: 0; background: #fff6fb; }
+
+  </style>
+  <div id="root" data-composition-id="flashes" data-width="1080" data-height="1920" data-start="0" data-duration="93.08">
+    <div id="fl-0" class="clip fl" data-start="2.94" data-duration="0.16"></div>
+    <div id="fl-1" class="clip fl" data-start="78.7" data-duration="0.33"></div>
+    <div id="fl-2" class="clip fl" data-start="24.96" data-duration="0.14"></div>
+    <div id="fl-3" class="clip fl" data-start="51.24" data-duration="0.1"></div>
+    <div id="fl-4" class="clip fl" data-start="55.3" data-duration="0.12"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fl-0", {opacity: 0.9}, {opacity: 0, duration: 0.16, ease: "power2.in"}, 2.94);
+    tl.fromTo("#fl-1", {opacity: 1.0}, {opacity: 0, duration: 0.33, ease: "power2.in"}, 78.7);
+    tl.fromTo("#fl-2", {opacity: 0.55}, {opacity: 0, duration: 0.14, ease: "power2.in"}, 24.96);
+    tl.fromTo("#fl-3", {opacity: 0.45}, {opacity: 0, duration: 0.1, ease: "power2.in"}, 51.24);
+    tl.fromTo("#fl-4", {opacity: 0.5}, {opacity: 0, duration: 0.12, ease: "power2.in"}, 55.3);
+    window.__timelines["flashes"] = tl;
+  </script>
+</template>

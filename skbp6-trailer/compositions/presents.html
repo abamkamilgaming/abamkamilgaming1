@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+    .pr-bg { position: absolute; inset: 0; background: #26252e; }
+    .pr-txt { position: absolute; left: 0; right: 0; top: 860px; text-align: center; color: #f3f1f6;
+              font-family: "Montserrat", sans-serif; }
+    .pr-1 { font-size: 60px; font-weight: 600; letter-spacing: .42em; padding-left: .42em; }
+    .pr-2 { font-size: 30px; font-weight: 600; letter-spacing: .38em; padding-left: .38em; margin-top: 16px; }
+
+  </style>
+  <div id="root" data-composition-id="presents" data-width="1080" data-height="1920" data-start="0" data-duration="6">
+
+    <div id="pr-bg" class="pr-bg"></div>
+    <div id="pr-txt" class="pr-txt">
+      <div class="pr-1">SKBPGAMES</div>
+      <div class="pr-2">PRESENTS</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#pr-txt", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "power1.out"}, 0.15);
+    tl.fromTo("#pr-bg", {opacity: 1}, {opacity: 0.25, duration: 1.6, ease: "power1.inOut"}, 3.8);
+    tl.to("#pr-txt", {opacity: 0, duration: 0.6, ease: "power1.in"}, 5.22);
+
+    window.__timelines["presents"] = tl;
+  </script>
+</template>

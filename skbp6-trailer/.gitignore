@@ -1,0 +1,4 @@
+snapshots/
+renders/
+.transcode-cache/
+.hyperframes/

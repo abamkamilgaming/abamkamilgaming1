@@ -1,0 +1,4 @@
+{"adjust":{"exposure":0.05,"contrast":0.24,"highlights":-0.38,"shadows":0.14,"whites":-0.04,"blacks":-0.1,"temperature":0.1,"tint":0.08,"vibrance":0.32,"saturation":0.06},
+ "wheels":{"shadows":{"hue":238,"amount":0.22,"level":-0.03},"midtones":{"hue":325,"amount":0.08,"level":0},"highlights":{"hue":22,"amount":0.2,"level":0.02}},
+ "curves":{"master":[[0,0.02],[0.25,0.2],[0.75,0.81],[1,0.98]]},
+ "details":{"vignette":0.4,"vignetteFeather":0.7,"grain":0.14,"grainSize":0.3}}
