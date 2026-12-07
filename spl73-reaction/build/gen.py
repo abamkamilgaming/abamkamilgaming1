@@ -7,8 +7,10 @@ CUTS = json.load(open(os.path.join(ROOT, "build", "cuts.json")))
 T = round(CUTS[-1]["start"] + CUTS[-1]["dur"], 3)
 
 
-def tl_at(src, seg):
-    """source second -> film second, inside cut number seg"""
+def tl_at(src, seg=None):
+    """source second -> film second. seg=None: the trailer cut that holds src (never the hook)."""
+    if seg is None:
+        seg = next(k for k, c in enumerate(CUTS) if k > 0 and c["in"] - 0.01 <= src < c["out"] + 0.01)
     c = CUTS[seg]
     return round(c["start"] + (src - c["in"]), 2)
 
@@ -16,79 +18,44 @@ def tl_at(src, seg):
 # ---------- layout ----------
 FACE_H = 760                     # facecam panel (top)
 PANEL_H = 1920 - FACE_H          # trailer panel (bottom) = 1160
-TRL_W, TRL_H = 1080, 510         # trailer source crop
+TRL_W, TRL_H = 1080, 480         # trailer source crop
 FILL = round(PANEL_H / TRL_H, 4)  # 2.2745 -> trailer fills the panel (Thejonathon crop)
 
-# per-cut pan for the filled trailer (px of source, + = look right)
-PAN = {"Danica card + Step aside + WOW": 0, "Anastasya card + YAAA": 0}
+PAN = {}  # per-cut pan for the filled trailer (px of source, + = look right)
 
-# ---------- reactions (user voice) -> big pop captions on the seam ----------
-# (src_start, src_end, seg_index, words, style)  style: hot=gold, no=red, ok=white
+# ---------- reactions (user voice, found from the mic level) -> big pop captions on the seam ----------
+# (src_start, src_end, seg, words, style)  seg 0 = hook, None = in the trailer; style: hot=gold, no=red, ok=white
 R = [
     (373.80, 374.40, 0, "NO!", "no"), (375.20, 375.90, 0, "NO!!", "no"), (376.60, 377.35, 0, "NOOO!", "no"),
-    (171.55, 172.95, 1, "BAIKLAH, INI DIA!", "ok"),
-    (221.30, 222.15, 6, "WOW!", "hot"),
-    (228.85, 231.70, 7, "WOOHOOO!", "hot"),
-    (247.80, 251.85, 9, "YAAAHAHAHA!", "hot"),
-    (256.05, 258.55, 10, "OH MY GOD!", "hot"),
-    (300.90, 301.60, 11, "OH!", "ok"),
-    (315.15, 315.70, 13, "WAIT!", "ok"),
-    (373.80, 374.45, 19, "NO!", "no"), (375.20, 375.95, 19, "NO!!", "no"), (376.60, 379.10, 19, "NOOO!!", "no"),
-    (379.90, 381.05, 19, "ASMODEUS!", "hot"), (381.40, 382.40, 19, "ASMODEUS!!", "hot"),
-    (420.20, 421.40, 21, "WOAH!", "hot"), (421.40, 423.15, 21, "NOOOO!", "no"),
-    (452.00, 453.95, 25, "YA TUHAN!", "hot"),
-    (462.10, 463.95, 26, "WOAAAH!", "hot"),
-    (471.00, 473.80, 27, "YOOOO!", "hot"),
-    (477.20, 477.95, 28, "AH!", "ok"), (479.00, 480.05, 28, "AH!!", "ok"), (481.10, 482.75, 28, "NO WAY!", "no"),
-    (495.10, 496.30, 29, "ASMODEE WEH!", "hot"), (496.70, 498.20, 29, "ASMODEE KELUAR WEH!", "hot"),
-    (514.20, 515.75, 30, "ABSOLUTE CINEMA", "hot"),
-    (525.20, 526.30, 31, "DEKAT POSTER TAKDE ASMODEE", "ok"), (526.30, 528.25, 31, "TIBA-TIBA ASMODEE DATANG!", "hot"),
-    (531.35, 532.75, 32, "MAIN GILA!", "hot"),
-    (551.70, 553.70, 33, "I CANNOT EVEN", "ok"), (553.75, 554.95, 33, "COMPREHEND", "hot"),
-    (555.00, 557.90, 33, "THE INFORMATION I JUST WATCHED", "ok"),
-    (560.70, 563.15, 34, "THIS IS TOO MIND-BOGGLING", "hot"),
+    (173.70, 174.35, None, "TRAILER!", "ok"),
+    (221.30, 222.15, None, "WOW!", "hot"),
+    (228.85, 231.70, None, "WOOHOOO!", "hot"),
+    (247.80, 251.85, None, "YAAAHAHAHA!", "hot"),
+    (256.05, 258.55, None, "OH MY GOD!", "hot"),
+    (300.90, 301.60, None, "OH!", "ok"),
+    (315.15, 315.70, None, "WAIT!", "ok"),
+    (373.80, 374.45, None, "NO!", "no"), (375.20, 375.95, None, "NO!!", "no"), (376.60, 379.10, None, "NOOO!!", "no"),
+    (379.90, 381.05, None, "ASMODEUS!", "hot"), (381.40, 382.40, None, "ASMODEUS!!", "hot"),
+    (389.95, 390.95, None, "YUHUUU!", "hot"),
+    (420.20, 421.40, None, "WOAH!", "hot"), (421.40, 423.15, None, "NOOOO!", "no"),
+    (452.00, 453.95, None, "YA TUHAN!", "hot"),
+    (462.10, 463.95, None, "WOAAAH!", "hot"),
+    (471.00, 473.80, None, "YOOOO!", "hot"),
+    (477.20, 477.95, None, "AH!", "ok"), (479.00, 480.05, None, "AH!!", "ok"), (481.10, 482.70, None, "NO WAY!", "no"),
 ]
-# keyword in gold inside an otherwise white line
-HOT_WORDS = {"ASMODEE", "COMPREHEND", "MIND-BOGGLING", "GILA!", "DATANG!", "CINEMA", "INI", "DIA!"}
+HOT_WORDS = set()  # keyword in gold inside an otherwise white line
 
-# ---------- trailer narration -> small subtitles at the bottom of the band ----------
-S = [
-    (186.67, 189.60, 2, "…have selected their candidates for the final batch of allogenes."),
-    (189.70, 191.45, 2, "All votes have been counted."),
-    (197.95, 200.35, 3, "It's absurd! It's beyond absurd!"),
-    (202.10, 205.30, 4, "The Hollowing… it's started again."),
-    (206.00, 209.90, 5, "Being loved by no god has hammered us Snezhnayans into steel."),
-    (219.00, 220.30, 6, "Step aside!"),
-    (240.20, 245.20, 8, "They need only remember one thing: survive, by any means necessary."),
-    (299.70, 302.10, 11, "External threat to “plan”."),
-    (302.15, 304.25, 11, "Commence purge."),
-    (305.80, 307.85, 12, "Is that… the Heavenly Principles?"),
-    (307.90, 310.40, 12, "This power…"),
-    (313.35, 315.00, 13, "Neutralizing target…"),
-    (317.30, 318.95, 14, "“Sands of Eon” charging."),
-    (319.95, 321.35, 15, "Preparing time acceleration."),
-    (322.55, 324.40, 16, "Moment of termination approaching…"),
-    (337.75, 342.65, 17, "I want to take one more good look at the nation and the people that I love."),
-    (364.00, 368.20, 18, "We shall cooperate with them, and the Gnosis will be placed in Morax's hands."),
-    (370.00, 371.95, 19, "Morax? The contract?"),
-    (400.80, 405.15, 20, "We have but one choice. To rise up in rebellion."),
-    (427.95, 433.35, 22, "“Matrix of Eternally Transcendent Algorithms” confirms change in existential form."),
-    (436.60, 438.50, 23, "Authority selected."),
-    (440.70, 443.00, 24, "I've kept my promise."),
-    (443.05, 445.85, 24, "Reached the end of my journey, and now we're together again…"),
-    (449.95, 451.60, 25, "Resistance was always expected."),
-    (451.65, 455.75, 25, "We must transcend this rule… before the new world can dawn."),
-    (457.30, 461.80, 26, "I will hereby… strike down a god!"),
-]
+# ---------- trailer narration (OCR of the trailer's own subtitles) -> small subtitles ----------
+S = [(a, b, None, t) for a, b, t in json.load(open(os.path.join(ROOT, "build", "subs.json")))]
 
 # ---------- moments ----------
 IMPACTS = [  # (film time, sfx, volume, flash?, shake?)
     (0.30, "impact-bass-1", 0.55, True, True),
-    (tl_at(217.00, 6), "impact-bass-2", 0.5, True, True),     # Danica card
-    (tl_at(247.00, 9), "impact-bass-1", 0.5, True, True),     # Anastasya card
-    (tl_at(325.05, 16), "impact-bass-2", 0.45, True, True),   # the slash
-    (tl_at(373.50, 19), "impact-bass-2", 0.55, True, True),   # Asmodeus reveal
-    (tl_at(470.05, 27), "impact-bass-1", 0.6, True, True),    # The World She Loves
+    (tl_at(217.00), "impact-bass-2", 0.5, True, True),     # Danica card
+    (tl_at(247.00), "impact-bass-1", 0.5, True, True),     # Anastasya card
+    (tl_at(325.05), "impact-bass-2", 0.45, True, True),    # the slash
+    (tl_at(373.50), "impact-bass-2", 0.55, True, True),    # Asmodeus reveal
+    (tl_at(470.05), "impact-bass-1", 0.6, True, True),     # The World She Loves
 ]
 _p = sorted((tl_at(a, s), tl_at(b, s)) for a, b, s, w, st in R if st in ("hot", "no") and b - a > 0.5)
 PUNCH = []
@@ -169,10 +136,10 @@ captions = f"""<template>
 open(os.path.join(ROOT, "compositions", "captions.html"), "w").write(captions)
 
 # ============ overlays.html ============
-ASMO = tl_at(373.50, 19)
-TSAR = tl_at(187.10, 2)
-WSL = tl_at(470.05, 27)
-END = tl_at(560.50, 34)
+ASMO = tl_at(373.50)
+TSAR = tl_at(187.10)
+WSL = tl_at(470.05)
+END = CUTS[-1]["start"]
 flash_js = []
 for (t, _, _, fl, _) in IMPACTS:
     if fl:
@@ -200,21 +167,26 @@ overlays = f"""<template>
     #ov-live .chip-in span {{ font-size: 30px; padding: 8px 20px; }}
     #ov-tsar {{ top: 800px; }}
     #ov-asmo {{ top: 800px; }}
-    /* end call-to-action */
-    #ov-cta {{ position: absolute; left: 0; right: 0; top: 860px; height: 330px; }}
-    .cta-q {{ position: absolute; left: 90px; right: 90px; top: 0; text-align: center; font-family: "Archivo Black", sans-serif;
-      font-size: 60px; line-height: 1.1; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; text-shadow: 0 7px 0 #000; }}
-    .cta-q b {{ color: #ff3b5c; }}
-    .cta-f {{ position: absolute; left: 0; right: 0; top: 200px; text-align: center; }}
-    .cta-f span {{ display: inline-block; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 44px; letter-spacing: 0.1em;
-      color: #071224; background: #ffd23f; padding: 12px 36px; border-radius: 999px; box-shadow: 0 8px 0 #8a5c00; }}
+    /* ending — follow AbamKamil Gaming */
+    #ov-cta {{ position: absolute; left: 0; right: 0; top: 0; bottom: 0; }}
+    #cta-dim {{ position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: linear-gradient(180deg, rgba(4,6,13,0.35), rgba(4,6,13,0.8)); }}
+    .cta-card {{ position: absolute; left: 120px; right: 170px; top: 820px; height: 570px; border-radius: 36px; text-align: center;
+      background: linear-gradient(165deg, rgba(20,34,66,0.94), rgba(6,10,24,0.96)); border: 3px solid rgba(189,239,255,0.8);
+      box-shadow: 0 0 60px rgba(140,220,255,0.45), 0 18px 0 rgba(0,0,0,0.5); }}
+    .cta-k {{ font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.22em; color: #bdefff; margin-top: 42px; }}
+    .cta-name {{ font-family: "Archivo Black", sans-serif; font-size: 78px; line-height: 1.02; color: #fff; margin-top: 14px;
+      text-shadow: 0 6px 0 #000, 0 0 30px rgba(140,220,255,0.5); }}
+    .cta-name b {{ color: #ffd23f; font-weight: inherit; }}
+    .cta-sub {{ font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: rgba(255,255,255,0.88); margin-top: 16px; }}
+    .cta-btn {{ display: inline-block; margin-top: 30px; font-family: "Archivo Black", sans-serif; font-size: 50px; letter-spacing: 0.04em;
+      color: #071224; background: #ffd23f; padding: 16px 64px; border-radius: 999px; box-shadow: 0 10px 0 #8a5c00, 0 0 40px rgba(255,210,63,0.55); }}
   </style>
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
       <div id="ov-hook" class="clip" data-start="0.05" data-duration="3.85" data-track-index="1">
         <div class="hk"><span class="ln">TRAILER GENSHIN <b>PALING GILA</b></span><span class="ln">DALAM SEJARAH BARU KELUAR!</span></div>
       </div>
-      <div id="ov-live" class="clip chip" data-start="4.00" data-duration="1.95" data-track-index="2">
-        <div class="chip-in"><span>SPECIAL PROGRAM 7.3 &middot; REAKSI LIVE</span></div>
+      <div id="ov-live" class="clip chip" data-start="{CUTS[1]['start'] + 0.5:.2f}" data-duration="1.95" data-track-index="2">
+        <div class="chip-in"><span>TRAILER 7.3 &middot; FULL REACTION</span></div>
       </div>
       <div id="ov-tsar" class="clip chip" data-start="{TSAR:.2f}" data-duration="2.60" data-track-index="2">
         <div class="chip-in"><span>TSARITSA ANASTASYA</span></div>
@@ -223,8 +195,13 @@ overlays = f"""<template>
         <div class="chip-in"><span class="red">ASMODEUS?!</span></div>
       </div>
       <div id="ov-cta" class="clip" data-start="{END:.2f}" data-duration="{T - END:.2f}" data-track-index="3">
-        <div class="cta-q">ASMODEUS NI KAWAN<br/>KE <b>MUSUH?</b> KOMEN!</div>
-        <div class="cta-f"><span>FOLLOW UNTUK REAKSI SETERUSNYA</span></div>
+        <div id="cta-dim"></div>
+        <div class="cta-card">
+          <div class="cta-k">JANGAN LUPA</div>
+          <div class="cta-name">FOLLOW<br/><b>ABAMKAMIL</b> GAMING</div>
+          <div class="cta-sub">untuk reaksi Genshin seterusnya!</div>
+          <div class="cta-btn">+ FOLLOW</div>
+        </div>
       </div>
       <div id="ov-flash" data-layout-allow-overlap></div>
   </div>
@@ -233,14 +210,18 @@ overlays = f"""<template>
     tl.set("#ov-flash", {{opacity: 0}}, 0);
     tl.fromTo("#ov-hook .ln", {{opacity: 0, filter: "blur(8px)", scale: 1.08}}, {{opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.18, stagger: 0.09, ease: "power4.out"}}, 0.05);
     tl.to("#ov-hook .hk", {{opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in"}}, 3.72);
-    tl.fromTo("#ov-live .chip-in", {{opacity: 0, y: -24}}, {{opacity: 1, y: 0, duration: 0.35, ease: "expo.out"}}, 4.00);
-    tl.to("#ov-live .chip-in", {{opacity: 0, duration: 0.15, ease: "power2.in"}}, 5.78);
+    tl.fromTo("#ov-live .chip-in", {{opacity: 0, y: -24}}, {{opacity: 1, y: 0, duration: 0.35, ease: "expo.out"}}, {CUTS[1]['start'] + 0.5:.2f});
+    tl.to("#ov-live .chip-in", {{opacity: 0, duration: 0.15, ease: "power2.in"}}, {CUTS[1]['start'] + 2.28:.2f});
     tl.fromTo("#ov-tsar .chip-in span", {{opacity: 0, scaleX: 1.35, filter: "blur(6px)"}}, {{opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}}, {TSAR:.2f});
     tl.to("#ov-tsar .chip-in", {{opacity: 0, duration: 0.18}}, {TSAR + 2.40:.2f});
     tl.fromTo("#ov-asmo .chip-in span", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)"}}, {ASMO + 0.15:.2f});
     tl.to("#ov-asmo .chip-in", {{opacity: 0, duration: 0.18}}, {ASMO + 2.55:.2f});
-    tl.fromTo("#ov-cta .cta-q", {{opacity: 0, y: 40, scale: 0.9}}, {{opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}}, {END:.2f});
-    tl.fromTo("#ov-cta .cta-f", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 0.35, ease: "expo.out"}}, {END + 0.35:.2f});
+    tl.fromTo("#cta-dim", {{opacity: 0}}, {{opacity: 1, duration: 0.4, ease: "power2.out"}}, {END:.2f});
+    tl.fromTo("#ov-cta .cta-card", {{opacity: 0, y: 80, scale: 0.86}}, {{opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.5)"}}, {END + 0.05:.2f});
+    tl.fromTo("#ov-cta .cta-name", {{opacity: 0, filter: "blur(8px)"}}, {{opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}}, {END + 0.3:.2f});
+    tl.fromTo("#ov-cta .cta-btn", {{scale: 0.6, opacity: 0}}, {{scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}}, {END + 0.65:.2f});
+    tl.to("#ov-cta .cta-btn", {{scale: 0.92, duration: 0.09, ease: "power2.in"}}, {END + 1.6:.2f});
+    tl.to("#ov-cta .cta-btn", {{scale: 1, duration: 0.25, ease: "back.out(3)"}}, {END + 1.69:.2f});
     {chr(10).join('    ' + j for j in flash_js)}
     window.__timelines["overlays"] = tl;
   </script>
@@ -263,7 +244,7 @@ for i, c in enumerate(CUTS):
     prev = sc
 # slow push inside each filled shot (keeps the CG alive like a camera operator)
 for c in CUTS:
-    if c["framing"] == "fill" and c["dur"] > 2.4:
+    if c["framing"] == "fill" and 2.4 < c["dur"] < 15:
         cam_js.append(f'tl.fromTo("#trl-push", {{scale: 1}}, {{scale: 1.05, duration: {c["dur"] - 0.04:.2f}, ease: "none"}}, {c["start"]:.2f});')
     else:
         cam_js.append(f'tl.set("#trl-push", {{scale: 1}}, {c["start"]:.2f});')
@@ -281,9 +262,9 @@ sfx = []
 k = 0
 for (t, f, v, _, _) in IMPACTS:
     sfx.append((t - 0.07, f, v))
-sfx += [(3.86, "glitch-1", 0.32), (tl_at(247.2, 9), "sparkle", 0.35), (WSL - 3.05, "riser", 0.32),
-        (tl_at(325.0, 16) - 0.12, "whoosh", 0.45), (CUTS[29]["start"] - 0.05, "whoosh-short", 0.4),
-        (4.00, "pop", 0.4), (ASMO + 0.12, "pop", 0.4), (END, "pop", 0.45)]
+sfx += [(3.86, "glitch-1", 0.32), (tl_at(247.2), "sparkle", 0.35), (WSL - 3.05, "riser", 0.32),
+        (tl_at(325.0) - 0.12, "whoosh", 0.45), (END - 0.05, "whoosh-short", 0.4),
+        (CUTS[1]["start"] + 0.5, "pop", 0.4), (ASMO + 0.12, "pop", 0.4), (END + 0.65, "pop", 0.45)]
 sfx_html = []
 for (t, f, v) in sorted(sfx):
     dur = {"riser": 3.2, "glitch-1": 1.2, "impact-bass-1": 2.1, "impact-bass-2": 2.5, "whoosh": 0.57,

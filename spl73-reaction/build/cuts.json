@@ -6,312 +6,37 @@
   "dur": 3.6333,
   "framing": "fill",
   "note": "HOOK no no no",
-  "tsrc": 374.1
+  "tsrc": 374.1,
+  "joined": false
  },
  {
-  "in": 171.31,
-  "out": 173.01,
+  "in": 173.53,
+  "out": 469.8633,
   "start": 3.6333,
-  "dur": 1.7,
+  "dur": 296.3333,
   "framing": "fill",
-  "note": "Baiklah, ini dia!",
-  "tsrc": 180.2
+  "note": "TRAILER",
+  "tsrc": null,
+  "joined": false
  },
  {
-  "in": 186.67,
-  "out": 191.4367,
-  "start": 5.3333,
-  "dur": 4.7667,
-  "framing": "fill",
-  "note": "Tsaritsa reveal / all votes counted",
-  "tsrc": null
- },
- {
-  "in": 197.86,
-  "out": 200.4267,
-  "start": 10.1,
-  "dur": 2.5667,
-  "framing": "fill",
-  "note": "It's absurd! beyond absurd",
-  "tsrc": null
- },
- {
-  "in": 202.06,
-  "out": 205.36,
-  "start": 12.6667,
-  "dur": 3.3,
-  "framing": "fill",
-  "note": "The Hollowing. Started again",
-  "tsrc": null
- },
- {
-  "in": 205.84,
-  "out": 209.94,
-  "start": 15.9667,
-  "dur": 4.1,
-  "framing": "fill",
-  "note": "Being loved by no god",
-  "tsrc": null
- },
- {
-  "in": 216.61,
-  "out": 222.2767,
-  "start": 20.0667,
-  "dur": 5.6667,
-  "framing": "fill",
-  "note": "Danica card + Step aside + WOW",
-  "tsrc": null
- },
- {
-  "in": 228.25,
-  "out": 231.8833,
-  "start": 25.7333,
-  "dur": 3.6333,
-  "framing": "fill",
-  "note": "WOOHOO",
-  "tsrc": null
- },
- {
-  "in": 239.99,
-  "out": 245.2567,
-  "start": 29.3667,
-  "dur": 5.2667,
-  "framing": "fill",
-  "note": "survive by any means necessary",
-  "tsrc": null
- },
- {
-  "in": 246.5,
-  "out": 252.1333,
-  "start": 34.6333,
-  "dur": 5.6333,
-  "framing": "fill",
-  "note": "Anastasya card + YAAA",
-  "tsrc": null
- },
- {
-  "in": 255.67,
-  "out": 258.7367,
-  "start": 40.2667,
-  "dur": 3.0667,
-  "framing": "fill",
-  "note": "Oh my god",
-  "tsrc": null
- },
- {
-  "in": 299.59,
-  "out": 304.29,
-  "start": 43.3333,
-  "dur": 4.7,
-  "framing": "fill",
-  "note": "External threat. Commence purge",
-  "tsrc": null
- },
- {
-  "in": 305.69,
-  "out": 310.4233,
-  "start": 48.0333,
-  "dur": 4.7333,
-  "framing": "fill",
-  "note": "Heavenly Principles? This power",
-  "tsrc": null
- },
- {
-  "in": 313.32,
-  "out": 315.7533,
-  "start": 52.7667,
-  "dur": 2.4333,
-  "framing": "fill",
-  "note": "Neutralizing target. Wait!",
-  "tsrc": null
- },
- {
-  "in": 317.18,
-  "out": 319.0467,
-  "start": 55.2,
-  "dur": 1.8667,
-  "framing": "fill",
-  "note": "Sands of Aeon charging",
-  "tsrc": null
- },
- {
-  "in": 319.84,
-  "out": 321.4067,
-  "start": 57.0667,
-  "dur": 1.5667,
-  "framing": "fill",
-  "note": "Preparing time acceleration",
-  "tsrc": null
- },
- {
-  "in": 322.46,
-  "out": 326.66,
-  "start": 58.6333,
-  "dur": 4.2,
-  "framing": "fill",
-  "note": "Moment of termination + slash",
-  "tsrc": null
- },
- {
-  "in": 337.63,
-  "out": 342.7967,
-  "start": 62.8333,
-  "dur": 5.1667,
-  "framing": "fill",
-  "note": "one more good look at the nation",
-  "tsrc": null
- },
- {
-  "in": 363.86,
-  "out": 368.3267,
-  "start": 68.0,
-  "dur": 4.4667,
-  "framing": "fill",
-  "note": "Gnosis in Morax's hands",
-  "tsrc": null
- },
- {
-  "in": 369.81,
-  "out": 382.4433,
-  "start": 72.4667,
-  "dur": 12.6333,
-  "framing": "fill",
-  "note": "Morax? The contract? NO NO NO Asmodeus!",
-  "tsrc": null
- },
- {
-  "in": 400.71,
-  "out": 405.1433,
-  "start": 85.1,
-  "dur": 4.4333,
-  "framing": "fill",
-  "note": "rise up in rebellion",
-  "tsrc": null
- },
- {
-  "in": 419.67,
-  "out": 423.17,
-  "start": 89.5333,
-  "dur": 3.5,
-  "framing": "fill",
-  "note": "WOAH NOOO",
-  "tsrc": null
- },
- {
-  "in": 427.92,
-  "out": 433.42,
-  "start": 93.0333,
-  "dur": 5.5,
-  "framing": "fill",
-  "note": "Matrix of Eternally Transcendent Algorithms",
-  "tsrc": null
- },
- {
-  "in": 436.54,
-  "out": 438.5733,
-  "start": 98.5333,
-  "dur": 2.0333,
-  "framing": "fill",
-  "note": "Authority selected",
-  "tsrc": null
- },
- {
-  "in": 440.63,
-  "out": 445.8967,
-  "start": 100.5667,
-  "dur": 5.2667,
-  "framing": "fill",
-  "note": "kept my promise, together again",
-  "tsrc": null
- },
- {
-  "in": 449.91,
-  "out": 455.8433,
-  "start": 105.8333,
-  "dur": 5.9333,
-  "framing": "fill",
-  "note": "transcend this rule + Ya Tuhan",
-  "tsrc": null
- },
- {
-  "in": 457.19,
-  "out": 464.4233,
-  "start": 111.7667,
-  "dur": 7.2333,
-  "framing": "fill",
-  "note": "I will hereby strike down a god + WOAH",
-  "tsrc": null
- },
- {
-  "in": 469.86,
-  "out": 473.96,
-  "start": 119.0,
-  "dur": 4.1,
+  "in": 469.8633,
+  "out": 482.7966,
+  "start": 299.9667,
+  "dur": 12.9333,
   "framing": "fit",
-  "note": "The World She Loves + Yo",
-  "tsrc": null
+  "note": "The World She Loves + No way!",
+  "tsrc": null,
+  "joined": true
  },
  {
-  "in": 476.73,
-  "out": 482.7967,
-  "start": 123.1,
-  "dur": 6.0667,
+  "in": 482.7966,
+  "out": 487.0966,
+  "start": 312.9,
+  "dur": 4.3,
   "framing": "fit",
-  "note": "Ah! Ah! No way!",
-  "tsrc": null
- },
- {
-  "in": 494.82,
-  "out": 498.2533,
-  "start": 129.1667,
-  "dur": 3.4333,
-  "framing": "fit",
-  "note": "Asmodee weh, Asmodee keluar weh",
-  "tsrc": null
- },
- {
-  "in": 514.13,
-  "out": 515.7967,
-  "start": 132.6,
-  "dur": 1.6667,
-  "framing": "fit",
-  "note": "Absolute cinema",
-  "tsrc": null
- },
- {
-  "in": 523.82,
-  "out": 528.2867,
-  "start": 134.2667,
-  "dur": 4.4667,
-  "framing": "fit",
-  "note": "poster takde Asmode, tiba-tiba datang",
-  "tsrc": null
- },
- {
-  "in": 531.2,
-  "out": 532.8,
-  "start": 138.7333,
-  "dur": 1.6,
-  "framing": "fit",
-  "note": "Main gila",
-  "tsrc": null
- },
- {
-  "in": 551.46,
-  "out": 557.9267,
-  "start": 140.3333,
-  "dur": 6.4667,
-  "framing": "fit",
-  "note": "I cannot even comprehend",
-  "tsrc": 499.0
- },
- {
-  "in": 560.46,
-  "out": 563.3267,
-  "start": 146.8,
-  "dur": 2.8667,
-  "framing": "fit",
-  "note": "mind-boggling",
-  "tsrc": 506.0
+  "note": "OUTRO follow",
+  "tsrc": null,
+  "joined": true
  }
 ]
