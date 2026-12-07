@@ -48,3 +48,9 @@ Edit shot: ubah `build/shots.py` (setiap baris = satu shot trailer GTA), padam k
 - 0:38 → Ustaz Saidin menulis (K 21.0s); 0:40 → Zhafira, muka di tengah (H 0.15s).
 
 Bina semula play_end: `ffmpeg … play_end_src.mp4 → play_end_noplay.mp4` (band blur), kemudian `python3 -I build/clean_end.py assets/clips/play_end_noplay.mp4 assets/clips/play_end.mp4`.
+
+## Ikon sendiri (ganti logo PS)
+- `build/make_icon.py` → `assets/img/pk_icon.png` (P berdiri + 5 terbaring).
+- `build/make_card.py` → badge "PLAYS BEST ON [ikon] PS5.5" pada `assets/img/ps5_card.jpg`.
+- `build/make_open_logo.py` → logo besar pembukaan `assets/clips/ps_logo.mp4`.
+- `build/clean_end.py` padam ikon + wordmark di hujung; `compositions/pelik.html` letak ikon + "PelikStation".

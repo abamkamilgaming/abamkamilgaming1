@@ -31,7 +31,7 @@ for i, (sid, a, b, note, is_hook) in enumerate(all_shots):
 
 # PS5 intro (trailer 0-2.03) and the PLAY end card (trailer 88.03-90.08)
 extra_media = f'''      <video id="v-ps-logo" class="clip full" src="assets/clips/ps_logo.mp4" data-start="{r(F(0))}" data-duration="{r(0.53)}" data-track-index="2" muted playsinline style="z-index:{z}"></video>
-      <img id="img-ps5-card" class="clip full" src="assets/img/ps5_card.jpg" data-start="{r(F(0.53))}" data-duration="{r(2.03-0.53)}" data-track-index="2" style="z-index:{z+1}" alt="SK Bunut Payong VI - plays best on PS5.5" />
+      <img id="img-ps5-card" class="clip full" src="assets/img/ps5_card.jpg" data-start="{r(F(0.53))}" data-duration="{r(2.03-0.53)}" data-track-index="2" style="z-index:{z+1}" alt="SK Bunut Payong VI - plays best on PS5.5 (own icon)" />
       <video id="v-play-end" class="clip full" src="assets/clips/play_end.mp4" data-start="{r(F(88.03))}" data-duration="{r(TRAILER_END-88.03)}" data-track-index="2" muted playsinline style="z-index:{z+2}"></video>'''
 z += 3
 
@@ -240,9 +240,13 @@ write('pelik', scene('pelik', '''
     .pk { position: absolute; left: 376px; top: 900px; color: #fff; white-space: nowrap;
           font-family: "Inter", sans-serif; font-weight: 600; font-size: 104px; line-height: 1;
           letter-spacing: -0.035em; text-shadow: 0 0 22px rgba(120,190,255,.55); }
+    .pk-ic { position: absolute; left: 150px; top: 874px; height: 160px; width: auto;
+             filter: drop-shadow(0 0 18px rgba(120,190,255,.6)); }
 ''', '''
+    <img id="pk-ic" class="pk-ic" src="assets/img/pk_icon.png" alt="" />
     <div id="pk" class="pk">PelikStation</div>
 ''', '''
+    tl.fromTo("#pk-ic", {opacity: 0}, {opacity: 1, duration: 0.1, ease: "power1.out"}, 0.0);
     tl.fromTo("#pk", {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(0% 0% 0% 0%)", duration: 0.14, ease: "power1.out"}, 0.03);
 ''', DUR - (F(88.03) + 1.5)))
 

@@ -1,4 +1,4 @@
-"""Erase the baked "PlayStation" wordmark from the end card so our own
+"""Erase the baked console mark and "PlayStation" wordmark from the end card so our own
 "PelikStation" text (compositions/pelik.html) can sit in its place.
 Masked normalized-convolution fill: text pixels are replaced by a blur of the
 surrounding background, frame by frame (the glow behind keeps changing).
@@ -7,7 +7,7 @@ import subprocess, sys, numpy as np
 from PIL import Image, ImageFilter
 src, dst = sys.argv[1], sys.argv[2]
 W, H = 1080, 1920
-X0, X1, Y0, Y1 = 360, 920, 890, 1050          # wordmark box (icon at x<335 is kept)
+X0, X1, Y0, Y1 = 140, 920, 880, 1050          # console mark + wordmark box
 FROM = 45                                       # wordmark wipes in at frame 46
 rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-',
@@ -20,15 +20,15 @@ while True:
     if len(b) < W * H * 3: break
     f = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy()
     if i >= FROM:
-        pad = 60
+        pad = 120
         reg = f[Y0 - pad:Y1 + pad, X0 - pad:X1 + pad].astype(np.float32)
         g = reg.mean(-1)
-        m = (g > 135).astype(np.uint8) * 255
+        m = (g > 122).astype(np.uint8) * 255
         m[:pad, :] = 0; m[-pad:, :] = 0; m[:, :pad] = 0; m[:, -pad:] = 0
-        m = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(13))).astype(np.float32) / 255
+        m = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(17))).astype(np.float32) / 255
         keep = 1 - m
-        num = np.dstack([blur(np.clip(reg[..., c] * keep, 0, 255).astype(np.uint8), 22) for c in range(3)])
-        den = blur((keep * 255).astype(np.uint8), 22)[..., None] / 255
+        num = np.dstack([blur(np.clip(reg[..., c] * keep, 0, 255).astype(np.uint8), 48) for c in range(3)])
+        den = blur((keep * 255).astype(np.uint8), 48)[..., None] / 255
         fill = num / np.maximum(den, 1e-3)
         ms = blur((m * 255).astype(np.uint8), 4)[..., None] / 255
         out = reg * (1 - ms) + fill * ms
