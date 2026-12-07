@@ -1,5 +1,6 @@
 """Cut every shot of the EDL straight from the original camera files (4K) to
-1080x1920 / 30 fps silent clips. Landscape sources are centre-cropped to 9:16."""
+1080x1920 / 60 fps silent clips (CUT_FPS). Landscape sources are centre-cropped to 9:16."""
+FPS = int(__import__('os').environ.get('CUT_FPS', '60'))
 import subprocess, json, sys, os
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
@@ -26,7 +27,7 @@ def job(row):
         vf.append(f'crop={cw}:{h}:{x}:0')
     vf.append('scale=1080:1920:flags=lanczos')
     if speed != 1.0: vf.append(f'setpts=PTS/{speed}')
-    vf += ['fps=30', 'format=yuv420p']
+    vf += [f'fps={FPS}', 'format=yuv420p']
     cmd = ['ffmpeg','-v','error','-y','-ss',str(tin),'-t',str(dur*speed+0.1),'-i',path,'-vf',','.join(vf),
            '-t',str(dur),'-an','-c:v','libx264','-preset','medium','-crf','18','-g','15','-movflags','+faststart',out]
     r = subprocess.run(cmd, capture_output=True, text=True)
