@@ -46,6 +46,8 @@ hosts = [
     host('title-intro', F(22.0), 25.73 - 22.0, 200),
     host('title-end', F(76.03), 86.0 - 76.03, 200),
     host('badge', F(86.0), 88.03 - 86.0, 200),
+    host('kelantan', F(88.03), 0.8, 200),
+    host('pelik', F(88.03) + 1.5, DUR - (F(88.03) + 1.5), 200),
     host('flashes', 0, DUR, 300, track=4),
     host('subs', 0, DUR, 400, track=5, kind='captions'),
 ]
@@ -59,7 +61,7 @@ for did, key, segs, start, text in DIALOGUE:
     dlen = sum(b - a for a, b in segs) - 0.008 * (len(segs) - 1)
     audio.append(f'      <audio id="a-{did}" class="clip" src="assets/audio/{did}.wav" data-start="{r(F(start))}" data-duration="{r(dlen)}" data-track-index="12" data-volume="1.15"></audio>')
 VO_START = F(78.4)
-audio.append(f'      <audio id="a-vo" class="clip" src="assets/audio/vo_outro.mp3" data-start="{r(VO_START)}" data-duration="7.6" data-track-index="12" data-volume="1.3"></audio>')
+audio.append(f'      <audio id="a-vo" class="clip" src="assets/audio/vo.wav" data-start="{r(VO_START)}" data-duration="7.6" data-track-index="12" data-volume="1"></audio>')
 
 index = f'''<!doctype html>
 <html lang="ms">
@@ -219,6 +221,30 @@ write('badge', scene('badge', '''
     tl.fromTo("#bd-glow", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, 0.05);
     tl.to("#bd-glow", {opacity: 0, duration: 0.7, ease: "power1.inOut"}, 0.9);
 ''', 88.03 - 86.0))
+
+# ---- end card (trailer 88.03): our line replaces "PLAY HAS NO LIMITS" over the clean gradient
+write('kelantan', scene('kelantan', '''
+    .kl { position: absolute; left: 0; right: 0; top: 838px; text-align: center; color: #fff;
+          font-family: "Montserrat", sans-serif; text-shadow: 0 0 24px rgba(120,40,90,.25); }
+    .kl-1 { font-size: 132px; font-weight: 700; line-height: 1; letter-spacing: .01em; }
+    .kl-2 { font-size: 46px; font-weight: 700; letter-spacing: .03em; margin-top: 10px; }
+''', '''
+    <div id="kl" class="kl"><div class="kl-1">KELANTAN</div><div class="kl-2">HAS NO LIMITS.</div></div>
+''', '''
+    tl.fromTo("#kl", {opacity: 0}, {opacity: 1, duration: 0.2, ease: "power1.out"}, 0.0);
+    tl.to("#kl", {opacity: 0, duration: 0.22, ease: "power1.in"}, 0.5);
+''', 0.8))
+
+# ---- end logo: "PelikStation" replaces the wordmark (erased by build/clean_end.py), wipes in like the original
+write('pelik', scene('pelik', '''
+    .pk { position: absolute; left: 376px; top: 900px; color: #fff; white-space: nowrap;
+          font-family: "Inter", sans-serif; font-weight: 600; font-size: 104px; line-height: 1;
+          letter-spacing: -0.035em; text-shadow: 0 0 22px rgba(120,190,255,.55); }
+''', '''
+    <div id="pk" class="pk">PelikStation</div>
+''', '''
+    tl.fromTo("#pk", {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(0% 0% 0% 0%)", duration: 0.14, ease: "power1.out"}, 0.03);
+''', DUR - (F(88.03) + 1.5)))
 
 # ---- flashes: hook -> PS chime, and the white pop into the end title (trailer 75.7)
 flashes = [(HOOK - 0.06, 0.16, 0.9), (F(75.70), 0.33, 1.0), (F(22.0) - 0.04, 0.14, 0.55), (F(48.27) - 0.03, 0.1, 0.45), (F(52.33) - 0.03, 0.12, 0.5)]

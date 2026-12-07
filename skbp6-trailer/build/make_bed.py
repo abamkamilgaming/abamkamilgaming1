@@ -18,6 +18,11 @@ for a, b in regions:
     m[i:j] = 1
     m[i-fade:i] = np.linspace(0,1,fade); m[j:j+fade] = np.linspace(1,0,fade)
 bed = full*(1-m[:,None]) + nv*m[:,None]*1.05
+# duck the bed under the outro voice-over (trailer 78.25-86.0) so the VO reads clearly
+duck = np.ones(n, np.float32); g = 10 ** (-9 / 20); r = int(0.3 * SR)
+i, j = int(78.25 * SR), int(86.0 * SR)
+duck[i:j] = g; duck[i - r:i] = np.linspace(1, g, r); duck[j:j + r] = np.linspace(g, 1, r)
+bed = bed * duck[:, None]
 # hook: lyric "Like a flower in a hurricane" 29.85-32.85
 h0, h1 = int(29.85*SR), int(32.85*SR)
 hook = full[h0:h1].copy()

@@ -21,12 +21,14 @@ while True:
         a = np.where(smoke, a * 0.45, a)
         yy = np.arange(H)[:, None] / H
         a = a * np.clip((0.70 - yy) / 0.06, 0, 1)   # drop the floor reflection
+        # dim purple glow halo -> translucent instead of a solid smudge
+        a = np.minimum(a, np.clip((mx - 50) / 90, 0, 1) ** 1.4)
     else:
         c0 = np.array([6, 134, 16], np.float32)
         gd = f[...,1] - np.maximum(f[...,0], f[...,2])
         a = np.clip(1 - (gd - 4) / 18, 0, 1)
         yy = np.arange(H)[:, None] / H
-        a = a * np.clip((0.86 - yy) / 0.05, 0, 1)
+        a = a * np.clip((0.79 - yy) / 0.01, 0, 1)
     a3 = np.maximum(a, 1e-3)[..., None]
     dec = (f - (1 - a)[..., None] * c0) / a3
     w = np.clip((a - 0.35) / 0.4, 0, 1)[..., None]   # decontaminate only solid pixels
@@ -34,6 +36,22 @@ while True:
     if mode == 'green':
         rgb[...,1] = np.minimum(rgb[...,1], np.maximum(rgb[...,0], rgb[...,2]) * 1.05 + 8)
     rgb = np.clip(rgb, 0, 255)
+    # drop dim, colourless smoke / floor reflection; keep logo, type and sparks
+    mx2, mn2 = rgb.max(-1), rgb.min(-1)
+    smoky = ((mx2 - mn2) < 50) & (mx2 < 175) & (a < 0.985)
+    a = np.where(smoky, a * 0.06, a)
+    # dark glow smudges: soft + dim pixels fade out
+    soft = a < 0.985
+    a = np.where(soft, a * np.clip((mx2 - 60) / 60.0, 0, 1), a)
+    # lower area (reflection zone): keep only bright detail (type, date, sparks)
+    yy2 = np.linspace(0, 1, a.shape[0])[:, None]
+    if mode == 'green':
+        # under the logo only the date block is wanted; drop the dim floor reflection there
+        # pink glow over green mixes to a grey edge halo: drop dim, colourless pixels even if solid
+        halo = ((mx2 - mn2) < 32) & (mx2 < 125)
+        a = np.where(halo, a * 0.08, a)
+        low = (yy2 > 0.64) & (mx2 < 120)
+        a = np.where(low, 0.0, a)
     out = np.dstack([rgb, a * 255]).astype(np.uint8)
     Image.fromarray(out, 'RGBA').save(f'{outdir}/f{n:04d}.png', compress_level=1)
     n += 1

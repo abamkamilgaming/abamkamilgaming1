@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+    .pk { position: absolute; left: 376px; top: 900px; color: #fff; white-space: nowrap;
+          font-family: "Inter", sans-serif; font-weight: 600; font-size: 104px; line-height: 1;
+          letter-spacing: -0.035em; text-shadow: 0 0 22px rgba(120,190,255,.55); }
+
+  </style>
+  <div id="root" data-composition-id="pelik" data-width="1080" data-height="1920" data-start="0" data-duration="0.55">
+
+    <div id="pk" class="pk">PelikStation</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#pk", {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(0% 0% 0% 0%)", duration: 0.14, ease: "power1.out"}, 0.03);
+
+    window.__timelines["pelik"] = tl;
+  </script>
+</template>

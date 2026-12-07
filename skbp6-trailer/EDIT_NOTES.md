@@ -38,3 +38,13 @@ python3 build/key_anim.py <video> dark|green <out> 0 10.03           # lepas tu 
 npx hyperframes render -q delivery -o renders/skbp6.mp4              # BILA DILULUSKAN
 ```
 Edit shot: ubah `build/shots.py` (setiap baris = satu shot trailer GTA), padam klip berkenaan dalam `assets/clips`, jalankan semula `cut_shots.py` dan `build.sh`.
+
+## Semakan v2 (maklum balas 7 Dis)
+- Grade dilembutkan (`build/grade.json`): saturation/temperature hampir neutral, contrast & vignette & grain dikurangkan.
+- Key animated text (`build/key_anim.py`): buang asap kelabu, pantulan lantai, halo kelabu & glow ungu gelap.
+- VO ElevenLabs: `assets/audio/vo.wav` (loudnorm −12 LUFS); muzik di-duck −9 dB semasa VO (`build/make_bed.py`).
+- End card: teks "PLAY HAS NO LIMITS" dipadam → "KELANTAN / HAS NO LIMITS." (`compositions/kelantan.html`).
+- Logo akhir: wordmark dipadam (`build/clean_end.py`) → "PelikStation" (`compositions/pelik.html`).
+- 0:38 → Ustaz Saidin menulis (K 21.0s); 0:40 → Zhafira, muka di tengah (H 0.15s).
+
+Bina semula play_end: `ffmpeg … play_end_src.mp4 → play_end_noplay.mp4` (band blur), kemudian `python3 -I build/clean_end.py assets/clips/play_end_noplay.mp4 assets/clips/play_end.mp4`.
