@@ -31,7 +31,7 @@ for i, (sid, a, b, note, is_hook) in enumerate(all_shots):
 
 # PS5 intro (trailer 0-2.03) and the PLAY end card (trailer 88.03-90.08)
 extra_media = f'''      <video id="v-ps-logo" class="clip full" src="assets/clips/ps_logo.mp4" data-start="{r(F(0))}" data-duration="{r(0.53)}" data-track-index="2" muted playsinline style="z-index:{z}"></video>
-      <img id="img-ps5-card" class="clip full" src="assets/img/ps5_card.jpg" data-start="{r(F(0.53))}" data-duration="{r(2.03-0.53)}" data-track-index="2" style="z-index:{z+1}" alt="SK Bunut Payong VI - plays best on PS5" />
+      <img id="img-ps5-card" class="clip full" src="assets/img/ps5_card.jpg" data-start="{r(F(0.53))}" data-duration="{r(2.03-0.53)}" data-track-index="2" style="z-index:{z+1}" alt="SK Bunut Payong VI - plays best on PS5.5" />
       <video id="v-play-end" class="clip full" src="assets/clips/play_end.mp4" data-start="{r(F(88.03))}" data-duration="{r(TRAILER_END-88.03)}" data-track-index="2" muted playsinline style="z-index:{z+2}"></video>'''
 z += 3
 
