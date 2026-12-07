@@ -35,7 +35,7 @@ R = [
     (300.90, 301.60, None, "OH!", "ok"),
     (315.15, 315.70, None, "WAIT!", "ok"),
     (373.80, 374.45, None, "NO!", "no"), (375.20, 375.95, None, "NO!!", "no"), (376.60, 379.10, None, "NOOO!!", "no"),
-    (379.90, 381.05, None, "ASMODEUS!", "hot"), (381.40, 382.40, None, "ASMODEUS!!", "hot"),
+    (379.90, 381.05, None, "ASMODAY!", "hot"), (381.40, 382.40, None, "ASMODAY!!", "hot"),
     (389.95, 390.95, None, "YUHUUU!", "hot"),
     (420.20, 421.40, None, "WOAH!", "hot"), (421.40, 423.15, None, "NOOOO!", "no"),
     (452.00, 453.95, None, "YA TUHAN!", "hot"),
@@ -109,7 +109,7 @@ for (a, b, text, st, kind) in groups:
 captions = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; }}
-    .rcap {{ position: absolute; left: 0; right: 0; top: 560px; height: 230px; overflow: visible; }}
+    .rcap {{ position: absolute; left: 0; right: 0; top: 470px; height: 230px; overflow: visible; }}
     .rin {{ position: absolute; left: 70px; right: 70px; top: 0; text-align: center; line-height: 1.02;
       font-family: "Archivo Black", sans-serif; transform-origin: 50% 70%; }}
     .w {{ display: inline-block; margin: 0 0.12em; color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill;
@@ -117,7 +117,7 @@ captions = f"""<template>
     .hot .w {{ color: #ffd23f; text-shadow: 0 9px 0 #000, 0 0 40px rgba(255,190,40,0.55); }}
     .no .w {{ color: #ff3b5c; text-shadow: 0 9px 0 #000, 0 0 44px rgba(255,40,80,0.6); }}
     .ok .w.g {{ color: #ffd23f; }}
-    .scap {{ position: absolute; left: 110px; right: 160px; top: 1150px; height: 150px; overflow: visible; }}
+    .scap {{ position: absolute; left: 110px; right: 160px; top: 782px; height: 150px; overflow: visible; }}
     .sin {{ position: absolute; left: 0; right: 0; top: 0; text-align: center; }}
     .sin span {{ display: inline; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 38px; line-height: 1.5;
       color: #fff; background: rgba(4, 8, 20, 0.62); padding: 4px 16px; border-radius: 10px;
@@ -163,10 +163,10 @@ overlays = f"""<template>
       color: #071224; background: linear-gradient(90deg, #bdefff, #ffffff 55%, #bdefff); padding: 10px 28px; border-radius: 12px;
       box-shadow: 0 0 34px rgba(140,220,255,0.55), 0 6px 0 rgba(0,0,0,0.6); }}
     .chip-in span.red {{ color: #fff; background: linear-gradient(90deg, #b3001e, #ff3b5c 55%, #b3001e); box-shadow: 0 0 40px rgba(255,40,80,0.6), 0 6px 0 rgba(0,0,0,0.6); }}
-    #ov-live {{ top: 790px; }}
+    #ov-live {{ top: 1110px; }}
     #ov-live .chip-in span {{ font-size: 30px; padding: 8px 20px; }}
-    #ov-tsar {{ top: 800px; }}
-    #ov-asmo {{ top: 800px; }}
+    #ov-tsar {{ top: 1110px; }}
+    #ov-asmo {{ top: 1110px; }}
     /* ending — follow AbamKamil Gaming */
     #ov-cta {{ position: absolute; left: 0; right: 0; top: 0; bottom: 0; }}
     #cta-dim {{ position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: linear-gradient(180deg, rgba(4,6,13,0.35), rgba(4,6,13,0.8)); }}
@@ -192,7 +192,7 @@ overlays = f"""<template>
         <div class="chip-in"><span>TSARITSA ANASTASYA</span></div>
       </div>
       <div id="ov-asmo" class="clip chip" data-start="{ASMO + 0.15:.2f}" data-duration="2.60" data-track-index="2">
-        <div class="chip-in"><span class="red">ASMODEUS?!</span></div>
+        <div class="chip-in"><span class="red">ASMODAY?!</span></div>
       </div>
       <div id="ov-cta" class="clip" data-start="{END:.2f}" data-duration="{T - END:.2f}" data-track-index="3">
         <div id="cta-dim"></div>
@@ -288,6 +288,12 @@ index = f"""<!doctype html>
       #face-shake, #face-cam {{ position: absolute; inset: 0; }}
       #face-cam {{ transform-origin: 50% 46%; }}
       #face {{ position: absolute; left: 0; top: 0; width: 1080px; height: {FACE_H}px; object-fit: cover; }}
+      #brand {{ position: absolute; left: 0; top: 624px; width: 196px; height: {FACE_H - 624}px; z-index: 2;
+        background: linear-gradient(160deg, #13213d, #070b16); border-top-right-radius: 26px;
+        box-shadow: 0 0 0 2px rgba(189,239,255,0.35), 0 0 30px rgba(0,0,0,0.6);
+        display: flex; flex-direction: column; justify-content: center; padding-left: 20px; }}
+      #brand b {{ font-family: "Archivo Black", sans-serif; font-size: 25px; line-height: 1.1; color: #ffd23f; }}
+      #brand i {{ font-style: normal; font-family: "Archivo Black", sans-serif; font-size: 25px; line-height: 1.1; color: #fff; }}
       #trl-panel {{ position: absolute; left: 0; top: {FACE_H}px; width: 1080px; height: {PANEL_H}px; overflow: hidden; z-index: 2; }}
       #trl-bg {{ position: absolute; left: 0; top: 0; width: 1080px; height: {PANEL_H}px; object-fit: cover; }}
       #trl-shake, #trl-push, #trl-cam {{ position: absolute; left: 0; top: 0; width: 1080px; height: {PANEL_H}px; }}
@@ -312,6 +318,7 @@ index = f"""<!doctype html>
         <div id="face-shake"><div id="face-cam">
           <video id="face" class="clip" src="assets/media/face.mp4" data-start="0" data-duration="{T}" data-track-index="0" muted playsinline></video>
         </div></div>
+        <div id="brand"><b>ABAMKAMIL</b><i>GAMING</i></div>
       </div>
       <div id="seam"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"

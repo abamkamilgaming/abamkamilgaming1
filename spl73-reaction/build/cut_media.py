@@ -39,7 +39,7 @@ for i, c in enumerate(cuts):
             ([] if nxt_joined else [f"afade=t=out:st={c['dur'] - 0.008:.4f}:d=0.008"])
     afx = ",".join(fades) or "anull"
     fc = (f"[0:v]fps={FPS},split[v1][v2];"
-          f"[v1]crop=783:551:297:0,scale=1080:760:flags=lanczos,unsharp=5:5:0.5[f];"
+          f"[v1]crop=660:464:197:0,scale=1080:760:flags=lanczos,unsharp=5:5:0.5[f];"
           + (f"[v2]crop=1080:480:0:680,unsharp=5:5:0.6[t];" if not c["tsrc"] else f"[v2]nullsink;[1:v]fps={FPS},crop=1080:480:0:680,unsharp=5:5:0.6[t];")
           + f"[0:a]{afx}[a]")
     fpath, tpath, apath = (os.path.join(tmp, f"{k}{i:03d}.{e}") for k, e in (("f","mp4"),("t","mp4"),("a","wav")))
