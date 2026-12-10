@@ -2,6 +2,7 @@
 """SKBP VI vs GTA VI — trailer comparison, 1080x1920 (9:16) for TikTok.
 
   python3 build/build.py preview            # PNG frames only (preview-frames/), no video
+  python3 build/build.py preview-video     # low-res 540x960 preview MP4 (watermarked)
   python3 build/build.py render [out.mp4]   # full render (only after approval)
 
 Sources (from the Google Drive folder) go in source/skbp.mp4 and source/gta.mp4.
@@ -116,6 +117,17 @@ def preview():
         ])
 
 
+def preview_video(dst):
+    g = filtergraph() + (";[v]scale=540:960,fps=30,"
+        f"drawtext=fontfile={FONT_BOLD}:text='PREVIEW':fontsize=22:fontcolor=white@0.5:x=w-text_w-14:y=h-40[pv]")
+    run([
+        "ffmpeg", "-v", "error", "-stats", "-y", "-i", SKBP, "-i", GTA,
+        "-filter_complex", g, "-map", "[pv]", "-map", "0:a",
+        "-t", str(DURATION), "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", dst,
+    ])
+
+
 def render(dst):
     run([
         "ffmpeg", "-v", "error", "-stats", "-y", "-i", SKBP, "-i", GTA,
@@ -131,6 +143,8 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
     if mode == "preview":
         preview()
+    elif mode == "preview-video":
+        preview_video(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "preview-frames" / "preview_540p.mp4"))
     elif mode == "render":
         render(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "SKBP_vs_GTA_VI_9x16.mp4"))
     else:

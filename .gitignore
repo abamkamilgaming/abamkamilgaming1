@@ -5,3 +5,4 @@ node_modules/
 work-*/
 skbp-vs-gta/source/
 *.mp4.part
+skbp-vs-gta/preview-frames/*.mp4
