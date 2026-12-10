@@ -6,3 +6,4 @@ work-*/
 skbp-vs-gta/source/
 *.mp4.part
 skbp-vs-gta/preview-frames/*.mp4
+__pycache__/
