@@ -39,36 +39,96 @@ FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 FONT_SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # --- Censorship (GTA source time, seconds) ---------------------------------
-# Whole shot is blurred, from its first frame to its last.
+# Whole shot is blurred, from its first frame to its last (plus CENSOR_PAD each side,
+# so not even one frame of the shot shows).
 CENSOR = [
     (35.80, 37.40, "pasangan tak berbaju, adegan intim"),
     (42.77, 46.36, "cium dalam bilik mandi + penari kelab"),
     (50.70, 52.35, "bilik mandi (kaki dalam shower)"),
-    (59.24, 60.15, "dua perempuan bertopeng, baju ketat"),
+    (59.24, 60.25, "dua perempuan bertopeng, baju ketat"),
     (62.50, 63.43, "perempuan pakai bra / crop top"),
     (66.40, 67.93, "pasangan berpeluk, nak bercium"),
     (73.15, 74.10, "close-up perempuan dress pendek"),
 ]
+CENSOR_PAD = (0.04, 0.08)
 # Part of the frame only: (start, end, x, y, w, h) in the 1080x608 GTA panel.
 CENSOR_REGION = [
-    (25.70, 27.22, 90, 262, 560, 230, "Lucia dalam kereta: bahu, dada, lengan"),
-    (39.78, 41.72, 470, 185, 540, 395, "Lucia skirt pendek: badan"),
+    (25.66, 27.26, 95, 308, 530, 172, "Lucia dalam kereta: bahu, dada, lengan (muka tak kena)"),
+    (39.74, 41.42, 488, 440, 280, 150, "Lucia: skirt sahaja"),
+    (41.42, 41.80, 488, 466, 400, 124, "Lucia: skirt (masa dia membongkok)"),
 ]
 CENSOR_TEXT = "CENSORED"
 
-PREVIEW_TIMES = [0.5, 1.5, 3.2, 29.5, 39.0, 43.5, 62.6, 88.0]
+# --- GTA subtitles (GTA source time). Words from the user's script, timing from Whisper.
+# D = dialogue, L = song lyrics (italic, with music notes).
+GTA_SUBS = [
+    (2.72, 4.16, "D", "I got in some trouble in the army,"),
+    (4.16, 6.10, "D", "didn't leave on the best of terms."),
+    (6.50, 8.32, "D", "They don't give loans or anything"),
+    (8.32, 9.40, "D", "to people like me."),
+    (9.62, 13.34, "D", "This is a free call from Lucia Caminos."),
+    (21.42, 25.20, "L", "Only love never hesitates"),
+    (25.20, 28.70, "L", "Only trust has a cost to pay"),
+    (29.50, 31.90, "L", "Like a flower in a hurricane"),
+    (32.20, 36.10, "L", "I will die before I walk away, walk away"),
+    (37.08, 40.00, "L", "Let's take it back just like a flash"),
+    (40.00, 41.90, "L", "And in a moment we'll be gone"),
+    (41.90, 43.85, "L", "like a second chance"),
+    (43.90, 45.80, "L", "You and me, we don't let this"),
+    (45.80, 47.72, "L", "life run, run past"),
+    (47.72, 51.90, "L", "We live it to the very last breath"),
+    (61.98, 63.18, "D", "Are we going to be okay?"),
+    (63.18, 65.78, "D", "We're stuck together through everything."),
+    (65.78, 67.20, "D", "Just got to get through."),
+    (78.30, 81.60, "D", "Grand Theft Auto VI, coming November 19th."),
+    (81.60, 82.80, "D", "Rated M for Mature."),
+]
+SUBS_ASS = ROOT / "build" / "gta_subs.ass"
+
+
+def ass_time(t):
+    cs = int(round(t * 100))
+    return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+
+
+def write_subs():
+    """GTA subtitles as ASS, in the timeline of the GTA panel (GTA starts at GTA_START)."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {GTA_H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: D,Inter,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,40,40,48,1
+Style: L,Inter,36,&H00C8F0FF,&H00C8F0FF,&H00000000,&H80000000,-1,-1,0,0,100,100,0,0,1,3,1,2,40,40,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = []
+    for a, b, st, txt in GTA_SUBS:
+        if st == "L":
+            txt = f"\u266a {txt} \u266a"
+        lines.append(f"Dialogue: 0,{ass_time(a + GTA_START)},{ass_time(b + GTA_START)},{st},,0,0,0,,{txt}")
+    SUBS_ASS.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+
+PREVIEW_TIMES = [1.5, 3.2, 12.0, 29.0, 39.0, 43.5, 62.6, 88.0]
 
 
 def esc(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
-def between(ranges, shift):
-    return "+".join(f"between(t,{r[0] + shift:.3f},{r[1] + shift:.3f})" for r in ranges)
+def between(ranges, shift, pad=(0.0, 0.0)):
+    return "+".join(f"between(t,{r[0] + shift - pad[0]:.3f},{r[1] + shift + pad[1]:.3f})" for r in ranges)
 
 
 def filtergraph():
-    cz = between(CENSOR, GTA_START)
+    cz = between(CENSOR, GTA_START, CENSOR_PAD)
+    write_subs()
     g = GTA_START
     f = []
     f.append(f"color=c={BG}:s={W}x{H}:r={FPS}:d={DURATION}[bg]")
@@ -92,8 +152,8 @@ def filtergraph():
     for i, (a, b, x, y, w, h, _) in enumerate(CENSOR_REGION):
         en = f"between(t,{a + g:.3f},{b + g:.3f})"
         f.append(f"[gr{i}]crop={w}:{h}:{x}:{y},gblur=sigma=28:steps=3,"
-                 f"drawtext=fontfile={FONT_BLACK}:text='{CENSOR_TEXT}':fontsize=30:fontcolor=white:"
-                 f"box=1:boxcolor=black@0.55:boxborderw=12:x=(w-text_w)/2:y=(h-text_h)/2[grb{i}]")
+                 f"drawtext=fontfile={FONT_BLACK}:text='{CENSOR_TEXT}':fontsize=26:fontcolor=white:"
+                 f"box=1:boxcolor=black@0.55:boxborderw=8:x=(w-text_w)/2:y=10[grb{i}]")
         f.append(f"[{cur}][grb{i}]overlay={x}:{y}:enable='{en}'[gc{i}]")
         cur = f"gc{i}"
     f.append(
@@ -109,7 +169,9 @@ def filtergraph():
         f"fontcolor=white:x=(w-text_w)/2:y={GTA_H//2+15}:enable='lt(t,{g})',"
         # censor tag (sits on an already-blurred frame, hides nothing)
         f"drawtext=fontfile={FONT_BLACK}:text='{CENSOR_TEXT}':fontsize=46:fontcolor=white:"
-        f"box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=(h-text_h)/2:enable='{cz}'"
+        f"box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=(h-text_h)/2:enable='{cz}',"
+        # original-language subtitles, drawn last so blur never touches them
+        f"ass={SUBS_ASS}"
         f"[gta]"
     )
     f.append(f"[bg][skbp]overlay=0:{SKBP_Y}:shortest=0[a]")
@@ -169,7 +231,7 @@ def add_mix_audio(src_video, dst):
 
 def preview_video(dst_dir):
     a = Path(dst_dir) / "preview_A_gta_mute.mp4"
-    b = Path(dst_dir) / "preview_B_dua2_bunyi.mp4"
+    b = Path(dst_dir) / "preview_B_dua2_bunyi.mp4"     # chosen version
     g = filtergraph() + (";[v]scale=540:960,fps=30,"
         f"drawtext=fontfile={FONT_BOLD}:text='PREVIEW':fontsize=22:fontcolor=white@0.5:x=w-text_w-14:y=h-40[pv]")
     run([
@@ -181,11 +243,11 @@ def preview_video(dst_dir):
     add_mix_audio(a, b)
 
 
-def render(dst, audio="skbp"):
+def render(dst, audio="mix"):
     run([
         "ffmpeg", "-v", "error", "-stats", "-y", "-i", SKBP, "-i", GTA,
         "-filter_complex", filtergraph(),
-        "-map", "[v]", "-map", "0:a",                 # SKBP audio only; GTA muted
+        "-map", "[v]", "-map", "0:a",                 # SKBP audio; "mix" swaps in both-on audio below
         "-t", str(DURATION), "-r", str(FPS),
         "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", dst,
@@ -206,6 +268,6 @@ if __name__ == "__main__":
     elif mode == "render":
         # render [out.mp4] [skbp|mix]
         render(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / "SKBP_vs_GTA_VI_9x16.mp4"),
-               sys.argv[3] if len(sys.argv) > 3 else "skbp")
+               sys.argv[3] if len(sys.argv) > 3 else "mix")
     else:
         sys.exit(__doc__)
