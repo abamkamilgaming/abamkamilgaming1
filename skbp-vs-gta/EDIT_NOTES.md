@@ -1,7 +1,7 @@
 # SKBP VI vs GTA VI: Trailer Comparison (TikTok 9:16)
 
-**Status:** PREVIEW sahaja, belum render. Storyboard: `preview-frames/storyboard.jpg`
-**Format bila render:** 1080×1920, 60 fps, 93.08 s, H.264 CRF 17, AAC 192k
+**Status:** FINAL dirender: `SKBP_vs_GTA_VI_9x16.mp4` (tak masuk Git, saiz besar). Storyboard: `preview-frames/storyboard.jpg`
+**Format:** 1080×1920, 60 fps, 93.08 s, H.264 High 8 Mbps, AAC 192k, audio dua-dua bunyi
 
 ## Layout (atas–bawah)
 | Kawasan | y (px) | Isi |
@@ -45,6 +45,7 @@ Tag: **CENSORED** (supaya penonton luar negara faham).
 |---|---|---|
 | 25.66 – 27.26 | 28.66 – 30.26 | Lucia dalam kereta: bahu, dada, lengan (muka tak kena) |
 | 39.74 – 41.80 | 42.74 – 44.80 | Lucia: skirt sahaja (kotak ikut dia membongkok di hujung shot) |
+| 61.02 – 62.60 | 64.02 – 65.60 | Perempuan crop top berkilat (shot 3 orang di atas bumbung) |
 
 Tak disensor: 56.4–57.9 lelaki tak berbaju angkat berat di gym.
 

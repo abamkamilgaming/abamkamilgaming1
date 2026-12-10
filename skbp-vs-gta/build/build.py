@@ -56,6 +56,7 @@ CENSOR_REGION = [
     (25.66, 27.26, 95, 308, 530, 172, "Lucia dalam kereta: bahu, dada, lengan (muka tak kena)"),
     (39.74, 41.42, 488, 440, 280, 150, "Lucia: skirt sahaja"),
     (41.42, 41.80, 488, 466, 400, 124, "Lucia: skirt (masa dia membongkok)"),
+    (61.02, 62.60, 690, 225, 190, 360, "perempuan baju besi/crop top (shot 3 orang)"),
 ]
 CENSOR_TEXT = "CENSORED"
 
@@ -249,7 +250,8 @@ def render(dst, audio="mix"):
         "-filter_complex", filtergraph(),
         "-map", "[v]", "-map", "0:a",                 # SKBP audio; "mix" swaps in both-on audio below
         "-t", str(DURATION), "-r", str(FPS),
-        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "slow", "-b:v", "8M", "-maxrate", "8M", "-bufsize", "16M",
+        "-profile:v", "high", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", dst,
     ])
     if audio == "mix":
