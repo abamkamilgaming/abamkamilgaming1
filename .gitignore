@@ -3,3 +3,5 @@ node_modules/
 *.log
 .*.hf-transaction-*/
 work-*/
+skbp-vs-gta/source/
+*.mp4.part
