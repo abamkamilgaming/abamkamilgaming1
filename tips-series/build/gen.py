@@ -94,6 +94,8 @@ for i, st in enumerate(S.get("stickers", [])):
     sub = st[4] if len(st) > 4 else ""
     top = st[5] if len(st) > 5 else 520
     t = rt(src)
+    d = min(d, CTA - 0.05 - t)
+    if d < 0.6: continue
     if any(a - 0.2 < t + d and t < b for a, b in TAGWIN): top = max(top, 560)
     size = min(160, int(820 / (max(1, max(len(x) for x in big.split("|"))) * 0.74)))
     inner = "".join(f'<span class="big {cls}" style="font-size:{size}px">{esc(x)}</span>' for x in big.split("|"))
