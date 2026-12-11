@@ -209,7 +209,7 @@ PARTS = {
         gold=["naufal", "gift", "pertama", "air", "dancer", "kesilapan", "hard", "way", "crucial", "archon", "quest", "flow",
               "cinta", "genshin", "tips"],
     ),
-    "p9": dict(
+    "p9": dict(cta_lead=0.0, 
         num=9,
         segs=[[1859.1, 1894.3], [1918.5, 1934.4], [1982.9, 2006.8], [2046.6, 2061.3], [2084.0, 2097.2]],
         drop=[[1864.9, 1868.1], [1881.6, 1882.2], [1926.0, 1927.6], [1995.0, 1996.8], [2001.4, 2005.6], [2085.4, 2088.1],
