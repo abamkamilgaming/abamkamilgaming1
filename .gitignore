@@ -3,3 +3,6 @@ node_modules/
 *.log
 .*.hf-transaction-*/
 work-*/
+tips-series/assets/
+tips-series/p*/assets
+tips-series/p*/.hyperframes/

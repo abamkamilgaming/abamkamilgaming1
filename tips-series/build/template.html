@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070910;
+        --gold: #ffd23f;
+        --pink: #ff4fa3;
+        --cyan: #3ee6ff;
+        --red: #ff3b4e;
+        --green: #3dff8a;
+        --font-display: "Archivo Black", "Montserrat", sans-serif;
+        --font-cap: "Montserrat", sans-serif;
+        --font-ui: "Inter", "Montserrat", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+
+      /* ---- layout: facecam top, gameplay bottom (seam at 1000px) ---- */
+      #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 10; }
+      #facewrap { position: absolute; inset: 0; transform-origin: 50% 38%; }
+      #face { position: absolute; left: 0; top: -10px; width: 1080px; height: 1020px; object-fit: cover; }
+      #gamebox { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; z-index: 9;
+        background: radial-gradient(ellipse at 50% 50%, #1a2040 0%, #070910 75%); }
+      #gamewrap { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #game { position: absolute; left: -277px; top: 0; width: 1634px; height: 920px; object-fit: fill; }
+      #seam { position: absolute; left: 0; right: 0; top: 994px; height: 12px; z-index: 30;
+        background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan)); box-shadow: 0 0 24px rgba(255,210,63,0.55); }
+      #vig { position: absolute; inset: 0; z-index: 31; pointer-events: none;
+        background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
+
+      /* ---- top badge ---- */
+      #badge { position: absolute; left: 0; right: 0; top: 190px; z-index: 60; text-align: center; }
+      #badge-in { display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 999px;
+        background: rgba(7,9,16,0.72); border: 3px solid rgba(255,210,63,0.8); }
+      #badge .pt { font-family: var(--font-display); font-size: 34px; color: #111; background: var(--gold); border-radius: 999px; padding: 2px 18px; }
+      #badge .lb { font-family: var(--font-display); font-size: 32px; color: #fff; letter-spacing: 0.02em; }
+
+      /* ---- hook ---- */
+      #hook { position: absolute; left: 60px; right: 120px; top: 290px; height: 460px; z-index: 75; text-align: center; }
+      .hk { display: block; font-family: var(--font-display); line-height: 0.98; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+      #hk1 { font-size: 84px; color: #fff; text-shadow: 0 9px 0 #000; }
+      #hk2 { font-size: 136px; color: var(--gold); text-shadow: 0 12px 0 #000, 0 0 60px rgba(255,210,63,0.55); margin-top: 6px; }
+      #hk3 { display: inline-block; font-size: 64px; color: #fff; background: var(--red); -webkit-text-stroke: 0; padding: 10px 26px 14px;
+        border-radius: 16px; margin-top: 22px; box-shadow: 0 10px 0 #7a0010; }
+
+      /* ---- tip tag ---- */
+      .tag { position: absolute; left: 0; right: 60px; top: 290px; height: 150px; z-index: 72; text-align: center; }
+      .tag-in { display: inline-flex; flex-direction: column; align-items: center; }
+      .tag-num { font-family: var(--font-display); font-size: 44px; color: #111; background: var(--gold); padding: 4px 26px 6px; border-radius: 14px 14px 0 0;
+        box-shadow: 0 6px 0 #8a6a00; }
+      .tag-lb { font-family: var(--font-display); font-size: 58px; color: #fff; background: #111; padding: 8px 30px 12px; border-radius: 16px;
+        border: 4px solid var(--gold); }
+
+      /* ---- chat bubbles (viewer questions) ---- */
+      .bub { position: absolute; left: 0; right: 0; top: 560px; height: 360px; z-index: 74; }
+      .bub-in { position: absolute; left: 56px; max-width: 860px; display: flex; align-items: flex-start; gap: 20px; transform-origin: 8% 100%; }
+      .bub-av { flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        overflow: hidden; background: linear-gradient(135deg, var(--pink), #7a5cff); display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-display); font-size: 52px; color: #fff; }
+      .bub-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .bub-card { position: relative; background: #fff; border-radius: 34px; border-top-left-radius: 10px; padding: 20px 30px 24px;
+        box-shadow: 0 12px 0 rgba(0,0,0,0.25), 0 18px 40px rgba(0,0,0,0.4); }
+      .bub-name { font-family: var(--font-ui); font-weight: 800; font-size: 31px; color: #8a8f9c; display: flex; align-items: center; gap: 12px; }
+      .bub-name b { color: #fe2c55; font-weight: 900; }
+      .bub-chip { font-size: 28px; font-weight: 900; color: #fff; background: #fe2c55; border-radius: 8px; padding: 3px 10px; letter-spacing: 0.06em; }
+      .bub-txt { font-family: var(--font-ui); font-weight: 800; font-size: 48px; line-height: 1.16; color: #111; margin-top: 6px; }
+
+      /* ---- captions ---- */
+      #captions { position: absolute; left: 0; right: 0; top: 920px; height: 170px; z-index: 80; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; height: 170px; }
+      .cap-in { position: absolute; left: 80px; right: 140px; top: 16px; text-align: center; transform-origin: 50% 60%; }
+      .w { font-family: var(--font-cap); font-weight: 900; font-size: 96px; line-height: 1.04; color: #fff;
+        -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 8px 0 #000; }
+      .w.g { color: var(--gold); }
+      .w.p { color: var(--cyan); }
+      .w + .w { margin-left: 0.26em; }
+
+      /* ---- stickers ---- */
+      .stk { position: absolute; left: 0; right: 0; height: 330px; z-index: 78; text-align: center; }
+      .stk-in { position: absolute; left: 60px; right: 140px; top: 0; transform-origin: 50% 50%; }
+      .stk .big { display: block; font-family: var(--font-display); line-height: 0.98; -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 10px 0 #000; }
+      .stk .sub { display: inline-block; font-family: var(--font-display); font-size: 50px; color: #fff; background: #111; padding: 6px 20px 10px; border-radius: 12px; margin-top: 10px; }
+      .c-gold { color: var(--gold); } .c-red { color: var(--red); } .c-white { color: #fff; } .c-cyan { color: var(--cyan); } .c-green { color: var(--green); } .c-pink { color: var(--pink); }
+
+      /* ---- vfx overlays ---- */
+      .vfx { position: absolute; z-index: 88; }
+      .vfx.full { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vfx.facefull { left: 0; top: 0; width: 1080px; height: 1000px; object-fit: cover; }
+      .vfx.gamefull { left: 0; top: 1000px; width: 1080px; height: 920px; object-fit: cover; }
+      .vfx.ff { left: 0; top: 1000px; width: 1080px; height: 920px; object-fit: cover; z-index: 40; }
+      .vfx.inset { left: 600px; top: 560px; width: 420px; height: 236px; object-fit: cover; border-radius: 18px; border: 5px solid #fff; }
+      .vfx.spin { left: 390px; top: 1300px; width: 300px; height: 300px; object-fit: contain; z-index: 41; }
+
+      /* ---- CTA ---- */
+      #cta { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 90; }
+      #cta-dim { position: absolute; inset: 0; background: rgba(5,6,12,0.55); }
+      #cta-card { position: absolute; left: 70px; right: 70px; top: 560px; padding: 46px 40px 50px; border-radius: 44px; text-align: center;
+        background: linear-gradient(165deg, #1b1e3a, #0b0d1c); border: 5px solid var(--gold); box-shadow: 0 0 90px rgba(255,210,63,0.35); }
+      #cta-av { width: 170px; height: 170px; margin: 0 auto; border-radius: 50%; border: 6px solid var(--gold); overflow: hidden; background: #000; }
+      #cta-av video { width: 100%; height: 100%; object-fit: cover; }
+      #cta-name { font-family: var(--font-display); font-size: 76px; color: #fff; margin-top: 22px; line-height: 1; }
+      #cta-sub { font-family: var(--font-cap); font-weight: 800; font-size: 44px; color: rgba(255,255,255,0.88); margin-top: 18px; line-height: 1.2; }
+      #cta-sub b { color: var(--gold); }
+      #cta-btn { display: inline-block; margin-top: 34px; font-family: var(--font-display); font-size: 68px; color: #fff; background: #fe2c55;
+        padding: 20px 70px 26px; border-radius: 999px; box-shadow: 0 10px 0 #8a0020; }
+      #cta-hand { position: absolute; left: 640px; top: 520px; width: 0; height: 0; border-left: 38px solid transparent; border-right: 38px solid transparent;
+        border-bottom: 70px solid #fff; transform: rotate(-30deg); filter: drop-shadow(0 6px 0 #000); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+      <div id="facebox" data-layout-allow-overflow><div id="facewrap">
+        <video id="face" class="clip" src="assets/{{PART}}/face.mp4" data-start="0" data-duration="{{TOTAL}}" data-track-index="1" muted playsinline
+          data-color-grading="{{G_FACE}}"></video>
+      </div></div>
+      <div id="gamebox" data-layout-allow-overflow><div id="gamewrap">
+        <video id="game" class="clip" src="assets/{{PART}}/game.mp4" data-start="0" data-duration="{{TOTAL}}" data-track-index="2" muted playsinline
+          data-color-grading="{{G_GAME}}"></video>
+      </div></div>
+      <div id="seam"></div>
+      <div id="vig"></div>
+{{VFX}}
+      <div id="badge"><div id="badge-in"><span class="pt">PART {{PNUM}}</span><span class="lb">TIPS BEGINNER GENSHIN</span></div></div>
+
+      <div id="hook" class="clip" data-start="0" data-duration="{{HOOK_DUR}}" data-track-index="4">
+        <div id="hook-in">
+          <span class="hk" id="hk1">{{HK1}}</span>
+          <span class="hk" id="hk2">{{HK2}}</span>
+          <span class="hk" id="hk3">{{HK3}}</span>
+        </div>
+      </div>
+{{TAGS}}
+{{BUBBLES}}
+{{STICKERS}}
+      <div id="captions" data-track-kind="captions">
+{{CAPTIONS}}
+      </div>
+
+      <div id="cta" class="clip" data-start="{{CTA_START}}" data-duration="{{CTA_DUR}}" data-track-index="8">
+        <div id="cta-dim"></div>
+        <div id="cta-card">
+          <div id="cta-av"><img src="assets/img/abamkamil.jpg" alt="" style="width:100%;height:100%;object-fit:cover" /></div>
+          <div id="cta-name">AbamKamil Gaming</div>
+          <div id="cta-sub">for more <b>tips &amp; trick</b><br />Genshin Impact</div>
+          <div id="cta-btn"><span id="cb1">+ FOLLOW</span><span id="cb2">&#10003; FOLLOWING</span></div>
+        </div>
+        <div id="cta-hand"></div>
+      </div>
+      <div id="flash"></div>
+
+      <audio id="voice" class="clip" src="assets/{{PART}}/voice.m4a" data-start="0" data-duration="{{DUR}}" data-volume="1" data-track-index="10"></audio>
+      <audio id="bgm" class="clip" src="assets/music/{{MUSIC}}.mp3" data-start="0" data-duration="{{TOTAL}}" data-media-start="{{MUSIC_OFF}}"
+        data-volume="{{MUSIC_VOL}}" data-fade-in="0.3" data-fade-out="1.2" data-track-index="11"></audio>
+{{SFX}}
+    </div>
+    <script>
+      const T = {{TIMELINE_JSON}};
+      const tl = gsap.timeline({ paused: true });
+
+      // facecam jump-cut punch-ins on every tightened cut (alternate 1.0 / 1.09)
+      let z = 1.0;
+      tl.set("#facewrap", { scale: 1.0, x: 0, y: 0 }, 0);
+      T.cuts.forEach((c, i) => { z = (i % 2) ? 1.0 : 1.09; tl.set("#facewrap", { scale: z }, c); });
+
+      // gameplay framing: cover (focus 0..1) or fit
+      T.game.forEach((g) => {
+        if (g.mode === "fit") tl.set("#game", { left: 0, top: 156, width: 1080, height: 608 }, g.t);
+        else tl.set("#game", { left: -554 * g.focus, top: 0, width: 1634, height: 920 }, g.t);
+      });
+      tl.fromTo("#gamewrap", { scale: 1.0 }, { scale: 1.06, duration: T.dur, ease: "none" }, 0);
+
+      // hook: frame 0 already reads (thumbnail), then slam + wobble
+      tl.fromTo("#hk2", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 0);
+      tl.fromTo("#hk1", { y: -30 }, { y: 0, duration: 0.25, ease: "power3.out" }, 0);
+      tl.fromTo("#hk3", { scale: 0.6, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.3, ease: "back.out(3)" }, 0.35);
+      tl.to("#hk2", { scale: 1.07, duration: Math.max(0.2, T.hook - 0.5), ease: "none" }, 0.3);
+      tl.to("#hook-in", { opacity: 0, scale: 1.12, duration: 0.14, ease: "power2.in" }, T.hook - 0.15);
+
+      // memes
+      T.memes.forEach((m) => {
+        if (m.kind === "zoom") {
+          tl.fromTo("#facewrap", { scale: 1.45 }, { scale: 1.3, duration: m.d, ease: "power1.out" }, m.t);
+          [18, -16, 12, -9, 6, -3, 0].forEach((x, i) => tl.to("#facewrap", { x: x, duration: 0.035, ease: "none" }, m.t + i * 0.035));
+          tl.set("#facewrap", { scale: 1.0, x: 0 }, m.t + m.d);
+        } else if (m.kind === "zoomslow") {
+          tl.fromTo("#facewrap", { scale: 1.0 }, { scale: 1.38, duration: m.d, ease: "power2.in" }, m.t);
+          tl.set("#facewrap", { scale: 1.0 }, m.t + m.d);
+        } else if (m.kind === "shake") {
+          [22, -20, 16, -12, 8, -4, 0].forEach((x, i) => tl.to("#root", { x: x, duration: 0.04, ease: "none" }, m.t + i * 0.04));
+        } else if (m.kind === "bw") {
+          tl.set(["#facewrap", "#gamewrap"], { filter: "grayscale(1) contrast(1.2) brightness(0.9)" }, m.t);
+          tl.set(["#facewrap", "#gamewrap"], { filter: "none" }, m.t + m.d);
+        } else if (m.kind === "flash") {
+          tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.04, ease: "none" }, Math.max(0, m.t - 0.04));
+          tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, m.t);
+        }
+      });
+
+      // tip tags
+      document.querySelectorAll(".tag").forEach((el) => {
+        const s = +el.dataset.start, d = +el.dataset.duration, inner = el.querySelector(".tag-in");
+        tl.fromTo(inner, { y: -60, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, s);
+        tl.to(inner, { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, s + d - 0.16);
+      });
+      // chat bubbles
+      document.querySelectorAll(".bub").forEach((el) => {
+        const s = +el.dataset.start, d = +el.dataset.duration, inner = el.querySelector(".bub-in");
+        tl.fromTo(inner, { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, s);
+        tl.to(inner, { y: -8, duration: Math.max(0.2, d - 0.5), ease: "sine.inOut" }, s + 0.32);
+        tl.to(inner, { opacity: 0, scale: 0.85, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+      // stickers
+      document.querySelectorAll(".stk").forEach((el, i) => {
+        const s = +el.dataset.start, d = +el.dataset.duration, inner = el.querySelector(".stk-in"), r = i % 2 ? 4 : -4;
+        tl.fromTo(inner, { scale: 2.3, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.2, ease: "back.out(1.8)" }, s);
+        tl.to(inner, { scale: 1.07, duration: Math.max(0.1, d - 0.35), ease: "none" }, s + 0.2);
+        tl.to(inner, { opacity: 0, scale: 1.18, duration: 0.12, ease: "power2.in" }, s + d - 0.13);
+      });
+      // captions
+      document.querySelectorAll(".cap").forEach((el) => {
+        const s = +el.dataset.start, d = +el.dataset.duration, inner = el.querySelector(".cap-in");
+        const fit = window.__hyperframes && window.__hyperframes.fitTextFontSize
+          ? window.__hyperframes.fitTextFontSize(inner.textContent, { fontFamily: "Montserrat", fontWeight: 900, maxWidth: 920, baseSize: 96, minSize: 60 })
+          : null;
+        if (fit && fit.fontSize) inner.querySelectorAll(".w").forEach((w) => (w.style.fontSize = fit.fontSize + "px"));
+        tl.fromTo(inner, { scale: 0.5, opacity: 0, y: 14 }, { scale: 1, opacity: 1, y: 0, duration: 0.12, ease: "back.out(2.6)" }, s);
+        tl.to(inner, { opacity: 0, duration: 0.04 }, s + d - 0.04);
+        tl.set(el, { visibility: "hidden" }, s + d);
+      });
+      // CTA
+      const c0 = T.cta;
+      tl.fromTo("#cta-dim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, c0);
+      tl.fromTo("#cta-card", { y: 260, scale: 0.7, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, c0);
+      tl.fromTo("#cta-btn", { scale: 1 }, { scale: 1.1, duration: 0.28, yoyo: true, repeat: 5, ease: "sine.inOut" }, c0 + 0.45);
+      tl.fromTo("#cta-hand", { x: 120, y: 520, opacity: 0 }, { x: -60, y: 470, opacity: 1, duration: 0.4, ease: "power2.out" }, c0 + 0.5);
+      tl.to("#cta-hand", { y: 486, duration: 0.14, yoyo: true, repeat: 3 }, c0 + 0.95);
+      tl.set("#cb2", { display: "none" }, 0);
+      tl.set("#cta-btn", { backgroundColor: "#2b2f45" }, c0 + 1.5);
+      tl.set("#cb1", { display: "none" }, c0 + 1.5);
+      tl.set("#cb2", { display: "inline" }, c0 + 1.5);
+      tl.fromTo("#cta-btn", { scale: 1.25 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, c0 + 1.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
