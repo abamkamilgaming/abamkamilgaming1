@@ -160,17 +160,29 @@ GEM = {"blue": "radial-gradient(circle at 35% 30%, #c8f4ff, #2ab8ff 60%, #0a5fb0
        "orange": "radial-gradient(circle at 35% 30%, #fff0c8, #ffa53a 60%, #c2410c)",
        "pink": "radial-gradient(circle at 35% 30%, #ffe0ef, #ff4f9a 60%, #9d0f4f)",
        "teal": "radial-gradient(circle at 35% 30%, #d8fff4, #2ee6b8 60%, #0a8a6a)",
-       "gold": "radial-gradient(circle at 35% 30%, #fff8d0, #ffd23f 60%, #b88a00)"}
+       "gold": "radial-gradient(circle at 35% 30%, #fff8d0, #ffd23f 60%, #b88a00)",
+       "grey": "radial-gradient(circle at 35% 30%, #f2f2f2, #8a8f99 60%, #3a3d44)",
+       "silver": "radial-gradient(circle at 35% 30%, #ffffff, #cfe3ff 55%, #6d84a8)",
+       "crystal": "radial-gradient(circle at 35% 30%, #fbf0ff, #c9a0ff 55%, #6a3fb8)"}
 def icon(c):
-    if c.startswith("img:"): return f'<img class="sc-img" src="assets/img/{c[4:]}.png" alt="" />'
+    if c.startswith("img:"):
+        path, _, fx = c[4:].partition("|")
+        st = {"acq": ' style="filter: grayscale(1) sepia(1) hue-rotate(165deg) saturate(2.6) brightness(1.08) drop-shadow(0 0 18px rgba(120,200,255,0.8))"'}.get(fx, "")
+        return f'<img class="sc-img" src="assets/img/{path}.png" alt=""{st} />'
     return f'<div class="sc-gem"><i style="background:{GEM[c]}"></i></div>'
 SCENEWIN = []
 P = []
 for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
     t0 = max(rt(a), HOOK + 0.05); t1 = min(rt(b), CTA - 0.05)
     if sp.get("after_open") and t0 < OPEN_END: t0 = OPEN_END + 0.05
+    # a sticker already on screen when the scene would start: let it finish first
+    for m in re.finditer(r'data-start="([\d.]+)" data-duration="([\d.]+)"', stk_html):
+        a_, e_ = float(m.group(1)), float(m.group(1)) + float(m.group(2))
+        if a_ <= t0 + 0.3 and e_ > t0: t0 = e_ + 0.05
     if t1 - t0 < 1.0: continue
-    _ats = [rt(x[0]) for x in sp.get("items", []) if x[0] is not None] + [rt(sp[k]) for k in ("big_at", "text_at", "x_at") if sp.get(k)]
+    _ats = [rt(x[0]) for x in sp.get("items", []) + sp.get("chips", []) if x[0] is not None] + [rt(sp[k]) for k in ("big_at", "text_at", "x_at", "title_at") if sp.get(k)]
+    for side in ("left", "right"):
+        if sp.get(side): _ats += [rt(v) for v in (sp[side][0], sp[side][5]) if v is not None]
     if sp.get("pill"): _ats.append(rt(sp["pill"][0]))
     if _ats: t1 = min(max(t1, max(_ats) + sp.get("hold", 1.6)), CTA - 0.05)
     SCENEWIN.append((t0, t1))
@@ -199,6 +211,21 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
                       f'<div><b>{esc(main)}</b>' + (f'<span>{esc(sub)}</span>' if sub else "") + '</div></div>'
                       for k, (x, mk, main, sub) in enumerate(sp["items"]))
         body.append(f'<div class="sc-list">{lis}</div>')
+    elif kind == "vs":
+        cards = []
+        for side in ("left", "right"):
+            x, ic, name, sub, mk, mk_at = sp[side]
+            mark = (f'<div class="sc-vmark {mk}" {at(mk_at, 5)}>{ {"ok": "&#10003;", "no": "&#10005;"}[mk] }</div>' if mk else "")
+            cards.append(f'<div class="sc-vcard" {at(x, 2 if side == "left" else 3)}><div class="sc-ring">{icon(ic)}</div>'
+                         f'<div class="sc-lab">{esc(name)}</div><div class="sc-sub">{esc(sub)}</div>{mark}</div>')
+        body.append(f'<div class="sc-vs">{cards[0]}<div class="sc-vsdot" {at(sp["right"][0], 3)}>VS</div>{cards[1]}</div>')
+    elif kind == "flow":
+        row = []
+        for k, (x, ic, lab, sub) in enumerate(sp["items"]):
+            arrow = '<div class="sc-arrow">&#10140;</div>' if k else ""
+            row.append(f'<div class="sc-fstep" {at(x, k + 2)}>{arrow}<div class="sc-ico"><div class="sc-ring">{icon(ic)}</div>'
+                       f'<div class="sc-lab">{esc(lab)}</div>' + (f'<div class="sc-sub">{esc(sub)}</div>' if sub else "") + '</div></div>')
+        body.append(f'<div class="sc-row">{"".join(row)}</div>')
     elif kind == "warn":
         if sp.get("img"):
             body.append(f'<div class="sc-warnimg" {at(sp.get("x_at"), 1)}><img class="sc-img" src="assets/img/{sp["img"]}.png" alt="" />'
@@ -206,6 +233,9 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
         else:
             body.append(f'<div class="sc-x" {at(sp.get("x_at"), 1)}>&#10005;</div>')
         if sp.get("text"): body.append(f'<div class="sc-title" style="font-size:60px" {at(sp.get("text_at"), 2)}>{esc(sp["text"])}</div>')
+    if kind != "stat" and sp.get("chips"):
+        body.append('<div class="sc-chips">' + "".join(f'<div class="sc-chip" {at(x, 3 + k)}>{esc(txt)}</div>'
+                                                     for k, (x, txt) in enumerate(sp["chips"])) + '</div>')
     pill = ""
     if sp.get("pill"):
         x, txt = sp["pill"]
@@ -215,6 +245,12 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
              f'<div class="sc-bg"><div class="sc-beam"></div>{streaks}</div>'
              f'<div class="sc-body">{"".join(body)}</div>{pill}</div>')
 scene_html = "\n".join(P)
+for kind_, html_ in (("sticker", stk_html), ("bubble", bub_html)):
+    for m in re.finditer(r'id="(\w+-\d+)"[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"', html_):
+        a_, d_ = float(m.group(2)), float(m.group(3))
+        for t0_, t1_ in SCENEWIN:
+            if a_ < t1_ - 0.1 and t0_ < a_ + d_ - 0.1:
+                print(f"NOTE {kind_} {m.group(1)} at {a_:.1f}s overlaps scene {t0_:.1f}-{t1_:.1f}")
 
 # --- vfx ------------------------------------------------------------------------------
 VFX_FILES = {"few-moments": ("few-moments.mp4", 2.1, True), "galaxy-brain": ("galaxy-brain.mp4", 6, False),

@@ -328,3 +328,122 @@ PARTS = {
               "teapot", "lagu", "furnishing", "max"],
     ),
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# Premium explainer scenes (STYLE.md) for parts 4-13. Stickers whose message a scene now carries
+# are dropped so the two never stack.
+CR, CO, TR = "img:resin/crescent", "img:resin/condensed", "img:resin/transient"
+MORA, EXP, PRIMO, FATE = "img:items/mora", "img:items/heros-wit", "img:items/primogem", "img:items/intertwined"
+
+SCENES = {
+    "p4": [
+        (657.2, 671.6, "list", dict(after_open=True, kicker="Resin penuh 200", kimg="resin/crescent",
+            items=[(659.4, "no", "Resin STOP naik", "bila dah penuh"), (665.9, "wait", "Masa terbuang", "kau tak spend"),
+                   (670.9, "no", "RUGI!", "sangat-sangat rugi")], hold=0.6)),
+        (673.8, 681.4, "stat", dict(kicker="HoYoLAB", big="5", unit="MINIT DELAY", big_at=681.1, hold=1.4,
+            chips=[(674.7, "Check resin dari phone")])),
+        (729.2, 739.6, "flow", dict(kicker="Kalau nak selamat", title="Convert!", title_at=731.5,
+            items=[(733.3, CR, "200 Original", ""), (736.3, CO, "3 Condensed", "baki 40")], hold=1.6)),
+        (1109.2, 1142.9, "list", dict(kicker="Cara convert",
+            items=[(1110.2, "ok", "Pergi Alchemy", "ada setiap region"), (1111.1, "no", "Kecuali Snezhnaya", ""),
+                   (1127.9, "ok", "Tekan Craft", ""), (1133.2, "ok", "Pilih Condensed Resin", "")],
+            pill=(1142.2, "As easy as that"), hold=1.2)),
+    ],
+    "p5": [
+        (771.2, 778.1, "stat", dict(after_open=True, kicker="Condensed Resin", img="resin/condensed", big="x2", unit="REWARD",
+            big_at=773.5)),
+        (819.8, 830.6, "icons", dict(kicker="Tak nak domain?", title="Ley Line", items=[(824.5, MORA, "Mora", "duit"),
+            (829.6, EXP, "Buku EXP", "level up")], hold=1.4)),
+        (857.6, 866.3, "warn", dict(img="resin/transient", text="Transient Resin", text_at=857.6,
+            pill=(865.5, "Tak guna = EXPIRED"))),
+        (897.6, 903.7, "stat", dict(kicker="Transient aku", img="resin/transient", big="3", unit="HARI LAGI EXPIRED", big_at=901.2,
+            hold=1.0)),
+        (908.6, 913.2, "stat", dict(kicker="Fragile aku", img="resin/crescent", big="16", unit="JE TINGGAL", big_at=911.6, hold=1.3)),
+    ],
+    "p6": [
+        (976.1, 991.4, "list", dict(kicker="Nampak benda shiny?",
+            items=[(979.0, "no", "Tak payah tanya", "ni untuk apa?"), (987.8, "ok", "Kutip je semua", ""),
+                   (989.8, "ok", "Ambil dulu", "fikir kemudian")])),
+        (1026.1, 1039.3, "icons", dict(kicker="Ore ada banyak jenis", title="Kutip semua!",
+            items=[(1028.2, "grey", "Iron Chunk", ""), (1037.3, "silver", "White Iron", ""), (1038.3, "crystal", "Crystal", "")],
+            hold=1.4)),
+        (1062.4, 1072.0, "stat", dict(kicker="Iron Chunk aku", big="500", unit="JE TINGGAL", big_at=1064.3,
+            chips=[(1067.8, "Dulu 3,000+")])),
+    ],
+    "p7": [
+        (1311.0, 1347.4, "vs", dict(kicker="Dia ada dua",
+            left=(1311.9, FATE, "Intertwined", "Limited banner", "ok", 1344.3),
+            right=(1313.8, FATE + "|acq", "Acquaint", "Standard banner", "no", 1321.8),
+            pill=(1338.3, "Standard = karakter 'sampah'"), hold=1.2)),
+        (1406.8, 1425.7, "stat", dict(kicker="Standard Banner", img="items/primogem", big="0", unit="PRIMOGEM. NEVER!",
+            big_at=1422.8, chips=[(1408.5, "Sampah"), (1414.1, "Jangan spend")])),
+        (1564.5, 1576.2, "warn", dict(img="items/intertwined", text="Chronicle Wish = TRAP", text_at=1566.6,
+            pill=(1573.0, "Sedut semua primogem kau"))),
+    ],
+    "p8": [
+        (1739.6, 1748.6, "stat", dict(kicker="Kesilapan aku", big="6", unit="TAHUN LEPAS", big_at=1744.0, hold=1.0)),
+        (1839.7, 1848.8, "list", dict(kicker="Archon Quest",
+            items=[(1841.6, "ok", "Faham jalan cerita", ""), (1844.7, "ok", "Faham lore dia", "")],
+            pill=(1847.3, "Main Archon Quest dulu!"), hold=1.4)),
+    ],
+    "p9": [
+        (1883.3, 1892.1, "list", dict(kicker="Trick commission",
+            items=[(1883.3, "ok", "Archon Quest", ""), (1887.1, "ok", "Quest kecil-kecil", ""), (1889.0, "ok", "World Quest", ""),
+                   (1890.6, "ok", "Side Quest", "")], pill=(1892.1, "Semua dapat reward"), hold=1.4)),
+        (1986.9, 2000.3, "icons", dict(kicker="Reward Archon Quest", title="Free resources",
+            items=[(1990.7, MORA, "Mora", ""), (1991.3, EXP, "Buku EXP", ""), (1993.9, "grey", "Ore", "")],
+            pill=(1999.7, "+ lengkapkan daily commission"))),
+        (2048.5, 2060.9, "flow", dict(kicker="Chain of reward",
+            items=[(2048.5, "teal", "Explore", ""), (2051.2, "gold", "Buka chest", ""),
+                   (2059.7, "img:items/mora", "Daily siap", "")], hold=1.6)),
+    ],
+    "p10": [
+        (2128.7, 2143.4, "list", dict(kicker="Zaman kita orang dulu",
+            items=[(2131.5, "no", "Tak ada kompas", ""), (2134.4, "no", "Kena buka map", ""), (2140.1, "no", "Tanda guna HoYoLAB", "")],
+            pill=(2142.6, "Memang leceh!"), hold=1.4)),
+        (2319.3, 2345.0, "stat", dict(kicker="Map aku", big="100%", unit="SEMUA REGION", big_at=2319.3,
+            chips=[(2329.2, "Liyue"), (2337.7, "Inazuma")])),
+    ],
+    "p11": [
+        (2556.2, 2560.7, "title", dict(kicker="Alam di sebalik mata", title="Temple of Space", title_at=2558.2, hold=1.6)),
+        (2572.6, 2584.8, "title", dict(kicker="Bila kau log in Genshin...", title="Apa benda pertama kau nampak?",
+            pill=(2580.6, "Pintu bertangga!"))),
+        (2655.0, 2660.0, "warn", dict(text="Jangan masuk Miliastra", text_at=2656.5, pill=(2658.8, "Jangan main!"))),
+    ],
+    "p12": [
+        (2753.9, 2787.6, "title", dict(after_open=True, kicker="Region favourite aku", title="Snezhnaya",
+            chips=[(2772.6, "Paling sejuk"), (2781.5, "Story intense"), (2786.8, "Soundtrack best")], hold=0.4)),
+        (2813.4, 2824.0, "stat", dict(kicker="Satu update", big="40", unit="HARI", big_at=2817.8,
+            chips=[(2813.4, "Phase 1 = 20 hari"), (2816.4, "Phase 2 = 20 hari")])),
+        (2827.1, 2851.5, "list", dict(kicker="Dalam 40 hari kau dapat",
+            items=[(2830.1, "ok", "Archon Quest baru", ""), (2833.2, "ok", "Map baru", ""), (2838.3, "ok", "Event + reward", ""),
+                   (2844.2, "ok", "Character baru + rerun", "")])),
+    ],
+    "p13": [
+        (2975.5, 2982.6, "title", dict(kicker="Gadget", title="Parametric Transformer", pill=(2981.8, "Dapat extra resources"))),
+        (3049.9, 3054.5, "icons", dict(kicker="Yang penting", title="Resin dulu",
+            items=[(3052.0, CR, "Original", ""), (3052.4, CR, "Fragile", ""), (3053.0, CO, "Condensed", ""), (3053.2, TR, "Transient", "")])),
+        (3071.0, 3077.8, "list", dict(kicker="Jean heal satu team",
+            items=[(3071.5, "ok", "Buka burst Jean", ""), (3072.9, "ok", "ER mesti cukup", ""),
+                   (3077.8, "ok", "Burst = heal semua", "")], hold=1.5)),
+        (3119.8, 3136.3, "list", dict(kicker="Pasang lagu dalam Teapot",
+            items=[(3119.8, "ok", "Pergi Serenitea Pot", ""), (3124.6, "ok", "Tambah furnishing", ""),
+                   (3132.7, "ok", "Pilih lagu kau", "")], hold=1.4)),
+    ],
+}
+DROP_STICKERS = {
+    "p4": {"RUGI!", "200 = 3", "AS EASY|AS THAT"},
+    "p5": {"DOUBLE|REWARD!", "TINGGAL 16"},
+    "p6": {"TAK PAYAH|TANYA", "AMBIL DULU|FIKIR KEMUDIAN", "TINGGAL 500"},
+    "p7": {"JANGAN|ACQUAINT FATE!", "SAMPAH", "NEVER!", "IT'S A|TRAP!"},
+    "p8": set(),
+    "p9": set(),
+    "p10": {"TAK ADA|KOMPAS!", "LECEH!"},
+    "p11": set(),
+    "p12": {"PALING|SEJUK"},
+    "p13": {"PARAMETRIC|TRANSFORMER", "HEAL|SATU TEAM"},
+}
+for _k, _sc in SCENES.items():
+    PARTS[_k]["scenes"] = _sc
+    PARTS[_k]["stickers"] = [s for s in PARTS[_k].get("stickers", []) if s[2] not in DROP_STICKERS.get(_k, set())]
