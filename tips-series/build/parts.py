@@ -62,7 +62,7 @@ PARTS = {
                (316.4, "shake", 0.3)],
         sfx=[(150.19, "ping", 0.4), (168.33, "fahhh", 0.4), (183.6, "vine-boom-meme", 0.55), (258.97, "sad", 0.35),
              (293.7, "vine-boom-meme", 0.6), (312.17, "oof", 0.5), (316.4, "waitwhat", 0.35)],
-        broll=[(None, 2610), (150.19, 1635), (168.33, 2705), (258.97, 1215), (285.03, 2735)],
+        broll=[(None, 2610), (150.19, 1635), (168.33, 2705), (258.97, 2775), (285.03, 2595)],
         music=("coconut-mall", 0, 0.07),
         gold=["upgrade", "semua", "karakter", "resources", "lemah", "character", "time", "bertanya", "menyesal", "barbara",
               "kaeya", "xinyan", "sampah", "useless", "zibai", "xiangling", "bennett"],

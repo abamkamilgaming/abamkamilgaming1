@@ -23,7 +23,7 @@ beats = [(0.05, "HOOK")]
 for b in S.get("bubbles", []):
     if b[0] is not None: beats.append((rt(b[0]) + 0.6, "BUBBLE"))
     else: beats.append((1.4, "BUBBLE"))
-for t in S.get("tags", []): beats.append((rt(t[0]) + 0.5, t[2]))
+for t in S.get("tags", []): beats.append((max(rt(t[0]), S.get("hook_dur", 2.4) + 0.05) + 0.5, t[2]))
 for st in S.get("stickers", []): beats.append((rt(st[0]) + 0.35, st[2].replace("|", " ")))
 cta = DUR - S.get("cta_lead", 0.8)
 beats.append((cta + 1.0, "CTA")); beats.append((cta + 2.2, "CTA FOLLOWING"))

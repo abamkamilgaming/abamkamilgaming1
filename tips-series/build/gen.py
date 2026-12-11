@@ -68,8 +68,10 @@ cap_html = "\n".join(P)
 
 # --- tags / bubbles / stickers ---------------------------------------------------
 P = []
+TAGWIN = []
 for i, (src, d, num, lb) in enumerate(S.get("tags", [])):
-    t = rt(src)
+    t = max(rt(src), HOOK + 0.05)
+    TAGWIN.append((t, t + d))
     P.append(f'      <div id="tag-{i}" class="clip tag" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="5">'
              f'<div class="tag-in"><span class="tag-num">{esc(num)}</span><span class="tag-lb">{esc(lb)}</span></div></div>')
 tag_html = "\n".join(P)
@@ -92,6 +94,7 @@ for i, st in enumerate(S.get("stickers", [])):
     sub = st[4] if len(st) > 4 else ""
     top = st[5] if len(st) > 5 else 520
     t = rt(src)
+    if any(a - 0.2 < t + d and t < b for a, b in TAGWIN): top = max(top, 560)
     size = min(160, int(820 / (max(1, max(len(x) for x in big.split("|"))) * 0.74)))
     inner = "".join(f'<span class="big {cls}" style="font-size:{size}px">{esc(x)}</span>' for x in big.split("|"))
     if sub: inner += f'<span class="sub">{esc(sub)}</span>'
@@ -119,7 +122,7 @@ def sdur(n):
                                         os.path.join(ROOT, "assets", "sfx", n + ".mp3")], capture_output=True, text=True).stdout)
     return _dur[n]
 sfx = [(0.0, "impact-bass-1", 0.5), (0.0, "whoosh", 0.35)]
-for src, d, *_ in S.get("tags", []): sfx.append((rt(src) - 0.05, "whoosh-short", 0.4))
+for a, b in TAGWIN: sfx.append((a - 0.05, "whoosh-short", 0.4))
 for b in S.get("bubbles", []): sfx.append((0.0 if b[0] is None else rt(b[0]), "pop", 0.5))
 for src, name, vol in S.get("sfx", []): sfx.append((rt(src), name, vol))
 sfx.append((CTA, "whoosh", 0.4)); sfx.append((CTA + 1.5, "notification", 0.45))
