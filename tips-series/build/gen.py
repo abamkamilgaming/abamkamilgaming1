@@ -67,12 +67,37 @@ for i, c in enumerate(caps):
 cap_html = "\n".join(P)
 
 # --- tags / bubbles / stickers ---------------------------------------------------
+# Everything sits in the gameplay panel (y >= 1000) so no text covers the face.
+# A small allocator stacks overlapping items vertically within ZONE.
+ZONE = (1088, 1600)
+PLACED = [(0.0, HOOK, ZONE[0], 1500)]          # hook block
+def place(t0, t1, h, pref=None):
+    lo, hi = ZONE
+    cands = ([pref] if pref else []) + list(range(lo, hi - h + 1, 10))
+    for y in cands:
+        if y + h > hi: continue
+        if all(not (a < t1 and t0 < b and y < y2 + 14 and y1 < y + h + 14) for a, b, y1, y2 in PLACED):
+            PLACED.append((t0, t1, y, y + h)); return y
+    return None
+
+# The opening question bubble (shown right after the hook) gets the top slot first;
+# tags that would collide with it wait until it has gone.
+OPEN_END = 0.0
+_b0 = (S.get("bubbles") or [None])[0]
+if _b0 is not None and (_b0[0] is None or rt(_b0[0]) < HOOK + 0.05):
+    _t0 = 0.0 if _b0[0] is None else rt(_b0[0])
+    OPEN_END = max(_t0 + _b0[1], HOOK + 2.6)
+
+if OPEN_END:
+    PLACED.append((HOOK + 0.05, OPEN_END, ZONE[0], ZONE[0] + 70 + max(1, -(-len(_b0[3]) // 27)) * 56 + 40))
 P = []
 TAGWIN = []
 for i, (src, d, num, lb) in enumerate(S.get("tags", [])):
     t = max(rt(src), HOOK + 0.05)
+    if t < OPEN_END: t = OPEN_END + 0.05
     TAGWIN.append((t, t + d))
-    P.append(f'      <div id="tag-{i}" class="clip tag" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="5">'
+    top = place(t, t + d, 150, ZONE[0]) or ZONE[0]
+    P.append(f'      <div id="tag-{i}" class="clip tag" style="top:{top}px" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="5">'
              f'<div class="tag-in"><span class="tag-num">{esc(num)}</span><span class="tag-lb">{esc(lb)}</span></div></div>')
 tag_html = "\n".join(P)
 
@@ -80,8 +105,17 @@ P = []
 for i, b in enumerate(S.get("bubbles", [])):
     src, d, name, text = b[:4]
     t = 0.0 if src is None else rt(src)
+    if t < HOOK + 0.05:
+        end = max(t + d, HOOK + 2.6); t = HOOK + 0.05; d = end - t
+    d = min(d, CTA - 0.05 - t)
+    if d < 0.8: continue
+    lines = max(1, -(-len(text) // 27))
+    h = 70 + lines * 56 + 40
+    if i == 0 and OPEN_END: top = ZONE[0]
+    else: top = place(t, t + d, h)
+    if top is None:
+        print("WARN bubble no room", i, text); top = 1300
     av = ('<img src="assets/img/naufal-avatar.png" alt="" />' if name == "naufal ed" else esc(name[0].upper()))
-    top = b[4] if len(b) > 4 else 560
     P.append(f'      <div id="bub-{i}" class="clip bub" style="top:{top}px" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="6">'
              f'<div class="bub-in"><div class="bub-av">{av}</div><div class="bub-card">'
              f'<div class="bub-name"><b>{esc(name)}</b><span class="bub-chip">TANYA</span></div>'
@@ -92,14 +126,20 @@ P = []
 for i, st in enumerate(S.get("stickers", [])):
     src, d, big, cls = st[:4]
     sub = st[4] if len(st) > 4 else ""
-    top = st[5] if len(st) > 5 else 520
     t = rt(src)
     if t < HOOK + 0.05: d -= HOOK + 0.05 - t; t = HOOK + 0.05
     d = min(d, CTA - 0.05 - t)
     if d < 0.6: continue
-    if any(a - 0.2 < t + d and t < b for a, b in TAGWIN): top = max(top, 560)
-    size = min(160, int(820 / (max(1, max(len(x) for x in big.split("|"))) * 0.74)))
-    inner = "".join(f'<span class="big {cls}" style="font-size:{size}px">{esc(x)}</span>' for x in big.split("|"))
+    parts_ = big.split("|")
+    size = min(150, int(820 / (max(1, max(len(x) for x in parts_)) * 0.74)))
+    h = int(len(parts_) * size * 1.0 + (84 if sub else 0) + 20)
+    top = place(t, t + d, h)
+    if top is None:
+        size = int(size * 0.8); h = int(len(parts_) * size + (84 if sub else 0) + 20)
+        top = place(t, t + d, h)
+    if top is None:
+        print("WARN sticker no room", i, big); top = ZONE[1] - h
+    inner = "".join(f'<span class="big {cls}" style="font-size:{size}px">{esc(x)}</span>' for x in parts_)
     if sub: inner += f'<span class="sub">{esc(sub)}</span>'
     P.append(f'      <div id="stk-{i}" class="clip stk" style="top:{top}px" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="7">'
              f'<div class="stk-in">{inner}</div></div>')
