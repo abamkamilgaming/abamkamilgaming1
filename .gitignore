@@ -9,3 +9,4 @@ tips-series/p*/.hyperframes/
 tips-series/build/*_words.json
 tips-series/p*/
 tips-series/preview/
+__pycache__/
