@@ -374,7 +374,7 @@ SCENES = {
     "p7": [
         (1311.0, 1347.4, "vs", dict(kicker="Dia ada dua",
             left=(1311.9, FATE, "Intertwined", "Limited banner", "ok", 1344.3),
-            right=(1313.8, FATE + "|acq", "Acquaint", "Standard banner", "no", 1321.8),
+            right=(1313.8, "img:items/acquaint", "Acquaint", "Standard banner", "no", 1321.8),
             pill=(1338.3, "Standard = karakter 'sampah'"), hold=1.2)),
         (1406.8, 1425.7, "stat", dict(kicker="Standard Banner", img="items/primogem", big="0", unit="PRIMOGEM. NEVER!",
             big_at=1422.8, chips=[(1408.5, "Sampah"), (1414.1, "Jangan spend")])),
