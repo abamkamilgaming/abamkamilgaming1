@@ -10,3 +10,4 @@ tips-series/build/*_words.json
 tips-series/p*/
 tips-series/preview/
 __pycache__/
+tips-series/final/
