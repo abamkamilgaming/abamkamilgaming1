@@ -90,6 +90,14 @@ if _b0 is not None and (_b0[0] is None or rt(_b0[0]) < HOOK + 0.05):
 
 if OPEN_END:
     PLACED.append((HOOK + 0.05, OPEN_END, ZONE[0], ZONE[0] + 70 + max(1, -(-len(_b0[3]) // 27)) * 56 + 40))
+import re as _re
+TIPS_TOTAL = 20
+def tag_inner(num, lb):
+    m = _re.match(r"TIPS #(\d+)", num)
+    dot, kick = (m.group(1), f"TIPS {m.group(1)}/{TIPS_TOTAL}") if m else ("\u2605", num)
+    return (f'<span class="tg-dot">{esc(dot)}</span><span class="tg-k">{esc(kick)}</span>'
+            f'<span class="tg-sep">\u00b7</span><span class="tg-l">{esc(lb.title())}</span>')
+
 P = []
 TAGWIN = []
 for i, (src, d, num, lb) in enumerate(S.get("tags", [])):
@@ -98,7 +106,7 @@ for i, (src, d, num, lb) in enumerate(S.get("tags", [])):
     TAGWIN.append((t, t + d))
     top = place(t, t + d, 150, ZONE[0]) or ZONE[0]
     P.append(f'      <div id="tag-{i}" class="clip tag" style="top:{top}px" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="5">'
-             f'<div class="tag-in"><span class="tag-num">{esc(num)}</span><span class="tag-lb">{esc(lb)}</span></div></div>')
+             f'<div class="tag-in">{tag_inner(num, lb)}</div></div>')
 tag_html = "\n".join(P)
 
 P = []
@@ -144,6 +152,59 @@ for i, st in enumerate(S.get("stickers", [])):
     P.append(f'      <div id="stk-{i}" class="clip stk" style="top:{top}px" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="7">'
              f'<div class="stk-in">{inner}</div></div>')
 stk_html = "\n".join(P)
+
+# --- explainer scenes ----------------------------------------------------------------
+# scenes=[(src_start, src_end, kind, spec)], items carry their own source times (None = scene start)
+GEM = {"blue": "radial-gradient(circle at 35% 30%, #c8f4ff, #2ab8ff 60%, #0a5fb0)",
+       "purple": "radial-gradient(circle at 35% 30%, #f1d8ff, #a45cff 60%, #4b1a9a)",
+       "orange": "radial-gradient(circle at 35% 30%, #fff0c8, #ffa53a 60%, #c2410c)",
+       "pink": "radial-gradient(circle at 35% 30%, #ffe0ef, #ff4f9a 60%, #9d0f4f)",
+       "teal": "radial-gradient(circle at 35% 30%, #d8fff4, #2ee6b8 60%, #0a8a6a)",
+       "gold": "radial-gradient(circle at 35% 30%, #fff8d0, #ffd23f 60%, #b88a00)"}
+SCENEWIN = []
+P = []
+for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
+    t0 = max(rt(a), HOOK + 0.05); t1 = min(rt(b), CTA - 0.05)
+    if sp.get("after_open") and t0 < OPEN_END: t0 = OPEN_END + 0.05
+    if t1 - t0 < 1.0: continue
+    _ats = [rt(x[0]) for x in sp.get("items", []) if x[0] is not None] + [rt(sp[k]) for k in ("big_at", "text_at", "x_at") if sp.get(k)]
+    if sp.get("pill"): _ats.append(rt(sp["pill"][0]))
+    if _ats: t1 = min(max(t1, max(_ats) + sp.get("hold", 1.6)), CTA - 0.05)
+    SCENEWIN.append((t0, t1))
+    def at(x, k=0):
+        v = t0 + 0.15 + 0.12 * k if x is None else max(rt(x), t0 + 0.15 + 0.12 * k)
+        return f'data-at="{f(min(v, t1 - 0.6))}"'
+    body = []
+    if sp.get("kicker"): body.append(f'<div class="sc-kicker" {at(None)}>{esc(sp["kicker"])}</div>')
+    if sp.get("title"): body.append(f'<div class="sc-title" {at(sp.get("title_at"), 1)}>{esc(sp["title"])}</div>')
+    if kind == "icons":
+        row = "".join(f'<div class="sc-ico" {at(x, k + 2)}><div class="sc-ring"><div class="sc-gem"><i style="background:{GEM[c]}"></i></div></div>'
+                      f'<div class="sc-lab">{esc(lab)}</div>' + (f'<div class="sc-sub">{esc(sub)}</div>' if sub else "") + '</div>'
+                      for k, (x, c, lab, sub) in enumerate(sp["items"]))
+        body.append(f'<div class="sc-row">{row}</div>')
+    elif kind == "stat":
+        if sp.get("gem"): body.append(f'<div class="sc-ring" {at(None, 1)}><div class="sc-gem"><i style="background:{GEM[sp["gem"]]}"></i></div></div>')
+        body.append(f'<div {at(sp.get("big_at"), 2)}><div class="sc-big">{esc(sp["big"])}</div><div class="sc-unit">{esc(sp["unit"])}</div></div>')
+        if sp.get("chips"):
+            body.append('<div class="sc-chips">' + "".join(f'<div class="sc-chip" {at(x, 3 + k)}>{esc(txt)}</div>'
+                                                         for k, (x, txt) in enumerate(sp["chips"])) + '</div>')
+    elif kind == "list":
+        lis = "".join(f'<div class="sc-li" {at(x, k + 2)}><div class="sc-mk {mk}">{ {"ok": "&#10003;", "no": "&#10005;", "wait": "&#8987;"}[mk] }</div>'
+                      f'<div><b>{esc(main)}</b>' + (f'<span>{esc(sub)}</span>' if sub else "") + '</div></div>'
+                      for k, (x, mk, main, sub) in enumerate(sp["items"]))
+        body.append(f'<div class="sc-list">{lis}</div>')
+    elif kind == "warn":
+        body.append(f'<div class="sc-x" {at(sp.get("x_at"), 1)}>&#10005;</div>')
+        if sp.get("text"): body.append(f'<div class="sc-title" style="font-size:60px" {at(sp.get("text_at"), 2)}>{esc(sp["text"])}</div>')
+    pill = ""
+    if sp.get("pill"):
+        x, txt = sp["pill"]
+        pill = f'<div class="sc-pill" {at(x, 6)}><span>{esc(txt)}</span></div>'
+    streaks = "".join(f'<div class="sc-streak" style="top:{y}px;opacity:{o}"></div>' for y, o in ((150, .7), (330, .45), (610, .6), (780, .4)))
+    P.append(f'      <div id="sc-{i}" class="clip scene" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-track-index="16">'
+             f'<div class="sc-bg"><div class="sc-beam"></div>{streaks}</div>'
+             f'<div class="sc-body">{"".join(body)}</div>{pill}</div>')
+scene_html = "\n".join(P)
 
 # --- vfx ------------------------------------------------------------------------------
 VFX_FILES = {"few-moments": ("few-moments.mp4", 2.1, True), "galaxy-brain": ("galaxy-brain.mp4", 6, False),
@@ -192,7 +253,7 @@ hk = S["hook"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
              "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": vfx_html, "{{HOOK_DUR}}": f(HOOK),
-             "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{BUBBLES}}": bub_html,
+             "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
              "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html, "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA),
              "{{MUSIC}}": S["music"][0], "{{MUSIC_OFF}}": f(S["music"][1]), "{{MUSIC_VOL}}": str(S["music"][2]),
              "{{SFX}}": sfx_html, "{{TIMELINE_JSON}}": json.dumps(T)}.items():
