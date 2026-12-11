@@ -161,6 +161,9 @@ GEM = {"blue": "radial-gradient(circle at 35% 30%, #c8f4ff, #2ab8ff 60%, #0a5fb0
        "pink": "radial-gradient(circle at 35% 30%, #ffe0ef, #ff4f9a 60%, #9d0f4f)",
        "teal": "radial-gradient(circle at 35% 30%, #d8fff4, #2ee6b8 60%, #0a8a6a)",
        "gold": "radial-gradient(circle at 35% 30%, #fff8d0, #ffd23f 60%, #b88a00)"}
+def icon(c):
+    if c.startswith("img:"): return f'<img class="sc-img" src="assets/img/{c[4:]}.png" alt="" />'
+    return f'<div class="sc-gem"><i style="background:{GEM[c]}"></i></div>'
 SCENEWIN = []
 P = []
 for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
@@ -175,16 +178,19 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
         v = t0 + 0.15 + 0.12 * k if x is None else max(rt(x), t0 + 0.15 + 0.12 * k)
         return f'data-at="{f(min(v, t1 - 0.6))}"'
     body = []
-    if sp.get("kicker"): body.append(f'<div class="sc-kicker" {at(None)}>{esc(sp["kicker"])}</div>')
+    if sp.get("kicker"):
+        kimg = f'<img class="sc-kimg" src="assets/img/{sp["kimg"]}.png" alt="" />' if sp.get("kimg") else ""
+        body.append(f'<div class="sc-kicker" {at(None)}>{kimg}{esc(sp["kicker"])}</div>')
     if sp.get("title"): body.append(f'<div class="sc-title" {at(sp.get("title_at"), 1)}>{esc(sp["title"])}</div>')
     if kind == "icons":
-        row = "".join(f'<div class="sc-ico" {at(x, k + 2)}><div class="sc-ring"><div class="sc-gem"><i style="background:{GEM[c]}"></i></div></div>'
+        row = "".join(f'<div class="sc-ico" {at(x, k + 2)}><div class="sc-ring">{icon(c)}</div>'
                       f'<div class="sc-lab">{esc(lab)}</div>' + (f'<div class="sc-sub">{esc(sub)}</div>' if sub else "") + '</div>'
                       for k, (x, c, lab, sub) in enumerate(sp["items"]))
         body.append(f'<div class="sc-row">{row}</div>')
     elif kind == "stat":
-        if sp.get("gem"): body.append(f'<div class="sc-ring" {at(None, 1)}><div class="sc-gem"><i style="background:{GEM[sp["gem"]]}"></i></div></div>')
-        body.append(f'<div {at(sp.get("big_at"), 2)}><div class="sc-big">{esc(sp["big"])}</div><div class="sc-unit">{esc(sp["unit"])}</div></div>')
+        img = f'<img class="sc-img sc-side" src="assets/img/{sp["img"]}.png" alt="" {at(None, 1)} />' if sp.get("img") else ""
+        body.append(f'<div class="sc-statrow">{img}<div {at(sp.get("big_at"), 2)}><div class="sc-big">{esc(sp["big"])}</div>'
+                    f'<div class="sc-unit">{esc(sp["unit"])}</div></div></div>')
         if sp.get("chips"):
             body.append('<div class="sc-chips">' + "".join(f'<div class="sc-chip" {at(x, 3 + k)}>{esc(txt)}</div>'
                                                          for k, (x, txt) in enumerate(sp["chips"])) + '</div>')
@@ -194,7 +200,11 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
                       for k, (x, mk, main, sub) in enumerate(sp["items"]))
         body.append(f'<div class="sc-list">{lis}</div>')
     elif kind == "warn":
-        body.append(f'<div class="sc-x" {at(sp.get("x_at"), 1)}>&#10005;</div>')
+        if sp.get("img"):
+            body.append(f'<div class="sc-warnimg" {at(sp.get("x_at"), 1)}><img class="sc-img" src="assets/img/{sp["img"]}.png" alt="" />'
+                        f'<div class="sc-x sm">&#10005;</div></div>')
+        else:
+            body.append(f'<div class="sc-x" {at(sp.get("x_at"), 1)}>&#10005;</div>')
         if sp.get("text"): body.append(f'<div class="sc-title" style="font-size:60px" {at(sp.get("text_at"), 2)}>{esc(sp["text"])}</div>')
     pill = ""
     if sp.get("pill"):
