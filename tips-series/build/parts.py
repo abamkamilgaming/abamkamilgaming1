@@ -253,7 +253,7 @@ PARTS = {
         gold=["kompas", "map", "hoyolab", "zaman", "highway", "100%", "perfect", "liyue", "inazuma", "natlan", "santai", "slow",
               "steady", "genshin", "leceh"],
     ),
-    "p11": dict(
+    "p11": dict(cta_lead=0.0, 
         num=11,
         segs=[[2473.9, 2483.2], [2512.5, 2520.7], [2546.5, 2550.7], [2556.2, 2562.2], [2571.0, 2593.2], [2603.2, 2615.2],
               [2655.0, 2661.8], [2678.7, 2692.8], [2742.0, 2747.4]],
@@ -267,7 +267,7 @@ PARTS = {
                   (2585.9, 1.8, "NI LAH|PINTUNYA!", "c-gold", "", 440),
                   (2612.3, 1.8, "PROTOTAIP", "c-pink", "BUKAN YANG SEBENAR", 450),
                   (2690.3, 1.6, "NAMPAK|BODOH JE", "c-red", "", 440),
-                  (2745.1, 1.4, "MATI!", "c-red", "", 470)],
+                  (2742.9, 2.2, "JANGAN DEKAT|NANTI MATI!", "c-red", "", 440)],
         memes=[(2475.3, "flash", 0.2), (2585.9, "zoomslow", 1.4), (2690.3, "zoom", 1.0), (2745.1, "shake", 0.3)],
         sfx=[(2475.3, "whoosh", 0.4), (2547.9, "sparkle", 0.4), (2585.9, "illuminati", 0.3), (2690.3, "vine-boom-meme", 0.5),
              (2745.1, "oof", 0.5)],
