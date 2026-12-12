@@ -14,7 +14,10 @@ P = PARTS[PART]
 words = [w for s in json.load(open(TX)) for w in s["w"]]
 
 keep = []
-for a, b in P["segs"]:
+for seg in P["segs"]:
+    a, b = seg[0], seg[1]
+    if len(seg) > 2 and seg[2] == "raw":  # keep whole (e.g. a cutscene with no talking): no pause tightening
+        keep.append([a, b]); continue
     ws = [w for w in words if w[0] >= a - 0.05 and (w[0] + w[1]) / 2 <= b]
     if not ws: continue
     a = max(a, ws[0][0] - 0.06); b = min(b, ws[-1][1] + 0.1)
