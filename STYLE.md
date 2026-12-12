@@ -35,6 +35,11 @@ Rujukan: video tutorial gaya gelap-bercahaya (latar gelap + cahaya oren/merah ja
 - **Badge part:** pil gelap `PART 3 · TIPS BEGINNER GENSHIN` (PART dalam pil gradient oren-merah).
 - **Pil bawah (kesimpulan):** pil merah jambu (#ff2d6f) bercahaya, ayat pendek santai
   (cth. "Empat-empat kau kena kenal").
+- **Micro-zoom pada muka (WAJIB, sepanjang video):** formula "MrBeast zoom". Muka zoom in perlahan
+  ke 105% dalam 3 saat, kemudian zoom out balik ke 100% dalam 2 saat, dan ulang kitaran 5 saat ni
+  sampai habis video (ease sine). Tujuannya: shot talking-head tak pernah statik, jadi mata
+  penonton terus fokus. Diletak pada wrapper sendiri (`#facemicro`), jadi ia bertindih dengan
+  punch-in jump-cut dan meme zoom tanpa bergaduh. Mula guna dari Part 10 siri tips.
 - **Hook (0–2.4s):** baris 1 putih bercahaya, baris 2 besar gradient emas → oren dengan glow,
   baris 3 pil merah jambu. Duduk dalam panel bawah, bukan atas muka.
 

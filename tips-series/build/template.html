@@ -23,6 +23,7 @@
       /* ---- layout: facecam top, gameplay bottom (seam at 1000px) ---- */
       #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 10; }
       #facewrap { position: absolute; inset: 0; transform-origin: 50% 38%; }
+      #facemicro { position: absolute; inset: 0; transform-origin: 50% 38%; }
       #face { position: absolute; left: 0; top: -10px; width: 1080px; height: 1020px; object-fit: cover; }
       #gamebox { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; z-index: 9;
         background: radial-gradient(ellipse at 50% 50%, #1a2040 0%, #070910 75%); }
@@ -204,10 +205,10 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
-      <div id="facebox" data-layout-allow-overflow><div id="facewrap">
+      <div id="facebox" data-layout-allow-overflow><div id="facewrap"><div id="facemicro">
         <video id="face" class="clip" src="assets/{{PART}}/face.mp4" data-start="0" data-duration="{{TOTAL}}" data-track-index="1" muted playsinline
           data-color-grading="{{G_FACE}}"></video>
-      </div></div>
+      </div></div></div>
       <div id="gamebox" data-layout-allow-overflow><div id="gamewrap">
         <video id="game" class="clip" src="assets/{{PART}}/game.mp4" data-start="0" data-duration="{{TOTAL}}" data-track-index="2" muted playsinline
           data-color-grading="{{G_GAME}}"></video>
@@ -257,6 +258,13 @@
       let z = 1.0;
       tl.set("#facewrap", { scale: 1.0, x: 0, y: 0 }, 0);
       T.cuts.forEach((c, i) => { z = (i % 2) ? 1.0 : 1.09; tl.set("#facewrap", { scale: z }, c); });
+
+      // micro-zoom formula (STYLE.md): ease in to 105% over 3s, back out over 2s, repeat the whole video.
+      // Lives on its own wrapper so it stacks with the jump-cut punch-ins and meme zooms on #facewrap.
+      for (let t = 0; t < T.total; t += 5) {
+        tl.fromTo("#facemicro", { scale: 1.0 }, { scale: 1.05, duration: 3, ease: "sine.inOut", immediateRender: false }, t);
+        tl.fromTo("#facemicro", { scale: 1.05 }, { scale: 1.0, duration: 2, ease: "sine.inOut", immediateRender: false }, t + 3);
+      }
 
       // gameplay framing: cover (focus 0..1) or fit
       T.game.forEach((g) => {
