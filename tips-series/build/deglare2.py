@@ -2,12 +2,13 @@
 Inside an eye-band ellipse (face detection, smoothed), lens pixels = bright & not skin-red. They are replaced by a
 heavily blurred, darkened, *temporally smoothed* version of the lens, plus a little of the original fine detail, so
 the moving cutscene pattern on the lenses stops flickering. Skin (red-dominant) and everything outside the band is untouched.
-Usage: python3 deglare2.py in.mp4 out.mp4 [strength 0..1]   (in = facecam crop)"""
+Usage: python3 deglare2.py in.mp4 out.mp4 [A|B]   (in = facecam crop)"""
 import subprocess, sys, json
 import cv2, numpy as np
 CASC = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 src, dst = sys.argv[1], sys.argv[2]
-K = float(sys.argv[3]) if len(sys.argv) > 3 else 0.9
+STYLE = sys.argv[3] if len(sys.argv) > 3 else "A"   # A = dark, fully stable lens; B = lighter, more natural clear-grey lens
+K = 0.9 if STYLE == "A" else 0.8
 info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate",
                                   "-of", "json", src], capture_output=True, text=True).stdout)["streams"][0]
 W, H = info["width"], info["height"]
@@ -57,12 +58,12 @@ while True:
     EL = 0.299 * ema[..., 2] + 0.587 * ema[..., 1] + 0.114 * ema[..., 0]
     # lens tone: one smoothed level per frame (ignores the moving picture on the lens), soft vertical gradient
     sel = m > 0.5
-    lv = float(np.clip(EL[sel].mean() if sel.any() else 140, 60, 200)) * 0.5 + 22
+    lv = float(np.clip(EL[sel].mean() if sel.any() else 140, 60, 200)) * (0.5 if STYLE == "A" else 0.55) + (22 if STYLE == "A" else 68)
     tg = lv if not hasattr(sys, "_lv") else sys._lv * 0.85 + lv * 0.15
     sys._lv = tg
     yy = np.linspace(-1, 1, H, dtype=np.float32)[:, None] * 10
     tone = tg + yy + np.zeros((H, W), np.float32)
-    tgt = np.stack([tone * 1.05, tone, tone * 0.96], -1) + (L - BL)[..., None] * 0.0
+    tgt = np.stack([tone * 1.05, tone, tone * 0.96], -1) + (L - BL)[..., None] * (0.0 if STYLE == "A" else 0.18)
     a = (np.clip(mema, 0, 1) * K)[..., None]
     enc.stdin.write(np.clip(f * (1 - a) + tgt * a, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait(); dec.wait()

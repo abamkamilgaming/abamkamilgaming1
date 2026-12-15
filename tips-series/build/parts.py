@@ -452,7 +452,7 @@ for _k, _sc in SCENES.items():
 # reorder.py clips (original second -> new second): 86.8-90.8 -> 0-4 (flash-forward hook: hands on head),
 # 13-25.5 -> 4-16.5, 31.5-36 -> 16.5-21, 49-58 -> 21-30, 66.5-74.5 -> 30-38, 84-95 -> 38-49, 97-108 -> 49-60.
 PARTS["tsaritsa"] = dict(
-    num=0, speed=1.0, deglare="deglare2.py",
+    num=0, speed=1.0, deglare="deglare2.py", deglare_args=["B"],
     badge=("REACTION", "TSARITSA LOVE · GENSHIN"),
     cta_sub="for more <b>reaction</b> &amp; <b>tips</b><br />Genshin Impact",
     segs=[[0, 4.0, "raw"], [4.0, 16.5, "raw"], [16.5, 21.0, "raw"], [21.0, 30.0, "raw"], [30.0, 38.0, "raw"],

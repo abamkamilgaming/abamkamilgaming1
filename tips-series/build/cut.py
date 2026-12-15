@@ -100,7 +100,7 @@ if BR:
     subprocess.run(cmd + ["-filter_complex", fc2, "-map", "[gv]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                           "-pix_fmt", "yuv420p", "-movflags", "+faststart", os.path.join(out, "game.mp4")], check=True)
     print("broll segments", n)
-subprocess.run([sys.executable, "-I", os.path.join(ROOT, "build", P.get("deglare", "deglare.py")), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face.mp4")], check=True)
+subprocess.run([sys.executable, "-I", os.path.join(ROOT, "build", P.get("deglare", "deglare.py")), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face.mp4")] + P.get("deglare_args", []), check=True)
 os.remove(os.path.join(out, "face_raw.mp4"))
 json.dump({"dur": dur, "keep": keep, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", f"{PART}_words.json"), "w"), ensure_ascii=False)
 print(PART, "segments", len(keep), "dur", dur)
