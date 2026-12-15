@@ -452,7 +452,7 @@ for _k, _sc in SCENES.items():
 # reorder.py clips (original second -> new second): 86.8-90.8 -> 0-4 (flash-forward hook: hands on head),
 # 13-25.5 -> 4-16.5, 31.5-36 -> 16.5-21, 49-58 -> 21-30, 66.5-74.5 -> 30-38, 84-95 -> 38-49, 97-108 -> 49-60.
 PARTS["tsaritsa"] = dict(
-    num=0, speed=1.0, deglare="deglare2.py", deglare_args=["B"],
+    num=0, speed=1.0, deglare="deglare3.py",
     badge=("REACTION", "TSARITSA LOVE · GENSHIN"),
     cta_sub="for more <b>reaction</b> &amp; <b>tips</b><br />Genshin Impact",
     segs=[[0, 4.0, "raw"], [4.0, 16.5, "raw"], [16.5, 21.0, "raw"], [21.0, 30.0, "raw"], [30.0, 38.0, "raw"],
@@ -537,3 +537,48 @@ PARTS["n3"].update(
             (50.0, 65.0, "list", dict(kicker="Celestia sepatutnya",
                 items=[(54.5, "ok", "Lindungi kita", ""), (57.6, "no", "Tukar kita jadi data", "")], hold=0.6))],
 )
+
+# --- Nukvah: ONE combined version (replaces n1-n3). Source = /home/user/work/nukvah/all/src.mp4 (build/reorder.py),
+# clips listed in NK_CLIPS (original seconds). Event times below are ORIGINAL Nukvah.mp4 seconds, mapped with _nk().
+NK_CLIPS = [(557.6, 563.4), (119.8, 127.6), (180.5, 185.6), (273.0, 283.0), (282.9, 301.9), (311.9, 323.3), (329.3, 335.4),
+            (342.3, 349.7), (550.9, 567.2), (576.8, 582.3), (750.3, 767.3), (871.0, 881.6), (1072.4, 1085.5)]
+def _nk(t, hook=False):
+    acc = 0.0
+    for k, (a, b) in enumerate(NK_CLIPS):
+        if (k == 0) == hook and a <= t <= b: return round(acc + t - a, 3)
+        acc += b - a
+    raise ValueError(t)
+def _nks(lst, i=0):
+    return [tuple([_nk(x[0])] + list(x[1:])) for x in lst]
+_ends, _acc = [], 0.0
+for _a, _b in NK_CLIPS: _acc += _b - _a; _ends.append(round(_acc, 3))
+PARTS["nukvah"] = dict(num=0, badge=("REACTION", "NUKVAH · CELESTIA"), deglare="deglare3.py",
+    cta_sub="for more <b>reaction</b> &amp; <b>lore</b><br />Genshin Impact",
+    segs=_segs(*_ends),
+    fix={"Nuk": "Nukvah", "Vah": "", "Fae": "Phanes?", "-ness?": "", "Archeon": "Archon", "Literally": "literally", "We": "we",
+         "Ini": "Ni", "Tak": "ada", "ini.": "ni.", "Crack": "crackhead.", "Hate": "", "Messed": "messed", "Up": "up", "Is": "is"},
+    hook=("RAHSIA CELESTIA", "TERBONGKAR!", "AKU MAKI TERUS"), hook_dur=2.6,
+    tags=[(_nk(119.85), 3.0, "REACTION", "Celestia · Nukvah")],
+    stickers=_nks([(125.4, 1.8, "KITA DALAM|CELESTIA!", "c-gold", "", 420),
+                   (181.6, 1.8, "NUKVAH|SIAPA?", "c-white", "", 440),
+                   (277.1, 2.0, "DIA SEBUT|GENSHIN!", "c-pink", "", 430),
+                   (330.1, 2.0, "AKU NAK|MAKI NI!", "c-pink", "", 430),
+                   (558.0, 3.4, "BANGANG!|BONGOK!", "c-gold", "BUNTAT! BINGAI!", 420),
+                   (579.2, 2.0, "SAMA MACAM|BUNUH ORANG", "c-white", "", 420),
+                   (758.0, 1.6, "TOTAL|CRACKHEAD", "c-gold", "", 430),
+                   (1078.2, 2.6, "42 HARI|LAGI...", "c-white", "DOOMSDAY", 440)]),
+    memes=[(0.6, "shake", 0.25), (2.0, "shake", 0.25), (3.2, "shake", 0.25), (4.4, "shake", 0.25)] + _nks(
+          [(125.4, "zoom", 1.0), (273.3, "shake", 0.3), (277.1, "zoomslow", 1.2), (330.1, "zoom", 1.0), (558.0, "shake", 0.3),
+           (560.8, "shake", 0.3), (579.2, "bw", 2.0), (758.0, "zoom", 1.0), (880.1, "zoom", 1.0), (1078.2, "bw", 2.6)]),
+    sfx=[(0.6, "vine-boom-meme", 0.3), (5.8, "whoosh", 0.3)] + _nks(
+        [(125.4, "vine-boom-meme", 0.35), (181.6, "waitwhat", 0.3), (277.1, "omg-noway", 0.3), (330.1, "vine-boom-meme", 0.35),
+         (558.0, "faaah", 0.3), (579.2, "sad", 0.25), (758.0, "omg-noway", 0.3), (880.1, "faaah", 0.3), (1078.2, "sad", 0.25)]),
+    scenes=[(_nk(283.0), _nk(295.6), "stat", dict(kicker="Dalam masa", big="42", unit="HARI", big_at=_nk(284.5),
+                chips=[(_nk(286.2), "Pilih 1 Vision Bearer"), (_nk(291.0), "Allogene")], hold=0.4)),
+            (_nk(297.0), _nk(301.9), "title", dict(kicker="GENSHIN =", title="Pemegang Vision", title_at=_nk(298.2), hold=0.8)),
+            (_nk(319.0), _nk(323.2), "warn", dict(text="Ascend = jadi 'final record'", text_at=_nk(319.8), pill=(_nk(321.8), "Vanessa jadi DATA?!"), hold=0.4)),
+            (_nk(759.8), _nk(767.2), "warn", dict(img="items/intertwined", text="Wish = DATA Celestia?!", text_at=_nk(762.6), pill=(_nk(765.0), "Yooo betul lah"))),
+            (_nk(876.1), _nk(881.6), "stat", dict(kicker="Kita di mata Celestia", big="95", unit="MINYAK RON", big_at=_nk(880.1),
+                chips=[(_nk(878.2), "Minyak pelincir")], hold=0.4))],
+    music=("angels-share", 0, 0.0), gold=["genshin", "celestia", "nukvah", "vision", "vanessa", "data", "wish", "ron", "95", "42",
+        "bangang", "bongok", "buntat", "bingai", "doomsday", "maki"])
