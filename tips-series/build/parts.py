@@ -557,7 +557,7 @@ PARTS["nukvah"] = dict(num=0, badge=("REACTION", "NUKVAH · CELESTIA"), deglare=
     segs=_segs(*_ends),
     fix={"Nuk": "Nukvah", "Vah": "", "Fae": "Phanes?", "-ness?": "", "Archeon": "Archon", "Literally": "literally", "We": "we",
          "Ini": "Ni", "Tak": "ada", "ini.": "ni.", "Crack": "crackhead.", "Hate": "", "Messed": "messed", "Up": "up", "Is": "is"},
-    hook=("RAHSIA CELESTIA", "TERBONGKAR!", "AKU MAKI TERUS"), hook_dur=2.6,
+    hook=("RAHSIA CELESTIA", "KANTOI!", "AKU MAKI TERUS"), hook_dur=2.6,
     tags=[(_nk(119.85), 3.0, "REACTION", "Celestia · Nukvah")],
     stickers=_nks([(125.4, 1.8, "KITA DALAM|CELESTIA!", "c-gold", "", 420),
                    (181.6, 1.8, "NUKVAH|SIAPA?", "c-white", "", 440),
