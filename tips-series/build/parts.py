@@ -505,7 +505,7 @@ PARTS["n1"].update(
     scenes=[(13.8, 21.9, "title", dict(kicker="Divine Throne", title="Celestia = Komputer?!", title_at=17.7,
                 pill=(20.2, "Computational Array"), hold=1.0)),
             (52.6, 64.8, "stat", dict(kicker="Dalam masa", big="42", unit="HARI", big_at=53.6,
-                chips=[(55.3, "Pilih 1 Vision Bearer"), (60.1, "Elojin")], hold=0.6)),
+                chips=[(55.3, "Pilih 1 Vision Bearer"), (60.1, "Allogene")], hold=0.6)),
             (66.1, 71.0, "title", dict(kicker="GENSHIN =", title="Pemegang Vision", title_at=67.3, hold=1.0))],
 )
 PARTS["n2"].update(
