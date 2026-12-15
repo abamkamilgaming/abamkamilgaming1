@@ -470,3 +470,70 @@ PARTS["tsaritsa"] = dict(
     music=("angels-share", 0, 0.0),   # the trailer has its own score
     gold=["love", "cure", "majesty", "allah", "tsaritsa", "curse"],
 )
+
+# --- Reaction series: "Nukvah" (Celestia reveal). Source per part = /home/user/work/nukvah/nN/src.mp4 (build/reorder.py),
+# transcript = /home/user/work/nukvah/nN/tx.json (cleaned en/ms mix). Times below are seconds in that reordered source.
+def _segs(*ends):
+    out, a = [], 0.0
+    for b in ends: out.append([a, b]); a = b
+    return out
+PARTS["n1"] = dict(num=1, badge=("PART 1", "REACTION · NUKVAH"), deglare="deglare2.py",
+    cta_sub="for more <b>reaction</b> &amp; <b>lore</b><br />Genshin Impact",
+    segs=_segs(5.9, 22.2, 30.0, 35.1, 39.6, 52.0, 71.0),
+    fix={"Nuk": "Nukvah", "Vah": "", "Fae": "Phanes?", "-ness?": "", "Archeon": "Archon", "Literally": "literally", "We": "we"},
+    hook=("RUPANYA NI MAKSUD", "GENSHIN!", "DIA SEBUT DALAM GAME!"), hook_dur=2.6,
+    music=("angels-share", 0, 0.0), gold=["genshin", "celestia", "nukvah", "vision", "bearer", "throne", "archon", "42"])
+PARTS["n2"] = dict(num=2, badge=("PART 2", "REACTION · NUKVAH"), deglare="deglare2.py",
+    cta_sub="for more <b>reaction</b> &amp; <b>lore</b><br />Genshin Impact",
+    segs=_segs(5.8, 17.2, 23.3, 35.6, 54.3, 60.3, 76.6, 82.1),
+    fix={"Ini": "Ni", "Tak": "ada", "ini.": "ni."},
+    hook=("VANESSA JADI", "DATA?!", "AKU MAKI TERUS"), hook_dur=2.6,
+    music=("angels-share", 0, 0.0), gold=["vanessa", "data", "celestia", "reward", "survive", "bangang", "bongok", "buntat", "bingai", "nukvah"])
+PARTS["n3"] = dict(num=3, badge=("PART 3", "REACTION · NUKVAH"), deglare="deglare2.py",
+    cta_sub="for more <b>reaction</b> &amp; <b>lore</b><br />Genshin Impact",
+    segs=_segs(7.3, 24.3, 36.6, 47.2, 65.4, 78.5),
+    fix={"Crack": "crackhead.", "Hate": "", "Shit": "", "battle": "better", "Messed": "messed", "Up": "up", "Is": "is"},
+    hook=("CELESTIA ANGGAP KITA", "MINYAK RON95!", "UNACCEPTABLE!"), hook_dur=2.6,
+    music=("angels-share", 0, 0.0), gold=["celestia", "data", "wish", "ron", "95", "minyak", "zhongli", "morax", "42", "doomsday", "unacceptable"])
+PARTS["n1"].update(
+    tags=[(5.95, 3.0, "REACTION", "Celestia · Nukvah")],
+    stickers=[(24.8, 1.8, "KITA DALAM|CELESTIA!", "c-gold", "", 420),
+              (31.0, 1.8, "NUKVAH|SIAPA?", "c-white", "", 440),
+              (46.1, 2.0, "DIA SEBUT|GENSHIN!", "c-pink", "", 430)],
+    memes=[(24.8, "zoom", 1.0), (42.3, "shake", 0.3), (46.1, "zoomslow", 1.2)],
+    sfx=[(5.9, "whoosh", 0.3), (24.8, "vine-boom-meme", 0.35), (31.0, "waitwhat", 0.3), (46.1, "omg-noway", 0.3)],
+    scenes=[(13.8, 21.9, "title", dict(kicker="Divine Throne", title="Celestia = Komputer?!", title_at=17.7,
+                pill=(20.2, "Computational Array"), hold=1.0)),
+            (52.6, 64.8, "stat", dict(kicker="Dalam masa", big="42", unit="HARI", big_at=53.6,
+                chips=[(55.3, "Pilih 1 Vision Bearer"), (60.1, "Elojin")], hold=0.6)),
+            (66.1, 71.0, "title", dict(kicker="GENSHIN =", title="Pemegang Vision", title_at=67.3, hold=1.0))],
+)
+PARTS["n2"].update(
+    tags=[(5.85, 3.0, "REACTION", "Nasib Vanessa")],
+    stickers=[(17.3, 2.0, "AKU NAK|MAKI NI!", "c-pink", "", 430),
+              (30.6, 1.8, "TAK GUNA|REWARD NI", "c-white", "", 430),
+              (40.0, 1.8, "TOLONG...", "c-white", "", 460),
+              (67.6, 3.4, "BANGANG!|BONGOK!", "c-gold", "BUNTAT! BINGAI!", 420),
+              (79.3, 2.0, "SAMA MACAM|BUNUH ORANG", "c-white", "", 420)],
+    memes=[(0.6, "shake", 0.25), (2.0, "shake", 0.25), (3.2, "shake", 0.25), (4.4, "shake", 0.25),
+           (17.3, "zoom", 1.0), (40.0, "zoomslow", 1.4), (67.6, "shake", 0.3), (70.2, "shake", 0.3), (79.3, "bw", 2.0)],
+    sfx=[(0.6, "vine-boom-meme", 0.3), (5.8, "whoosh", 0.3), (17.3, "vine-boom-meme", 0.35), (40.0, "sad", 0.25),
+         (67.6, "faaah", 0.3), (79.3, "sad", 0.25)],
+    scenes=[(12.9, 17.0, "warn", dict(text="Ascend = jadi 'final record'", text_at=13.7, pill=(15.6, "Vanessa jadi DATA?!"), hold=0.6)),
+            (54.4, 60.3, "title", dict(kicker="Soalan aku", title="Mana Vanessa sekarang?", title_at=58.4, hold=0.4))],
+)
+PARTS["n3"].update(
+    tags=[(7.35, 3.0, "REACTION", "Celestia Messed Up")],
+    stickers=[(15.0, 1.6, "TOTAL|CRACKHEAD", "c-gold", "", 430),
+              (28.7, 1.8, "TIKUS|MAKMAL", "c-white", "", 450),
+              (35.5, 1.8, "PAMPERS|PAKAI BUANG", "c-pink", "", 410),
+              (70.2, 2.6, "42 HARI|LAGI...", "c-white", "DOOMSDAY", 440)],
+    memes=[(0.3, "shake", 0.3), (3.4, "shake", 0.3), (15.0, "zoom", 1.0), (35.5, "shake", 0.3), (45.4, "zoom", 1.0), (70.2, "bw", 2.6)],
+    sfx=[(0.3, "vine-boom-meme", 0.3), (7.3, "whoosh", 0.3), (15.0, "omg-noway", 0.3), (35.5, "laugh", 0.3), (45.7, "faaah", 0.3),
+         (70.2, "sad", 0.25)],
+    scenes=[(16.7, 24.2, "warn", dict(img="items/intertwined", text="Wish = DATA Celestia?!", text_at=19.6, pill=(22.1, "Yooo betul lah")), ),
+            (41.8, 47.2, "stat", dict(kicker="Kita di mata Celestia", big="95", unit="MINYAK RON", big_at=45.7,
+                chips=[(43.8, "Minyak pelincir")], hold=0.4)),
+            (50.0, 65.0, "list", dict(kicker="Celestia sepatutnya",
+                items=[(54.5, "ok", "Lindungi kita", ""), (57.6, "no", "Tukar kita jadi data", "")], hold=0.6))],
+)
