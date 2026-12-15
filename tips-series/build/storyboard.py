@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART = sys.argv[1]
 S = PARTS[PART]
 WJ = json.load(open(os.path.join(ROOT, "build", f"{PART}_words.json")))
-KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], 1.1
+KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], S.get("speed", 1.1)
 
 def rt(src):
     acc = 0.0
@@ -50,7 +50,7 @@ try:
 except OSError:
     fb = fs = ImageFont.load_default()
 total = round(cta + 2.8, 1)
-d.text((pad, 22), f"PART {S['num']}  ·  {total}s  ·  9:16  ·  PREVIEW (belum render)", fill=(255, 210, 63), font=fb)
+d.text((pad, 22), f"{' '.join(S['badge']) if 'badge' in S else 'PART ' + str(S['num'])}  ·  {total}s  ·  9:16  ·  PREVIEW (belum render)", fill=(255, 210, 63), font=fb)
 for i, (p, (t, l)) in enumerate(zip(frames, beats)):
     im = Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS)
     x = pad + (i % cols) * (W + pad); y = head + (i // cols) * (H + 44 + pad)

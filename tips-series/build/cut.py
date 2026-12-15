@@ -7,10 +7,10 @@ Usage: python3 build/cut.py <tips.mp4> <tx.json> <part>"""
 import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, TX, PART = sys.argv[1], sys.argv[2], sys.argv[3]
-SPEED = 1.1
 MAXGAP, KEEP = 0.28, 0.12
 sys.path.insert(0, os.path.join(ROOT, "build")); from parts import PARTS
 P = PARTS[PART]
+SPEED = P.get("speed", 1.1)  # reaction videos use 1.0 so the cinematic plays at its real pace
 words = [w for s in json.load(open(TX)) for w in s["w"]]
 
 keep = []
@@ -100,7 +100,7 @@ if BR:
     subprocess.run(cmd + ["-filter_complex", fc2, "-map", "[gv]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                           "-pix_fmt", "yuv420p", "-movflags", "+faststart", os.path.join(out, "game.mp4")], check=True)
     print("broll segments", n)
-subprocess.run([sys.executable, "-I", os.path.join(ROOT, "build", "deglare.py"), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face.mp4")], check=True)
+subprocess.run([sys.executable, "-I", os.path.join(ROOT, "build", P.get("deglare", "deglare.py")), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face.mp4")], check=True)
 os.remove(os.path.join(out, "face_raw.mp4"))
 json.dump({"dur": dur, "keep": keep, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", f"{PART}_words.json"), "w"), ensure_ascii=False)
 print(PART, "segments", len(keep), "dur", dur)

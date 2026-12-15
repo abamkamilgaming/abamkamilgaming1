@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART = sys.argv[1]
 S = PARTS[PART]
 WJ = json.load(open(os.path.join(ROOT, "build", f"{PART}_words.json")))
-KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], 1.1
+KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], S.get("speed", 1.1)
 CTA_LEN = 2.8
 
 def rt(src):
@@ -297,7 +297,7 @@ game = [{"t": 0 if src is None else rt(src), "mode": m, "focus": fo} for src, m,
 T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game}
 hk = S["hook"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
-for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
+for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]), "{{BADGE_PT}}": esc(S.get("badge", (f"PART {S['num']}", ""))[0]), "{{BADGE_LB}}": esc(S.get("badge", ("", "TIPS BEGINNER GENSHIN"))[1]), "{{CTA_SUB}}": S.get("cta_sub", "for more <b>tips &amp; trick</b><br />Genshin Impact"),
              "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": vfx_html, "{{HOOK_DUR}}": f(HOOK),
              "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
              "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html, "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA),

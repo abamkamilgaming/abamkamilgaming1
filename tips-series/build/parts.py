@@ -447,3 +447,26 @@ DROP_STICKERS = {
 for _k, _sc in SCENES.items():
     PARTS[_k]["scenes"] = _sc
     PARTS[_k]["stickers"] = [s for s in PARTS[_k].get("stickers", []) if s[2] not in DROP_STICKERS.get(_k, set())]
+
+# --- Reaction: "Tsaritsa Love" trailer (source = /home/user/work/tsaritsa/src.mp4 built by build/reorder.py) ---------
+# reorder.py clips (original second -> new second): 86.8-90.8 -> 0-4 (flash-forward hook: hands on head),
+# 13-25.5 -> 4-16.5, 31.5-36 -> 16.5-21, 49-58 -> 21-30, 66.5-74.5 -> 30-38, 84-95 -> 38-49, 97-108 -> 49-60.
+PARTS["tsaritsa"] = dict(
+    num=0, speed=1.0, deglare="deglare2.py",
+    badge=("REACTION", "TSARITSA LOVE · GENSHIN"),
+    cta_sub="for more <b>reaction</b> &amp; <b>tips</b><br />Genshin Impact",
+    segs=[[0, 4.0, "raw"], [4.0, 16.5, "raw"], [16.5, 21.0, "raw"], [21.0, 30.0, "raw"], [30.0, 38.0, "raw"],
+          [38.0, 49.0, "raw"], [49.0, 60.0, "raw"]],
+    hook=("AKU TAK SANGKA", "TSARITSA!", "SAMPAI PEGANG KEPALA"),
+    hook_dur=2.6,
+    tags=[(4.1, 3.0, "REACTION", "Trailer Tsaritsa Love")],
+    stickers=[(17.6, 1.8, "WEH WEH|WEH!", "c-gold", "", 440),
+              (22.0, 2.0, "APA JADI|NI?!", "c-white", "", 440),
+              (41.0, 2.2, "MEREMANG|BULU ROMA!", "c-pink", "", 400),
+              (56.9, 2.0, "SEBAK|WEH...", "c-white", "", 440)],
+    memes=[(17.6, "zoom", 1.0), (22.0, "shake", 0.3), (41.0, "zoomslow", 1.4), (56.9, "bw", 2.0)],
+    sfx=[(4.0, "whoosh", 0.3), (17.6, "vine-boom-meme", 0.35), (22.0, "omg-noway", 0.3), (41.0, "vine-boom-meme", 0.3),
+         (56.9, "sad", 0.25)],
+    music=("angels-share", 0, 0.0),   # the trailer has its own score
+    gold=["love", "cure", "majesty", "allah", "tsaritsa", "curse"],
+)
