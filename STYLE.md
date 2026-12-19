@@ -8,19 +8,27 @@ Contoh rujukan yang dah siap: `tips-series/` (siri "Tips Beginner Genshin", Part
 | Perkara | Nilai |
 |---|---|
 | Nisbah | 9:16 portrait (1080x1920) |
-| Durasi | ~60 saat (maksimum 1:05) |
-| Render final | 60fps, H.264, bitrate 10 Mbps, audio AAC |
+| Durasi | ~60 saat untuk tips; content pulling ikut cerita (~1:20–1:30) |
+| Render final | 1080x1920, 60fps, H.264, bitrate 8 Mbps, audio AAC (terkini; siri tips dulu 10 Mbps) |
 | Bahasa | Bahasa Melayu santai (bukan baku) |
 | Siri panjang | Pecahkan video panjang kepada beberapa part, guna semua kandungan |
 
 ## 2. Susun atur skrin
 
-- **Atas (0–1000px):** facecam. **Muka mesti bersih — tiada text, sticker atau kad atas muka.**
-  Muka biasanya berada pada y 100–650px; dada/mic 650–1000px.
-- **Garis pemisah (y≈1000):** garis cahaya oren → merah jambu.
-- **Bawah (1000–1920px):** gameplay / B-roll. Semua grafik duduk di sini, dalam zon y 1088–1600
-  (elak bahagian paling bawah sebab UI TikTok).
-- **Caption:** paras dada, tepat atas garis pemisah (y≈920), satu baris, maks 3 perkataan.
+Layout terkini yang diluluskan (`pull-pool/`, Dis 2026). Guna ni untuk edit baru:
+
+- **Atas (0–820px):** facecam. **Muka mesti bersih — tiada text, sticker atau kad atas muka.**
+- **Garis pemisah (y≈820):** garis cahaya oren → merah jambu (bertukar emas masa moment gold).
+- **Bawah (820–1920px):** gameplay / B-roll. Panel tinggi 1100px.
+  - **Badge** duduk rapat bawah garis pemisah (y≈842).
+  - **Footage gameplay** (mode "fit", 1080x560) naik **rapat bawah badge** (y≈950), jangan biar
+    tengah-tengah panel. Ruang bawah diisi blur footage yang sama.
+  - **Kad scene** (target, stat, result) pun mula **rapat bawah badge** (atas, bukan tengah).
+    Pill kad duduk dekat dengan isi kad, bukan di bahagian paling bawah (elak UI TikTok).
+  - **Splash art watak** (cth. Danica, Tsaritsa) tunjuk **full frame, muka nampak, center**.
+    Jangan guna mode "cover" yang zoom/crop watak. Sticker untuk moment tu letak bawah footage.
+- **Caption:** paras dada, tepat atas garis pemisah (y≈740), satu baris, maks 3 perkataan.
+- (Siri lama `tips-series/` guna garis pemisah y≈1000. Itu versi lama.)
 
 ## 3. Rupa "premium" (motion graphic)
 
@@ -76,6 +84,8 @@ Gaya rujukan: Doro44 / Thejonathon (lawak) + SultanRiq (gaming explainer).
 - Laju 1.1x, loudnorm -15 LUFS.
 - Colour grade: kontras dalam, highlight ditekan, warna lebih hidup; gameplay sikit bloom.
 - Kurangkan pantulan skrin pada spek mata **tanpa ubah muka, ekspresi, tekstur kulit atau badan**.
+  Guna de-glare **lembut** (kurangkan biru sahaja). De-glare kuat jadi tompok kelabu atas kanta — jangan.
+- **Jangan potong ayat separuh jalan.** Kalau ayat ada jeda (cth. "C3 ... R2"), ambil sampai habis.
 
 ## 7. Penutup (CTA) — 2.8 saat terakhir
 
@@ -87,3 +97,23 @@ butang merah **+ FOLLOW** → bertukar **✓ FOLLOWING**, dengan tangan menunjuk
 1. Transcribe → pecah ikut topik → tetapkan hook paling kuat setiap part.
 2. Tunjuk **preview dulu** (storyboard / draf) — jangan render final tanpa kebenaran.
 3. Render final hanya selepas diluluskan.
+
+## 9. Content pulling / gacha
+
+Rujukan: `pull-pool/` (pull akaun viewer Pool, Tsaritsa C3 → C5 double).
+
+- **Durasi:** ikut cerita — content pulling boleh ~1:20–1:30 sebab perlu build-up sebelum payoff.
+- **Hook (cold open ~5s):** terus tunjuk moment paling kuat (cth. result 2 gold + reaction),
+  dengan text hook 3 baris. Lepas tu baru cerita dari awal.
+- **Jalan cerita:** akaun siapa → target (kad TARGET) → progress / struggle (sticker lawak) →
+  status semasa (kad stat) → LAST PULL → reveal → aftermath → kad HASIL → CTA.
+- **Viewer punya akaun:** naikkan bubble chat viewer dengan **DP dia** (ambil dari leaderboard live
+  kalau tiada gambar), dan badge "AKAUN <NAMA> · PULLING SESSION". Terima kasih kat viewer di hujung.
+- **Tracker constellation** di penjuru kanan (cth. TSARITSA C3 → C4 → C5), flip setiap kali dapat gold.
+- **Lagu:** lagu latar tension sepanjang pulling, **volume kuat sikit** (~0.16). Bila meteor jadi
+  **gold**, tukar terus ke chorus lagu hype — **Persona 5 "Last Surprise"** (chorus slam ~46.95s
+  dalam fail, lepas "you'll never see it coming"), volume ~0.24.
+- **Moment gold:** flash emas, frame panel emas berdenyut, sinar cahaya, percikan emas, screen shake,
+  seam jadi emas, SFX impact + sparkle, sticker "GOLD!!!".
+- Animasi wish / reveal **jangan dipercepat atau dipotong** (speed 1.0) — bahagian lain 1.1x.
+- Tutup skrin login / maklumat akaun yang tak patut keluar (guna kad scene atau CTA).
