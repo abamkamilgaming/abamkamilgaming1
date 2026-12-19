@@ -19,7 +19,7 @@ SEGS = [
     (2152.4, 2155.3, {}),                      # weh sumpah keras
     (2169.0, 2173.1, {}),                      # 2.18 dah eh, pagi, 2.18 pagi
     (2385.7, 2393.4, {}),                      # prediction aku: kau akan dapat sampai C4 sahaja, tak sempat C6
-    (2580.4, 2587.0, {}),                      # so total dia dapat C3R2
+    (2580.4, 2588.2, {}),                      # so total dia dapat C3R2
     # F. LAST PULL
     (2643.4, 2650.7, dict(tight=False, speed=1.0)),   # wish -> gold meteor (2647.7) -> silhouette -> splash
     (2669.4, 2675.0, dict(tight=False, speed=1.0)),   # "Look what we have here"

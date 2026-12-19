@@ -117,7 +117,7 @@ SCENES = [
         pill=(825.0, "Lebih? Habiskan kat banner Tsaritsa"))),
     (2385.7, 2393.4, "stat", dict(kicker="PREDICTION ABAM", big="C4", big_at=2390.0, unit="SAHAJA",
         chips=[(2392.6, "C6? TAK SEMPAT")])),
-    (2580.4, 2587.0, "stat", dict(kicker="SETAKAT NI", img="tsaritsa.jpg", big="C3 R2", big_at=2585.0, unit="TSARITSA",
+    (2580.4, 2588.2, "stat", dict(kicker="SETAKAT NI", img="tsaritsa.jpg", big="C3 R2", big_at=2585.0, unit="TSARITSA",
         chips=[(2586.2, "TINGGAL LAST PULL")])),
     (2998.4, 3006.0, "cards", dict(kicker="HASIL AKAUN POOL", kav="pool.png",
         cards=[(2998.9, "tsaritsa.jpg", "TSARITSA", "C5R2", True), (2999.5, "danica.jpg", "DANICA", "C0R1", False)],
