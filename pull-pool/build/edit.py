@@ -13,7 +13,7 @@ SEGS = [
     (1391.45, 1395.7, {}),                     # iaitu nama dia Pool, dia minta aku pullkan account dia
     (820.2, 827.6, dict(broll=1240.0)),       # Tsaritsa C2R1 dan Danica C0R1, kalau ada lebih habiskan kat banner Tsaritsa
     # C. Danica comes early
-    (1331.0, 1335.9, dict(broll=1278.5)),     # memang early, menang paling early
+    (1331.0, 1335.9, dict(broll=1280.6)),     # memang early, menang paling early
     # D. the Tsaritsa grind
     (1698.2, 1700.6, {}),                      # C6 Tsaritsa let's freaking go
     (2152.4, 2155.3, {}),                      # weh sumpah keras

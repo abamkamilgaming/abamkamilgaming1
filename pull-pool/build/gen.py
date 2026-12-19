@@ -75,7 +75,7 @@ BUBBLES = [  # (src, secs, text, chip)
     (1392.5, 3.4, "Bang, tolong pullkan akaun saya!", "REQUEST"),
 ]
 STICKERS = [  # (src, secs, "L1|L2", class, sub)
-    (1333.1, 2.4, "DANICA \u2713", "c-green", "MENANG EARLY!"),
+    (1333.1, 2.4, "DANICA \u2713", "c-green", "MENANG EARLY!", 1500, 104),
     (1698.3, 2.1, "C6??", "c-gold", "YAKIN BETUL"),
     (2154.1, 1.0, "SUMPAH|KERAS!", "c-red", ""),
     (2169.1, 3.5, "2:18|PAGI", "c-cyan", "MATA DAH BERAT"),
@@ -123,7 +123,7 @@ SCENES = [
         cards=[(2998.9, "tsaritsa.jpg", "TSARITSA", "C5R2", True), (2999.5, "danica.jpg", "DANICA", "C0R1", False)],
         pill=(3000.3, "Terima kasih Pool!"))),
 ]
-GAME = [(0, "fit", 400), (5.4, "fit", 270), (rt(1331.0), "cover", 0.5), (rt(1698.2), "fit", 270),
+GAME = [(0, "fit", 400), (5.4, "fit", 270), (rt(1331.0), "fit", 110), (rt(1698.2), "fit", 270),
         (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 270)]
 
 # ---------------------------------------------------------------- placement
@@ -182,12 +182,13 @@ for i, (src, d, text, chip) in enumerate(BUBBLES):
 bub_html = "\n".join(P)
 
 P = []
-for i, (src, d, big, cls, sub) in enumerate(STICKERS):
+for i, (src, d, big, cls, sub, *ov) in enumerate(STICKERS):
     t = rt(src); d = min(d, CTA - 0.05 - t)
     parts_ = big.split("|")
-    size = min(150, int(820 / (max(len(x) for x in parts_) * 0.74)))
+    size = ov[1] if len(ov) > 1 else min(150, int(820 / (max(len(x) for x in parts_) * 0.74)))
     h = int(len(parts_) * size + (84 if sub else 0) + 20)
-    top = place(t, t + d, h)
+    if ov: top = ov[0]; PLACED.append((t, t + d, top, top + h))
+    else: top = place(t, t + d, h)
     if top is None:
         size = int(size * 0.8); h = int(len(parts_) * size + (84 if sub else 0) + 20); top = place(t, t + d, h)
     if top is None: print("WARN sticker no room", big); top = ZONE[1] - h
