@@ -301,6 +301,12 @@
       tl.set("#badge", { opacity: 0 }, 0);
       tl.fromTo("#badge-in", { y: -30, scale: 0.8 }, { y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.hook);
       tl.set("#badge", { opacity: 1 }, T.hook);
+      if (T.censor) {
+        tl.set("#gamewrap", { filter: "blur(26px) brightness(0.55) saturate(1.4)" }, 0);
+        tl.set("#gamewrap", { filter: "none" }, T.censor);
+        tl.fromTo("#qm .stk-in", { scale: 2.2, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.25, ease: "back.out(2)" }, 0.12);
+        [10, -9, 7, -5, 3, 0].forEach((x, i) => tl.to("#qm .stk-in", { x: x, duration: 0.05 }, 0.4 + i * 0.05));
+      }
       // hook: frame 0 already reads (thumbnail), then slam + wobble
       tl.fromTo("#hk2", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 0);
       tl.fromTo("#hk1", { y: -30 }, { y: 0, duration: 0.25, ease: "power3.out" }, 0);

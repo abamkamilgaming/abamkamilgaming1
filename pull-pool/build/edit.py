@@ -3,11 +3,14 @@ SEGS: (a, b, opts)  opts: tight=False keeps every frame (gacha animation), speed
 Story: cold open (double gold reaction) -> Pool's request -> Danica early -> Tsaritsa grind & C4 prediction
        -> C3R2 status -> LAST PULL (gold meteor = Last Surprise chorus) -> double -> C5 -> wrap -> CTA.
 """
+import os
 DEFAULT_SPEED = 1.1
+VARIANT = os.environ.get("VARIANT", "")      # "" = main cut, "b" = hook test: result hidden, opens on the scream
+SUFFIX = f"-{VARIANT}" if VARIANT else ""
 
 SEGS = [
     # A. cold open: skip -> two gold cards -> "WOOOH SI LIMA LAAA"
-    (2681.0, 2686.4, dict(tight=False, speed=1.0)),
+    (2682.85 if VARIANT == "b" else 2681.0, 2686.4, dict(tight=False, speed=1.0)),
     # B. Pool's account + request
     (1387.0, 1389.25, {}),                     # ini account viewers
     (1391.45, 1395.7, {}),                     # iaitu nama dia Pool, dia minta aku pullkan account dia

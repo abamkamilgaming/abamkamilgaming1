@@ -6,7 +6,7 @@ Usage: python3 build/cut.py [--dry]"""
 import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "build"))
-from edit import SEGS, DEFAULT_SPEED
+from edit import SEGS, DEFAULT_SPEED, SUFFIX
 SRC = os.path.join(ROOT, "assets", "src", "raw.mp4")
 MAXGAP, KEEP = 0.28, 0.12
 words = [w for s in json.load(open(os.path.join(ROOT, "build", "tx.json"))) for w in s["w"]]
@@ -40,14 +40,14 @@ for a, b, s, _ in pieces[:-1]:
     acc += (b - a) / s; cuts.append(round(acc, 3))
 dur = round(sum((b - a) / s for a, b, s, _ in pieces), 3)
 if "--words" in sys.argv:
-    json.dump({"dur": dur, "pieces": pieces, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", "words.json"), "w"), ensure_ascii=False)
+    json.dump({"dur": dur, "pieces": pieces, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", f"words{SUFFIX}.json"), "w"), ensure_ascii=False)
     print("words only", dur); sys.exit(0)
 if "--dry" in sys.argv:
     print("pieces", len(pieces), "dur", dur)
     for x in W: print(f"{x[1]:7.2f} {x[0]}  <{x[3]}>")
     sys.exit(0)
 
-out = os.path.join(ROOT, "assets", "cut"); os.makedirs(out, exist_ok=True)
+out = os.path.join(ROOT, "assets", f"cut{SUFFIX}"); os.makedirs(out, exist_ok=True)
 cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
 fc = ""
 k = 0
@@ -77,5 +77,5 @@ subprocess.run(cmd + ["-filter_complex_script", os.path.join(out, "fc.txt"),
 os.remove(os.path.join(out, "fc.txt"))
 subprocess.run([sys.executable, "-I", os.path.join(ROOT, "build", "deglare.py"), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face.mp4")], check=True)
 os.remove(os.path.join(out, "face_raw.mp4"))
-json.dump({"dur": dur, "pieces": pieces, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", "words.json"), "w"), ensure_ascii=False)
+json.dump({"dur": dur, "pieces": pieces, "cuts": cuts, "words": W}, open(os.path.join(ROOT, "build", f"words{SUFFIX}.json"), "w"), ensure_ascii=False)
 print("pieces", n, "dur", dur)

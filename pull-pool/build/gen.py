@@ -4,7 +4,9 @@ so the cold-open hook re-using the reveal clip never steals events). Usage: pyth
 import html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WJ = json.load(open(os.path.join(ROOT, "build", "words.json")))
+sys.path.insert(0, os.path.join(ROOT, "build"))
+from edit import VARIANT, SUFFIX
+WJ = json.load(open(os.path.join(ROOT, "build", f"words{SUFFIX}.json")))
 PIECES, DUR = WJ["pieces"], WJ["dur"]
 CTA_LEN = 2.8
 
@@ -21,7 +23,7 @@ def rt(src):
         return round(acc, 3)
     return round(best, 3)
 
-HOOK = 5.4                       # whole cold-open clip
+HOOK = round((PIECES[0][1] - PIECES[0][0]) / PIECES[0][2], 3)   # whole cold-open clip
 CTA = round(DUR - 0.2, 3)
 TOTAL = round(CTA + CTA_LEN, 3)
 GOLD_T = rt(2647.75)            # meteor turns gold in the last pull
@@ -123,7 +125,7 @@ SCENES = [
         cards=[(2998.9, "tsaritsa.jpg", "TSARITSA", "C5R2", True), (2999.5, "danica.jpg", "DANICA", "C0R1", False)],
         pill=(3000.3, "Terima kasih Pool!"))),
 ]
-GAME = [(0, "fit", 400), (5.4, "fit", 130), (rt(1331.0), "fit", 130), (rt(1698.2), "fit", 130),
+GAME = [(0, "fit", 400 if VARIANT != "b" else 330), (HOOK, "fit", 130), (rt(1331.0), "fit", 130), (rt(1698.2), "fit", 130),
         (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 130)]
 
 # ---------------------------------------------------------------- placement
@@ -235,20 +237,35 @@ G_FACE = {"preset": "deep-contrast", "intensity": 0.32,
 G_GAME = {"preset": "deep-contrast", "intensity": 0.35,
           "adjust": {"exposure": 0.02, "contrast": 0.08, "highlights": -0.1, "shadows": 0.08, "vibrance": 0.25},
           "effects": {"bloom": 0.18}}
-memes = [{"t": rt(s), "kind": k, "d": d} for s, k, d in MEMES] + [{"t": 2.08, "kind": "zoom", "d": 1.0}]
+memes = [{"t": rt(s), "kind": k, "d": d} for s, k, d in MEMES] + [{"t": round(2683.08 - PIECES[0][0], 3), "kind": "zoom", "d": 1.0}]
 game = [{"t": t, "mode": m, ("y" if m == "fit" else "focus"): v} for t, m, v in GAME]
 T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": [c for c in WJ["cuts"]], "memes": memes, "game": game,
      "trk": TRK, "golds": [{"t": GOLD_T, "d": 1.6}, {"t": REVEAL_T, "d": 4.5}]}
 
+HK = (("LAST PULL AKAUN VIEWER", "APA AKU DAPAT?!", "Target C4 je...") if VARIANT == "b"
+      else ("LAST PULL AKAUN VIEWER", "DOUBLE GOLD!", "TSARITSA C3 \u2192 C5"))
+CENSOR_HTML = ""
+if VARIANT == "b":   # hide the result during the cold open: blurred panel + big ??? stamp
+    T["censor"] = HOOK
+    CENSOR_HTML = (f'      <div id="qm" class="clip stk" style="top:1330px" data-start="0.12" data-duration="{f(HOOK - 0.17)}" data-track-index="5">'
+                   f'<div class="stk-in"><span class="big c-gold" style="font-size:190px">???</span><span class="sub">NANTI AKU TUNJUK</span></div></div>')
 page = open(os.path.join(ROOT, "build", "template.html")).read()
+if VARIANT:
+    page = page.replace("assets/cut/", f"assets/cut{SUFFIX}/")
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": "",
-             "{{HOOK_DUR}}": f(HOOK), "{{HK1}}": "LAST PULL AKAUN VIEWER", "{{HK2}}": "DOUBLE GOLD!", "{{HK3}}": "TSARITSA C3 \u2192 C5",
-             "{{TAGS}}": "", "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html, "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html,
+             "{{HOOK_DUR}}": f(HOOK), "{{HK1}}": HK[0], "{{HK2}}": HK[1], "{{HK3}}": HK[2],
+             "{{TAGS}}": CENSOR_HTML, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html, "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html,
              "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA), "{{MUSIC}}": music_html, "{{SFX}}": sfx_html,
              "{{TRK_START}}": f(TRK["start"]), "{{TRK_DUR}}": f(rt(2998.4) - TRK["start"]), "{{TRK_VALS}}": trk_vals, "{{SPARKS}}": sparks,
              "{{TIMELINE_JSON}}": json.dumps(T)}.items():
     page = page.replace(k, v)
-open(os.path.join(ROOT, "index.html"), "w").write(page)
-json.dump({"id": "pull-pool", "name": "pull-pool", "createdAt": "2026-12-19T00:00:00.000Z"}, open(os.path.join(ROOT, "meta.json"), "w"))
-json.dump({"name": "pull-pool", "private": True, "type": "module"}, open(os.path.join(ROOT, "package.json"), "w"), indent=2)
+OUT = ROOT if not VARIANT else os.path.join(ROOT, f"hook{VARIANT}")
+os.makedirs(OUT, exist_ok=True)
+if VARIANT:   # link only what the page uses (never the 3 GB source recording)
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    for d in (f"cut{SUFFIX}", "img", "music", "sfx"):
+        if not os.path.lexists(os.path.join(OUT, "assets", d)): os.symlink(f"../../assets/{d}", os.path.join(OUT, "assets", d))
+open(os.path.join(OUT, "index.html"), "w").write(page)
+json.dump({"id": "pull-pool", "name": "pull-pool", "createdAt": "2026-12-19T00:00:00.000Z"}, open(os.path.join(OUT, "meta.json"), "w"))
+json.dump({"name": "pull-pool", "private": True, "type": "module"}, open(os.path.join(OUT, "package.json"), "w"), indent=2)
 print(f"speech {DUR}s total {TOTAL}s captions {len(caps)} gold@{GOLD_T} reveal@{REVEAL_T}")
