@@ -123,11 +123,11 @@ SCENES = [
         cards=[(2998.9, "tsaritsa.jpg", "TSARITSA", "C5R2", True), (2999.5, "danica.jpg", "DANICA", "C0R1", False)],
         pill=(3000.3, "Terima kasih Pool!"))),
 ]
-GAME = [(0, "fit", 360), (5.4, "fit", 180), (rt(1331.0), "cover", 0.5), (rt(1698.2), "fit", 180),
-        (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 180)]
+GAME = [(0, "fit", 400), (5.4, "fit", 270), (rt(1331.0), "cover", 0.5), (rt(1698.2), "fit", 270),
+        (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 270)]
 
 # ---------------------------------------------------------------- placement
-ZONE = (1105, 1600)
+ZONE = (925, 1600)
 PLACED = []
 def place(t0, t1, h, pref=None):
     lo, hi = ZONE
@@ -225,7 +225,7 @@ music_html = "\n".join([
 # ---------------------------------------------------------------- tracker, sparks, grades
 TRK = {"start": rt(2580.4) + 0.2, "steps": [{"t": rt(2649.75), "gold": True}, {"t": REVEAL_T, "gold": True}]}
 trk_vals = '<span>C3</span><span class="gold">C4</span><span class="gold">C5</span>'
-sparks = "\n".join(f'      <div class="spark" style="left:{533 + (i * 37) % 30 - 15}px;top:{1450 + (i * 23) % 40 - 20}px"></div>' for i in range(28))
+sparks = "\n".join(f'      <div class="spark" style="left:{533 + (i * 37) % 30 - 15}px;top:{1360 + (i * 23) % 40 - 20}px"></div>' for i in range(28))
 sparks += "\n" + "\n".join('      <div class="ray"></div>' for _ in range(5))
 G_FACE = {"preset": "deep-contrast", "intensity": 0.32,
           "adjust": {"exposure": 0.04, "contrast": 0.16, "highlights": -0.45, "whites": -0.2, "shadows": 0.12, "blacks": -0.06,

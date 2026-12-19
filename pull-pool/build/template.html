@@ -21,22 +21,22 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
 
       /* ---- layout: facecam top, gameplay bottom (seam at 1000px) ---- */
-      #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 10; }
+      #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; overflow: hidden; z-index: 10; }
       #facewrap { position: absolute; inset: 0; transform-origin: 50% 38%; }
       #face { position: absolute; left: 0; top: 0; width: 1080px; height: 1002px; object-fit: cover; }
-      #gamebox { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; z-index: 9;
+      #gamebox { position: absolute; left: 0; top: 820px; width: 1080px; height: 1100px; overflow: hidden; z-index: 9;
         background: radial-gradient(ellipse at 50% 50%, #1a2040 0%, #070910 75%); }
       #gamewrap { position: absolute; inset: 0; transform-origin: 50% 50%; }
-      #game { position: absolute; left: 0; top: 180px; width: 1080px; height: 560px; object-fit: fill; box-shadow: 0 0 60px rgba(0,0,0,0.6); }
-      #seam { position: absolute; left: 0; right: 0; top: 994px; height: 12px; z-index: 30;
+      #game { position: absolute; left: 0; top: 270px; width: 1080px; height: 560px; object-fit: fill; box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+      #seam { position: absolute; left: 0; right: 0; top: 814px; height: 12px; z-index: 30;
         background: linear-gradient(90deg, rgba(255,122,26,0) 0%, #ff7a1a 18%, #ffb347 50%, #ff3d7f 82%, rgba(255,61,127,0) 100%);
-        box-shadow: 0 0 28px rgba(255,122,26,0.7), 0 0 60px rgba(255,61,127,0.35); height: 6px; top: 997px; }
+        box-shadow: 0 0 28px rgba(255,122,26,0.7), 0 0 60px rgba(255,61,127,0.35); height: 6px; top: 817px; }
       #vig { position: absolute; inset: 0; z-index: 31; pointer-events: none;
         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
       #flash { position: absolute; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
 
       /* ---- top badge ---- */
-      #badge { position: absolute; left: 0; right: 0; top: 1022px; z-index: 60; text-align: center; }
+      #badge { position: absolute; left: 0; right: 0; top: 842px; z-index: 60; text-align: center; }
       #badge-in { display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 999px;
         background: rgba(10,6,8,0.78); border: 2px solid rgba(255,140,50,0.7); box-shadow: 0 0 22px rgba(255,122,26,0.4); }
       #badge .pt { font-family: var(--font-cap); font-weight: 900; font-size: 30px; color: #fff; border-radius: 999px; padding: 4px 18px;
@@ -44,7 +44,7 @@
       #badge .lb { font-family: var(--font-cap); font-weight: 800; font-size: 30px; color: #fff; letter-spacing: 0.04em; }
 
       /* ---- hook ---- */
-      #hook { position: absolute; left: 60px; right: 120px; top: 1030px; height: 460px; z-index: 75; text-align: center; }
+      #hook { position: absolute; left: 60px; right: 120px; top: 860px; height: 460px; z-index: 75; text-align: center; }
       .hk { display: block; font-family: var(--font-display); line-height: 0.98; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
       #hook::before { content: ""; position: absolute; left: -60px; right: -120px; top: -90px; bottom: -40px; z-index: -1;
         background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(255,122,26,0.42), rgba(255,61,127,0.16) 55%, rgba(0,0,0,0) 75%); }
@@ -70,7 +70,7 @@
       .tg-l { font-family: var(--font-cap); font-weight: 800; font-size: 38px; color: #fff; }
 
       /* ---- explainer scenes (premium motion-graphic cards over the gameplay panel) ---- */
-      .scene { position: absolute; left: 0; top: 1003px; width: 1080px; height: 917px; z-index: 20; overflow: hidden; }
+      .scene { position: absolute; left: 0; top: 823px; width: 1080px; height: 1097px; z-index: 20; overflow: hidden; }
       .sc-bg { position: absolute; inset: 0;
         background:
           radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255,110,30,0.30), rgba(0,0,0,0) 70%),
@@ -148,7 +148,7 @@
       .bub-txt { font-family: var(--font-ui); font-weight: 800; font-size: 48px; line-height: 1.16; color: #111; margin-top: 6px; }
 
       /* ---- captions ---- */
-      #captions { position: absolute; left: 0; right: 0; top: 920px; height: 170px; z-index: 80; }
+      #captions { position: absolute; left: 0; right: 0; top: 740px; height: 170px; z-index: 80; }
       .cap { position: absolute; left: 0; right: 0; top: 0; height: 170px; }
       .cap-in { position: absolute; left: 80px; right: 140px; top: 16px; text-align: center; transform-origin: 50% 60%; }
       .w { font-family: var(--font-cap); font-weight: 900; font-size: 96px; line-height: 1.04; color: #fff;
@@ -176,7 +176,7 @@
       /* ---- CTA ---- */
       #cta { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 90; }
       #cta-dim { position: absolute; inset: 0; background: rgba(5,6,12,0.55); }
-      #cta-card { position: absolute; left: 70px; right: 70px; top: 1070px; padding: 46px 40px 50px; border-radius: 44px; text-align: center;
+      #cta-card { position: absolute; left: 70px; right: 70px; top: 940px; padding: 46px 40px 50px; border-radius: 44px; text-align: center;
         background: linear-gradient(165deg, #1b1e3a, #0b0d1c); border: 5px solid var(--gold); box-shadow: 0 0 90px rgba(255,210,63,0.35); }
       #cta-av { width: 170px; height: 170px; margin: 0 auto; border-radius: 50%; border: 6px solid var(--gold); overflow: hidden; background: #000; }
       #cta-av video { width: 100%; height: 100%; object-fit: cover; }
@@ -185,7 +185,7 @@
       #cta-sub b { color: var(--gold); }
       #cta-btn { display: inline-block; margin-top: 34px; font-family: var(--font-display); font-size: 68px; color: #fff; background: #fe2c55;
         padding: 20px 70px 26px; border-radius: 999px; box-shadow: 0 10px 0 #8a0020; }
-      #cta-hand { position: absolute; left: 640px; top: 1030px; width: 0; height: 0; border-left: 38px solid transparent; border-right: 38px solid transparent;
+      #cta-hand { position: absolute; left: 640px; top: 900px; width: 0; height: 0; border-left: 38px solid transparent; border-right: 38px solid transparent;
         border-bottom: 70px solid #fff; transform: rotate(-30deg); filter: drop-shadow(0 6px 0 #000); }
 
       /* ---- pull-session extras ---- */
@@ -194,7 +194,7 @@
       .hk-pill2 { background: linear-gradient(90deg, #ffb020, #ff6a1a) !important; box-shadow: 0 0 34px rgba(255,170,40,0.8) !important; }
       #badge .av { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #ffd23f; object-fit: cover; box-shadow: 0 0 14px rgba(255,210,63,0.7); }
       /* constellation tracker */
-      #trk { position: absolute; right: 30px; top: 1108px; z-index: 66; }
+      #trk { position: absolute; right: 30px; top: 928px; z-index: 66; }
       #trk-in { display: flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border-radius: 22px;
         background: rgba(8,8,20,0.82); border: 2px solid rgba(140,200,255,0.65); box-shadow: 0 0 22px rgba(90,170,255,0.45); }
       #trk img { width: 74px; height: 74px; border-radius: 16px; object-fit: cover; object-position: 50% 12%; }
@@ -207,11 +207,11 @@
       /* golden moment */
       #goldfx { position: absolute; inset: 0; z-index: 70; pointer-events: none; opacity: 0;
         background: radial-gradient(ellipse 70% 40% at 50% 62%, rgba(255,200,60,0.55), rgba(255,140,20,0.18) 50%, rgba(0,0,0,0) 75%); mix-blend-mode: screen; }
-      #goldframe { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; z-index: 69; pointer-events: none; opacity: 0;
+      #goldframe { position: absolute; left: 0; top: 820px; width: 1080px; height: 1100px; z-index: 69; pointer-events: none; opacity: 0;
         box-shadow: inset 0 0 0 6px #ffd23f, inset 0 0 80px rgba(255,190,50,0.75); }
       .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; z-index: 71; opacity: 0; pointer-events: none;
         background: radial-gradient(circle, #fff 0%, #ffe07a 35%, rgba(255,170,30,0) 70%); }
-      .ray { position: absolute; left: 540px; top: 1460px; width: 1600px; height: 60px; margin-left: -800px; margin-top: -30px; z-index: 68; opacity: 0;
+      .ray { position: absolute; left: 540px; top: 1370px; width: 1600px; height: 60px; margin-left: -800px; margin-top: -30px; z-index: 68; opacity: 0;
         background: linear-gradient(90deg, rgba(255,210,80,0), rgba(255,220,120,0.55) 50%, rgba(255,210,80,0)); mix-blend-mode: screen; pointer-events: none; }
       /* character cards in scenes */
       .sc-cards { display: flex; gap: 40px; justify-content: center; }
@@ -291,10 +291,10 @@
       T.cuts.forEach((c, i) => { z = (i % 2) ? 1.0 : 1.09; tl.set("#facewrap", { scale: z }, c); });
 
       // gameplay framing: fit (y offset inside the panel) or cover (focus 0..1), blurred copy behind
-      tl.set("#gamebg", { left: -40, top: -40, width: 1160, height: 1000, objectFit: "cover" }, 0);
+      tl.set("#gamebg", { left: -40, top: -40, width: 1160, height: 1180, objectFit: "cover" }, 0);
       T.game.forEach((g) => {
         if (g.mode === "fit") tl.set("#game", { left: 0, top: g.y, width: 1080, height: 560 }, g.t);
-        else tl.set("#game", { left: -694 * g.focus, top: 0, width: 1774, height: 920 }, g.t);
+        else tl.set("#game", { left: -1041 * g.focus, top: 0, width: 2121, height: 1100 }, g.t);
       });
       tl.fromTo("#gamewrap", { scale: 1.0 }, { scale: 1.05, duration: T.dur, ease: "none" }, 0);
 
