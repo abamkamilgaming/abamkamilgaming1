@@ -11,3 +11,12 @@ tips-series/p*/
 tips-series/preview/
 __pycache__/
 tips-series/final/
+pull-pool/assets/
+pull-pool/preview/
+pull-pool/renders/
+pull-pool/final/
+pull-pool/build/tx.json
+pull-pool/build/words.json
+pull-pool/index.html
+pull-pool/meta.json
+pull-pool/package.json
