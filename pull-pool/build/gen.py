@@ -75,7 +75,7 @@ BUBBLES = [  # (src, secs, text, chip)
     (1392.5, 3.4, "Bang, tolong pullkan akaun saya!", "REQUEST"),
 ]
 STICKERS = [  # (src, secs, "L1|L2", class, sub)
-    (1333.1, 2.4, "DANICA \u2713", "c-green", "MENANG EARLY!", 1500, 104),
+    (1333.1, 2.4, "DANICA \u2713", "c-green", "MENANG EARLY!", 1530, 104),
     (1698.3, 2.1, "C6??", "c-gold", "YAKIN BETUL"),
     (2154.1, 1.0, "SUMPAH|KERAS!", "c-red", ""),
     (2169.1, 3.5, "2:18|PAGI", "c-cyan", "MATA DAH BERAT"),
@@ -123,8 +123,8 @@ SCENES = [
         cards=[(2998.9, "tsaritsa.jpg", "TSARITSA", "C5R2", True), (2999.5, "danica.jpg", "DANICA", "C0R1", False)],
         pill=(3000.3, "Terima kasih Pool!"))),
 ]
-GAME = [(0, "fit", 400), (5.4, "fit", 270), (rt(1331.0), "fit", 110), (rt(1698.2), "fit", 270),
-        (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 270)]
+GAME = [(0, "fit", 400), (5.4, "fit", 130), (rt(1331.0), "fit", 130), (rt(1698.2), "fit", 130),
+        (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 130)]
 
 # ---------------------------------------------------------------- placement
 ZONE = (925, 1600)
@@ -226,7 +226,7 @@ music_html = "\n".join([
 # ---------------------------------------------------------------- tracker, sparks, grades
 TRK = {"start": rt(2580.4) + 0.2, "steps": [{"t": rt(2649.75), "gold": True}, {"t": REVEAL_T, "gold": True}]}
 trk_vals = '<span>C3</span><span class="gold">C4</span><span class="gold">C5</span>'
-sparks = "\n".join(f'      <div class="spark" style="left:{533 + (i * 37) % 30 - 15}px;top:{1360 + (i * 23) % 40 - 20}px"></div>' for i in range(28))
+sparks = "\n".join(f'      <div class="spark" style="left:{533 + (i * 37) % 30 - 15}px;top:{1230 + (i * 23) % 40 - 20}px"></div>' for i in range(28))
 sparks += "\n" + "\n".join('      <div class="ray"></div>' for _ in range(5))
 G_FACE = {"preset": "deep-contrast", "intensity": 0.32,
           "adjust": {"exposure": 0.04, "contrast": 0.16, "highlights": -0.45, "whites": -0.2, "shadows": 0.12, "blacks": -0.06,
