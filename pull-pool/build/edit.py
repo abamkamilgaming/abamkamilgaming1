@@ -5,7 +5,8 @@ Story: cold open (double gold reaction) -> Pool's request -> Danica early -> Tsa
 """
 import os
 DEFAULT_SPEED = 1.1
-VARIANT = os.environ.get("VARIANT", "")      # "" = main cut, "b" = hook test: result hidden, opens on the scream
+VARIANT = os.environ.get("VARIANT", "")      # "" = main cut, "b" = hook test: result hidden, opens on the scream,
+                                             # "s15" = ~16s loop short (scream -> C3R2 -> gold -> double -> "skip = double")
 SUFFIX = f"-{VARIANT}" if VARIANT else ""
 
 SEGS = [
@@ -35,3 +36,13 @@ SEGS = [
     # H. thanks Pool
     (2998.4, 3005.6, {}),                      # terima kasih Pool bagi peluang ... Tsaritsa C5R2, Danica C0R1
 ]
+
+if VARIANT == "s15":
+    SEGS = [
+        (2682.0, 2684.02, dict(tight=False, speed=1.0)),   # censored result + WOOOH (cut before "si lima")
+        (2582.2, 2587.3, {}),                               # total dia dapat C3 R2
+        (2647.2, 2650.4, dict(tight=False, speed=1.0)),     # meteor turns gold -> Tsaritsa splash
+        (2679.7, 2682.0, dict(tight=False, speed=1.0)),     # skip terus eh -> double gold
+        (2682.9, 2686.35, dict(tight=False, speed=1.0)),    # WOOOH SI LIMA LAAA
+        (2719.45, 2721.6, {}),                              # memang kena skip lah double -> loops to the scream
+    ]

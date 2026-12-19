@@ -22,3 +22,5 @@ pull-pool/meta.json
 pull-pool/package.json
 pull-pool/hookb/
 pull-pool/build/words-b.json
+pull-pool/vs15/
+pull-pool/build/words-s15.json

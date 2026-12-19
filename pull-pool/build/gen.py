@@ -26,6 +26,8 @@ def rt(src):
 HOOK = round((PIECES[0][1] - PIECES[0][0]) / PIECES[0][2], 3)   # whole cold-open clip
 CTA = round(DUR - 0.2, 3)
 TOTAL = round(CTA + CTA_LEN, 3)
+LOOP = VARIANT == "s15"          # no CTA card: last frame cuts straight back to the scream
+if LOOP: CTA = TOTAL = DUR
 GOLD_T = rt(2647.75)            # meteor turns gold in the last pull
 REVEAL_T = rt(2681.35)          # skip -> two gold cards
 
@@ -128,6 +130,23 @@ SCENES = [
 GAME = [(0, "fit", 400 if VARIANT != "b" else 330), (HOOK, "fit", 130), (rt(1331.0), "fit", 130), (rt(1698.2), "fit", 130),
         (rt(2669.4), "cover", 0.42), (rt(2679.6), "fit", 130)]
 
+if LOOP:
+    BUBBLES = [(2582.25, 2.3, "Bang, tolong pullkan akaun saya!", "REQUEST")]
+    STICKERS = [
+        (2585.0, 1.9, "C3 R2", "c-cyan", "TINGGAL LAST PULL"),
+        (2647.25, 0.48, "LAST PULL", "c-white", ""),
+        (2647.75, 1.7, "GOLD!!!", "c-gold", ""),
+        (2649.75, 0.6, "TSARITSA!", "c-cyan", ""),
+        (2681.4, 1.5, "DOUBLE!!", "c-gold", "2x TSARITSA"),
+        (2684.4, 1.9, "C5!!!", "c-gold", ""),
+        (2719.5, 1.85, "SKIP =|DOUBLE", "c-gold", ""),
+    ]
+    MEMES = [(2683.1, "zoom", 1.2), (2719.5, "zoom", 0.9)]
+    SFX = [(2582.25, "pop", 0.55), (2585.0, "whoosh-short", 0.4), (2647.2, "riser", 0.5), (2647.75, "impact-bass-1", 0.7),
+           (2647.75, "sparkle", 0.6), (2681.4, "impact-bass-2", 0.7), (2681.4, "sparkle", 0.55), (2719.5, "ping", 0.45)]
+    SCENES = []
+    GAME = [(0, "fit", 330), (HOOK, "fit", 130)]
+
 # ---------------------------------------------------------------- placement
 ZONE = (925, 1600)
 PLACED = []
@@ -209,7 +228,7 @@ def sdur(n):
     return _dur[n]
 sfx = [(0.0, "impact-bass-1", 0.6), (0.3, "sparkle", 0.5), (HOOK - 0.1, "whoosh", 0.45)]
 sfx += [(rt(s), n, v) for s, n, v in SFX if v > 0]
-sfx += [(CTA, "whoosh", 0.4), (CTA + 1.5, "notification", 0.45)]
+if not LOOP: sfx += [(CTA, "whoosh", 0.4), (CTA + 1.5, "notification", 0.45)]
 P = []
 for i, (t, n, v) in enumerate(sorted(sfx)):
     t = max(0.0, t - (0.9 if n == "riser" else 0))
@@ -223,10 +242,10 @@ music_html = "\n".join([
     f'      <audio id="bgm1" class="clip" src="assets/music/lp1000.mp3" data-start="{f(HOOK - 0.2)}" data-duration="{f(GOLD_T - HOOK + 0.2)}" '
     f'data-media-start="0" data-volume="0.16" data-fade-in="0.4" data-fade-out="0.12" data-track-index="17"></audio>',
     f'      <audio id="bgm2" class="clip" src="assets/music/last-surprise.mp3" data-start="{f(GOLD_T)}" data-duration="{f(TOTAL - GOLD_T)}" '
-    f'data-media-start="{CHORUS}" data-volume="0.24" data-fade-out="1.4" data-track-index="18"></audio>'])
+    f'data-media-start="{CHORUS}" data-volume="0.24" data-fade-out="{0.5 if LOOP else 1.4}" data-track-index="18"></audio>'])
 
 # ---------------------------------------------------------------- tracker, sparks, grades
-TRK = {"start": rt(2580.4) + 0.2, "steps": [{"t": rt(2649.75), "gold": True}, {"t": REVEAL_T, "gold": True}]}
+TRK = {"start": max(rt(2580.4), HOOK) + 0.2, "steps": [{"t": rt(2649.75), "gold": True}, {"t": REVEAL_T, "gold": True}]}
 trk_vals = '<span>C3</span><span class="gold">C4</span><span class="gold">C5</span>'
 sparks = "\n".join(f'      <div class="spark" style="left:{533 + (i * 37) % 30 - 15}px;top:{1230 + (i * 23) % 40 - 20}px"></div>' for i in range(28))
 sparks += "\n" + "\n".join('      <div class="ray"></div>' for _ in range(5))
@@ -240,26 +259,34 @@ G_GAME = {"preset": "deep-contrast", "intensity": 0.35,
 memes = [{"t": rt(s), "kind": k, "d": d} for s, k, d in MEMES] + [{"t": round(2683.08 - PIECES[0][0], 3), "kind": "zoom", "d": 1.0}]
 game = [{"t": t, "mode": m, ("y" if m == "fit" else "focus"): v} for t, m, v in GAME]
 T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": [c for c in WJ["cuts"]], "memes": memes, "game": game,
-     "trk": TRK, "golds": [{"t": GOLD_T, "d": 1.6}, {"t": REVEAL_T, "d": 4.5}]}
+     "trk": TRK, "golds": [{"t": GOLD_T, "d": 1.6}, {"t": REVEAL_T, "d": 3.4 if LOOP else 4.5}]}
 
-HK = (("LAST PULL AKAUN VIEWER", "APA AKU DAPAT?!", "Target C4 je...") if VARIANT == "b"
+HK = (("LAST PULL AKAUN VIEWER", "APA AKU DAPAT?!", "Target C4 je...") if VARIANT in ("b", "s15")
       else ("LAST PULL AKAUN VIEWER", "DOUBLE GOLD!", "TSARITSA C3 \u2192 C5"))
 CENSOR_HTML = ""
-if VARIANT == "b":   # hide the result during the cold open: blurred panel + big ??? stamp
+if VARIANT in ("b", "s15"):   # hide the result during the cold open: blurred panel + big ??? stamp
     T["censor"] = HOOK
     CENSOR_HTML = (f'      <div id="qm" class="clip stk" style="top:1330px" data-start="0.12" data-duration="{f(HOOK - 0.17)}" data-track-index="5">'
                    f'<div class="stk-in"><span class="big c-gold" style="font-size:190px">???</span><span class="sub">NANTI AKU TUNJUK</span></div></div>')
+if LOOP:   # small follow chip on the facecam instead of the CTA card
+    CENSOR_HTML += (f'\n      <div id="fchip" class="clip" style="position:absolute;right:34px;top:46px;z-index:70" data-start="{f(DUR - 2.0)}" '
+                    f'data-duration="2" data-track-index="9"><div style="display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;'
+                    f'border-radius:999px;background:rgba(10,12,22,0.78);border:3px solid #ffd23f;font-family:var(--font-cap);font-weight:900;'
+                    f'font-size:30px;color:#fff"><img src="assets/img/abamkamil.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover" />'
+                    f'AbamKamil Gaming <span style="background:#fe2c55;border-radius:999px;padding:4px 16px">+ FOLLOW</span></div></div>')
 page = open(os.path.join(ROOT, "build", "template.html")).read()
+if LOOP:
+    page = page.replace("</style>", "#cta{display:none!important}</style>", 1)
 if VARIANT:
     page = page.replace("assets/cut/", f"assets/cut{SUFFIX}/")
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": "",
              "{{HOOK_DUR}}": f(HOOK), "{{HK1}}": HK[0], "{{HK2}}": HK[1], "{{HK3}}": HK[2],
              "{{TAGS}}": CENSOR_HTML, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html, "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html,
-             "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA), "{{MUSIC}}": music_html, "{{SFX}}": sfx_html,
+             "{{CTA_START}}": f(CTA - 0.1 if LOOP else CTA), "{{CTA_DUR}}": f(0.1 if LOOP else TOTAL - CTA), "{{MUSIC}}": music_html, "{{SFX}}": sfx_html,
              "{{TRK_START}}": f(TRK["start"]), "{{TRK_DUR}}": f(rt(2998.4) - TRK["start"]), "{{TRK_VALS}}": trk_vals, "{{SPARKS}}": sparks,
              "{{TIMELINE_JSON}}": json.dumps(T)}.items():
     page = page.replace(k, v)
-OUT = ROOT if not VARIANT else os.path.join(ROOT, f"hook{VARIANT}")
+OUT = ROOT if not VARIANT else os.path.join(ROOT, "hookb" if VARIANT == "b" else f"v{VARIANT}")
 os.makedirs(OUT, exist_ok=True)
 if VARIANT:   # link only what the page uses (never the 3 GB source recording)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
