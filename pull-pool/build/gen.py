@@ -26,7 +26,7 @@ def rt(src):
 HOOK = round((PIECES[0][1] - PIECES[0][0]) / PIECES[0][2], 3)   # whole cold-open clip
 CTA = round(DUR - 0.2, 3)
 TOTAL = round(CTA + CTA_LEN, 3)
-LOOP = VARIANT == "s15"          # no CTA card: last frame cuts straight back to the scream
+LOOP = VARIANT.startswith("s15")          # no CTA card: last frame cuts straight back to the scream
 if LOOP: CTA = TOTAL = DUR
 GOLD_T = rt(2647.75)            # meteor turns gold in the last pull
 REVEAL_T = rt(2681.35)          # skip -> two gold cards
@@ -41,6 +41,7 @@ FIX = {"sarissa": "Tsaritsa", "sariksa": "Tsaritsa", "nikah": "Danica", "nika": 
        "laaa": "LAAA!", "si": "", "lima": "C5", ".18": "", "18": ""}
 FIX_AT = {2392.65: "sempat", 3001.62: "pull", 2169.13: "2:18", 2171.67: "2:18", 2690.06: "", 1387.07: "Ini",
           2998.32: "Pool,"}
+if VARIANT == "s15p": FIX_AT[3003.36] = "R2!"
 GOLD = {"tsaritsa", "danica", "c2r1", "c0r1", "c3", "r2", "c4", "c5", "c6", "c5r2", "pool", "pool,", "double", "early", "skip",
         "2:18", "keras", "gold", "indah", "c5!", "astaghfirullah", "laaa!"}
 words = []
@@ -146,6 +147,17 @@ if LOOP:
            (2647.75, "sparkle", 0.6), (2681.4, "impact-bass-2", 0.7), (2681.4, "sparkle", 0.55), (2719.5, "ping", 0.45)]
     SCENES = []
     GAME = [(0, "fit", 330), (HOOK, "fit", 130)]
+if VARIANT == "s15p":
+    BUBBLES = []
+    STICKERS = [   # clean: only the two big beats
+        (2647.75, 1.6, "GOLD!!!", "c-gold", ""),
+        (2684.4, 1.9, "C5!!!", "c-gold", ""),
+    ]
+    MEMES = [(2683.1, "zoom", 1.2), (2840.64, "zoom", 0.8)]
+    SFX = [(2647.2, "riser", 0.5), (2647.75, "impact-bass-1", 0.7), (2647.75, "sparkle", 0.6), (2681.15, "impact-bass-2", 0.7),
+           (2681.15, "sparkle", 0.55), (2837.45, "whoosh", 0.4), (2840.64, "cute-wow", 0.45), (3003.4, "ping", 0.45)]
+    SCENES = [(2839.6, 3004.0, "stat", dict(kicker="HASIL AKAUN POOL", kav="pool.png", img="tsaritsa.jpg", big="C5 R2", big_at=2840.3,
+                unit="TSARITSA"))]
 
 # ---------------------------------------------------------------- placement
 ZONE = (925, 1600)
@@ -236,11 +248,12 @@ for i, (t, n, v) in enumerate(sorted(sfx)):
              f'data-duration="{f(min(sdur(n), TOTAL - t))}" data-volume="{v}" data-track-index="{20 + i % 4}"></audio>')
 sfx_html = "\n".join(P)
 CHORUS = 46.95   # Last Surprise: chorus slam right after "you'll never see it coming"
+M0 = ("lp1000.mp3", 0, 0.16) if VARIANT == "s15p" else ("last-surprise.mp3", CHORUS, 0.2)
 music_html = "\n".join([
-    f'      <audio id="bgm0" class="clip" src="assets/music/last-surprise.mp3" data-start="0" data-duration="{f(HOOK)}" data-media-start="{CHORUS}" '
-    f'data-volume="0.2" data-fade-out="0.35" data-track-index="11"></audio>',
+    f'      <audio id="bgm0" class="clip" src="assets/music/{M0[0]}" data-start="0" data-duration="{f(HOOK)}" data-media-start="{M0[1]}" '
+    f'data-volume="{M0[2]}" data-fade-out="0.35" data-track-index="11"></audio>',
     f'      <audio id="bgm1" class="clip" src="assets/music/lp1000.mp3" data-start="{f(HOOK - 0.2)}" data-duration="{f(GOLD_T - HOOK + 0.2)}" '
-    f'data-media-start="0" data-volume="0.16" data-fade-in="0.4" data-fade-out="0.12" data-track-index="17"></audio>',
+    f'data-media-start="{f(HOOK - 0.2) if VARIANT == "s15p" else 0}" data-volume="0.16" data-fade-in="{0.05 if VARIANT == "s15p" else 0.4}" data-fade-out="0.12" data-track-index="17"></audio>',
     f'      <audio id="bgm2" class="clip" src="assets/music/last-surprise.mp3" data-start="{f(GOLD_T)}" data-duration="{f(TOTAL - GOLD_T)}" '
     f'data-media-start="{CHORUS}" data-volume="0.24" data-fade-out="{0.5 if LOOP else 1.4}" data-track-index="18"></audio>'])
 
@@ -256,19 +269,21 @@ G_FACE = {"preset": "deep-contrast", "intensity": 0.32,
 G_GAME = {"preset": "deep-contrast", "intensity": 0.35,
           "adjust": {"exposure": 0.02, "contrast": 0.08, "highlights": -0.1, "shadows": 0.08, "vibrance": 0.25},
           "effects": {"bloom": 0.18}}
-memes = [{"t": rt(s), "kind": k, "d": d} for s, k, d in MEMES] + [{"t": round(2683.08 - PIECES[0][0], 3), "kind": "zoom", "d": 1.0}]
+memes = [{"t": rt(s), "kind": k, "d": d} for s, k, d in MEMES]
+if PIECES[0][0] <= 2683.08 <= PIECES[0][1]: memes.append({"t": round(2683.08 - PIECES[0][0], 3), "kind": "zoom", "d": 1.0})
 game = [{"t": t, "mode": m, ("y" if m == "fit" else "focus"): v} for t, m, v in GAME]
 T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": [c for c in WJ["cuts"]], "memes": memes, "game": game,
      "trk": TRK, "golds": [{"t": GOLD_T, "d": 1.6}, {"t": REVEAL_T, "d": 3.4 if LOOP else 4.5}]}
 
-HK = (("LAST PULL AKAUN VIEWER", "APA AKU DAPAT?!", "Target C4 je...") if VARIANT in ("b", "s15")
+HK = ("PREDICTION AKU:", "C4 JE", "") if VARIANT == "s15p" else \
+     (("LAST PULL AKAUN VIEWER", "APA AKU DAPAT?!", "Target C4 je...") if VARIANT in ("b", "s15")
       else ("LAST PULL AKAUN VIEWER", "DOUBLE GOLD!", "TSARITSA C3 \u2192 C5"))
 CENSOR_HTML = ""
 if VARIANT in ("b", "s15"):   # hide the result during the cold open: blurred panel + big ??? stamp
     T["censor"] = HOOK
     CENSOR_HTML = (f'      <div id="qm" class="clip stk" style="top:1330px" data-start="0.12" data-duration="{f(HOOK - 0.17)}" data-track-index="5">'
                    f'<div class="stk-in"><span class="big c-gold" style="font-size:190px">???</span><span class="sub">NANTI AKU TUNJUK</span></div></div>')
-if LOOP:   # small follow chip on the facecam instead of the CTA card
+if LOOP and VARIANT != "s15p":   # small follow chip on the facecam instead of the CTA card
     CENSOR_HTML += (f'\n      <div id="fchip" class="clip" style="position:absolute;right:34px;top:46px;z-index:70" data-start="{f(DUR - 2.0)}" '
                     f'data-duration="2" data-track-index="9"><div style="display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;'
                     f'border-radius:999px;background:rgba(10,12,22,0.78);border:3px solid #ffd23f;font-family:var(--font-cap);font-weight:900;'
@@ -276,7 +291,7 @@ if LOOP:   # small follow chip on the facecam instead of the CTA card
                     f'AbamKamil Gaming <span style="background:#fe2c55;border-radius:999px;padding:4px 16px">+ FOLLOW</span></div></div>')
 page = open(os.path.join(ROOT, "build", "template.html")).read()
 if LOOP:
-    page = page.replace("</style>", "#cta{display:none!important}</style>", 1)
+    page = page.replace("</style>", "#cta{display:none!important}" + ("#trk{display:none!important}#hk3:empty{display:none}" if VARIANT == "s15p" else "") + "</style>", 1)
 if VARIANT:
     page = page.replace("assets/cut/", f"assets/cut{SUFFIX}/")
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": "",

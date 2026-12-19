@@ -24,3 +24,6 @@ pull-pool/hookb/
 pull-pool/build/words-b.json
 pull-pool/vs15/
 pull-pool/build/words-s15.json
+pull-pool/vs15p/
+pull-pool/build/words-s15p.json
+pull-pool/build/words-raw.json

@@ -46,3 +46,16 @@ if VARIANT == "s15":
         (2682.9, 2686.35, dict(tight=False, speed=1.0)),    # WOOOH SI LIMA LAAA
         (2719.45, 2721.6, {}),                              # memang kena skip lah double -> loops to the scream
     ]
+
+if VARIANT == "s15p":   # ~15s loop, hook = my "C4 sahaja" prediction -> proven wrong -> C5 R2
+    SEGS = [
+        (2387.2, 2391.4, dict(tight=False, speed=1.15)),    # prediction aku, kau akan dapat sampai C4 sahaja
+        (2647.2, 2650.4, dict(tight=False, speed=1.0)),     # meteor turns gold -> Tsaritsa splash (C4)
+        (2681.1, 2682.0, dict(tight=False, speed=1.0)),     # double gold cards
+        (2683.0, 2686.3, dict(tight=False, speed=1.0)),     # WOOOH SI LIMA LAAA
+        (2837.44, 2841.15, {}),                             # aku target C4, Allah bagi C5
+        (3003.3, 3004.0, {}),                               # C5R2 -> loops back to the prediction
+    ]
+
+if VARIANT == "raw":    # Tuonto-style: raw 7s clip, one plain caption, no FX/music
+    SEGS = [(2679.6, 2686.4, dict(tight=False, speed=1.0))]
