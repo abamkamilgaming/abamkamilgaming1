@@ -1,7 +1,7 @@
 """Rakaman CTA (green screen + dinding) -> buang latar guna selfie segmentation, letak atas latar premium gelap.
 Usage: python3 build/cta_key.py <cta.mp4> <selfie_segmenter.tflite> <out.mp4> [t0 t1] [--still t out.png]
 Output 1080x1020 @60fps, tanpa audio (audio diproses dalam cut.py)."""
-import subprocess, sys, json
+import subprocess, sys, json, os
 import numpy as np, cv2
 import mediapipe as mp
 from mediapipe.tasks import python as mpt
@@ -9,7 +9,10 @@ from mediapipe.tasks.python import vision
 
 SRC, MODEL, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 W, H = 1080, 1020
-CROP = "crop=2160:2040:0:300"
+ZOOM = float(os.environ.get("ZOOM", "1"))   # <1 = zoom out (kepala sampai bahu), badan diletak tengah atas latar bilik
+PW = int(round(W * ZOOM / 2)) * 2                 # lebar orang dalam output
+CROP = "crop=2160:2040:0:300" if ZOOM == 1 else f"crop=2160:{int(2040 / ZOOM) // 2 * 2}:0:0"
+X0 = (W - PW) // 2
 
 def background():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -43,7 +46,12 @@ def comp(fr, ts, prev):
     res = seg.segment_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), ts)
     m = res.confidence_masks[0].numpy_view().astype(np.float32)
     if m.ndim == 3: m = m[..., 0]
-    m = cv2.resize(m, (W, H))
+    m = cv2.resize(m, (PW, H))
+    if PW < W:                                                        # tepi kiri/kanan sumber: pudar ke latar
+        ramp = np.clip(np.minimum(np.arange(PW), PW - 1 - np.arange(PW)) / 45.0, 0, 1).astype(np.float32)
+        m = m * ramp[None, :]
+        full = np.zeros((H, W), np.float32); full[:, X0:X0 + PW] = m; m = full
+        big = np.zeros((H, W, 3), np.uint8); big[:, X0:X0 + PW] = fr; fr = big
     m = np.clip((m - 0.35) / 0.4, 0, 1)
     m = cv2.GaussianBlur(m, (0, 0), 2.2)
     if prev is not None: m = m * 0.65 + prev * 0.35                   # kurangkan flicker tepi
@@ -55,21 +63,21 @@ def comp(fr, ts, prev):
 
 if "--still" in sys.argv:
     i = sys.argv.index("--still"); t = float(sys.argv[i + 1]); dst = sys.argv[i + 2]
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", SRC, "-frames:v", "1", "-vf", f"{CROP},scale={W}:{H}",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", SRC, "-frames:v", "1", "-vf", f"{CROP},scale={PW}:{H}",
                           "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    fr = np.frombuffer(raw, np.uint8).reshape(H, PW, 3)
     o, _ = comp(fr, 0, None); cv2.imwrite(dst, o); sys.exit(0)
 
 t0, t1 = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else (0.0, 999.0)
 dec = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", SRC,
-                        "-vf", f"{CROP},scale={W}:{H},fps=60", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+                        "-vf", f"{CROP},scale={PW}:{H},fps=60", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "60",
                         "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
 prev, n = None, 0
 while True:
-    buf = dec.stdout.read(W * H * 3)
-    if len(buf) < W * H * 3: break
-    o, prev = comp(np.frombuffer(buf, np.uint8).reshape(H, W, 3), int(n * 1000 / 60), prev)
+    buf = dec.stdout.read(PW * H * 3)
+    if len(buf) < PW * H * 3: break
+    o, prev = comp(np.frombuffer(buf, np.uint8).reshape(H, PW, 3), int(n * 1000 / 60), prev)
     enc.stdin.write(o.tobytes()); n += 1
 enc.stdin.close(); enc.wait(); dec.wait()
 print("cta keyed", n, "frames")

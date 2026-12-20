@@ -83,6 +83,7 @@ PARTS = {
         hook=("POV: DAH PULL TSARITSA...", "TAPI TAK ADA", "TEAM SULTAN DIA"),
         hook_dur=3.0,
         badge=("TSARITSA", "BUILD + TEAM"),
+        fix_src={301.16: "dia", 301.32: "senang."},
         cta_sub="<b>Part 3</b>: Tsaritsa<br />DPS ke support?",
         tags=[(g(8, 3.85), 1.8, "STELLAR SWIRL", "SUCROSE")],
         bubbles=[],
