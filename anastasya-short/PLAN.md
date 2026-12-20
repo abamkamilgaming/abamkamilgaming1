@@ -18,5 +18,14 @@ Frame 0 mesti video bergerak (muka bercakap + watak), teks hook kecil sahaja.
 | 38–41 | Verdict — S tier | 1253.1–1258 |
 | 41–45 | CTA — pull ke skip? + link + FOLLOW (Part 2 guide) | (perlu rakam / teks) |
 
-Storyboard: `python3 build/storyboard_draft.py <raw.mp4> <Montserrat[wght].ttf>` → `preview/storyboard-v1.jpg`.
-Status: menunggu kelulusan storyboard. Jangan render final sebelum preview diluluskan.
+## Build (HyperFrames 0.9.46, diadaptasi dari tips-series)
+```
+python3 build/cut.py <raw.mp4> build/raw_tx.json <cta.mp4> build/cta_tx.json <selfie_segmenter.tflite> v1   # CTA_BG=<Face Cam Background.jpg>
+python3 build/gen.py v1
+npx --yes hyperframes@0.9.46 render --resolution portrait -f 60 -q delivery --video-bitrate 10M -o final/v1.mp4 v1
+```
+- `build/parts.py` — semua keputusan edit (segmen, tag, sticker, bubble, scene team, meme, SFX, B-roll, muzik)
+- `build/cta_key.py` — buang latar rakaman CTA (selfie segmentation) + letak gambar bilik
+- Aset (sfx, muzik, img, potongan) tiada dalam git; dari Google Drive.
+
+Status: preview draf dihantar, menunggu kelulusan. Jangan render final sebelum diluluskan.

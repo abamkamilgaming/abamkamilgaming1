@@ -12,3 +12,7 @@ tips-series/preview/
 __pycache__/
 tips-series/final/
 anastasya-short/preview/
+anastasya-short/assets/
+anastasya-short/v1/
+anastasya-short/final/
+anastasya-short/build/*_words.json
