@@ -28,4 +28,4 @@ npx --yes hyperframes@0.9.46 render --resolution portrait -f 60 -q delivery --vi
 - `build/cta_key.py` — buang latar rakaman CTA (selfie segmentation) + letak gambar bilik
 - Aset (sfx, muzik, img, potongan) tiada dalam git; dari Google Drive.
 
-Status: preview draf dihantar, menunggu kelulusan. Jangan render final sebelum diluluskan.
+Status: final dirender (final/v1.mp4, 46.9s, 60fps). Menunggu review developer sebelum post.
