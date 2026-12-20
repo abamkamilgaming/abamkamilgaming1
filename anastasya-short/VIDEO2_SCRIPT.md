@@ -20,12 +20,12 @@ Frame 0: carta team premium, slot dipangkah ✗ + anak panah ke pengganti.
 ## Skrip talking head (casual)
 1. HOOK (rakam last): "Weh, korang dah pull Tsaritsa… tapi tak ada Mitya? Tak ada Danica? Tenang, tenang."
 2. JANJI: "Aku bagi build dengan ganti untuk setiap slot. Save dulu, nanti cari susah."
-3. BUILD: "Build dia senang: weapon signature Silverdawn, artifact Epochal Advent. Takde Epochal? Disenchantment in Deep Shadow pun boleh."
-4. TEAM SULTAN: "Team paling sakit, Stellar Conduct: Tsaritsa, Danica, Mitya, Odette. Mitya lagi-lagi kalau ada constellation." + "Team sultan ni weh…" (muka geram)
+3. BUILD: "Build dia senang: weapon Silverdawn, artifact Epochal Advent." (kad: + Disenchantment in Deep Shadow)
+4. TEAM SULTAN: "Team paling sakit, Stellar Conduct: Tsaritsa, Danica, Mitya, Odette." (kad: Mitya lagi kuat kalau ada constellation) + "Team sultan ni weh…" (muka geram)
 5. TAK ADA DANICA: "Tak ada Danica? Alyosha. Dia regen HP satu team, buff attack sekali. Tak ada jugak? Diona."
 6. TAK ADA MITYA: "Tak ada Mitya? Masuk Yae Miko. Tak ada Yae? Sucrose je bro."
 7. TAK ADA ODETTE: "Tak ada Odette? Qiqi. Dia apply Cryo, buff sekali."
-8. TEAM F2P: "Takde semua langsung? Team Stellar Swirl ni confirm korang ada: Tsaritsa, Alyosha, Qiqi, Sucrose. Sucrose pakai Viridescent, full EM, swirl Cryo. Murah, tapi masih kuat gila."
+8. TEAM F2P: "Takde semua langsung? Team Stellar Swirl ni confirm korang ada: Tsaritsa, Alyosha, Qiqi, Sucrose. Murah, tapi kuat gila." (kad: Sucrose Viridescent, full EM, swirl Cryo)
 9. PENUTUP: "Screenshot ni. Teammate mana korang tak ada? Komen bawah, aku pilihkan. Link download kat bio. Part 3 aku jawab DPS ke support, follow!"
 
 ## Gameplay trial (landscape, 60fps, tanpa layout LIVE, 10–15s setiap shot)
@@ -37,4 +37,4 @@ Frame 0: carta team premium, slot dipangkah ✗ + anak panah ke pengganti.
 6. Tsaritsa idle bersih, kamera depan
 7. Tukar watak sampai nampak senarai party
 
-Aset ada: ikon tsaritsa, danica, alyosha, yae, odette, sucrose, qiqi, diona, mitya; weapon Silverdawn, Torrents of Spring.
+Aset ada: ikon tsaritsa, danica, alyosha, yae, odette, sucrose, qiqi, diona, mitya; weapon Silverdawn, Torrents of Spring; artifact Epochal Advent, Deep Shadow, Viridescent.
