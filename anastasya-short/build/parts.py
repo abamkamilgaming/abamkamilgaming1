@@ -84,6 +84,7 @@ PARTS = {
         hook_dur=3.0,
         badge=("TSARITSA", "BUILD + TEAM"),
         fix_src={301.16: "dia", 301.32: "senang."},
+        nocap=[(g(1, 0.0), g(1, 6.0))],          # hook: POV text + pangkah je, subtitle masuk balik pada "So tenang"
         cta_sub="<b>Part 3</b>: Tsaritsa<br />DPS ke support?",
         tags=[(g(8, 3.85), 1.8, "STELLAR SWIRL", "SUCROSE")],
         bubbles=[],
