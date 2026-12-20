@@ -55,13 +55,13 @@ tb.setStyle(TableStyle([
 st += [tb, Paragraph("Caption cadangan / Suggested post caption", H2),
        Paragraph("6 tahun tunggu... akhirnya Tsaritsa PLAYABLE! Bow bertukar jadi polearm, support boleh, DPS pun boleh. "
                  "Burst dia? Absolute cinema.<br/>Korang PULL ke SKIP? Teammate mana korang tak ada? Komen bawah, "
-                 "Part 2 aku jawab dengan full guide build + team.<br/>Download: [LINK CTA UNIK]<br/>Redeem code: [KOD]<br/>"
+                 "Part 2 aku jawab dengan full guide build + team.<br/>Download: link di bio<br/>Primogem code: LRZB39F4U84F<br/>"
                  "#GenshinImpact #TeyvatVSPhanes #TeamCryoArchon #Tsaritsa #Anastasya #GenshinMalaysia", B),
        Paragraph("6 years of waiting... Tsaritsa is finally PLAYABLE! Her bow turns into a polearm; she can be a support or a main DPS. "
                  "Her burst? Absolute cinema. Are you pulling or skipping? Which teammate are you missing? Comment below - "
                  "Part 2 answers with a full build and team guide.", BI),
        Paragraph("Nota / Notes", H2),
-       Paragraph("- Link CTA unik dan redemption code diletakkan dalam caption.<br/>"
+       Paragraph("- Primogem code (LRZB39F4U84F) dalam caption. Dedicated link (https://hoyo.link/nWYmJBCWf) diletakkan dalam bio TikTok.<br/>"
                  "- Masa 0:23 - 0:31: suara kreator diperlahankan semasa animasi burst; yang kedengaran ialah bunyi game.<br/>"
                  "- 0:10 - 0:14 mengandungi klip rujukan Iron Man selama kira-kira 1 saat (parodi / rujukan).", B)]
 doc.build(st)
