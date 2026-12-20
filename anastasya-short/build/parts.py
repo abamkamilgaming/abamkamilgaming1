@@ -89,10 +89,10 @@ PARTS = {
         bubbles=[],
         stickers=[(g(10, 0.72), 1.8, "LINK|DI BIO", "c-gold", "")],
         scenes=[
-            (g(1, 1.0), g(1, 9.6), "grid", dict(at0=True, top=200, hold=0.3, cols=[
+            (g(1, 1.0), g(1, 9.6), "grid", dict(at0=True, top=200, hold=0.3, lead=0.0, stagger=0.04, cols=[
                 ("img:tsaritsa", "Tsaritsa", None, None, []),
-                ("img:danica", "Danica", None, g(1, 3.32), [(g(1, 6.2), "img:alyosha", "Alyosha"), (g(1, 6.2), "img:diona", "Diona")]),
-                ("img:mitya", "Mitya", None, g(1, 4.58), [(g(1, 6.2), "img:yae", "Yae Miko"), (g(1, 6.2), "img:sucrose", "Sucrose")]),
+                ("img:danica", "Danica", None, g(1, 1.55), [(g(1, 6.2), "img:alyosha", "Alyosha"), (g(1, 6.2), "img:diona", "Diona")]),
+                ("img:mitya", "Mitya", None, g(1, 1.95), [(g(1, 6.2), "img:yae", "Yae Miko"), (g(1, 6.2), "img:sucrose", "Sucrose")]),
                 ("img:odette", "Odette", None, None, [(g(1, 6.2), "img:qiqi", "Qiqi"), (g(1, 6.2), "img:sucrose", "Sucrose")])])),
             (g(3, 0.0), g(3, 7.0), "build", dict(kicker="Build Tsaritsa", hold=0.6, cards=[
                 (g(3, 2.28), "jpg:w_silverdawn", "SILVERDAWN", "WEAPON SIGNATURE"),

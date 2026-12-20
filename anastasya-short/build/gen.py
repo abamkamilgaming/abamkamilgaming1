@@ -195,7 +195,8 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
     if _ats: t1 = min(max(t1, max(_ats) + sp.get("hold", 1.6)), CTA - 0.05)
     SCENEWIN.append((t0, t1))
     def at(x, k=0):
-        v = t0 + 0.15 + 0.12 * k if x is None else max(rt(x), t0 + 0.15 + 0.12 * k)
+        lead, step = sp.get("lead", 0.15), sp.get("stagger", 0.12)
+        v = t0 + lead + step * k if x is None else max(rt(x), t0 + lead + step * k)
         return f'data-at="{f(min(v, t1 - 0.6))}"'
     body = []
     if sp.get("kicker"):
