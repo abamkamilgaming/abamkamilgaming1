@@ -13,7 +13,7 @@ PARTS = {
               [516.0, 518.95], [563.3, 566.5], [587.7, 590.5],       # mode support / powerful gila / hold skill dps mode
               [606.7, 609.4],                                        # pull now or after archon? pull now
               [612.2, 613.4], [627.9, 636.1, "raw"],                 # "elemental burst" -> animasi burst (muka sebelum/selepas) -> wah wah wah
-              [1226.0, 1227.9], [1233.1, 1238.0],                    # perlukan sustain... danica / alyosha
+              [1226.0, 1228.45], [1233.1, 1238.0],                    # perlukan sustain... danica / alyosha
               [1253.0, 1255.9]],                                     # this is S tier already
         drop=[[86.4, 88.5], [1236.32, 1236.95]],
         duck=[[627.9, 632.85, 0.3]],                         # suara tak jelas masa animasi burst: perlahankan, biar bunyi game + SFX
