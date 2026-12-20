@@ -84,9 +84,10 @@ def piecewise(src, pieces, vf, dst, crf, audio=None):
         maps += ["-map", "[ao]", "-c:a", "pcm_s16le", "-ar", "48000", audio]
     run(cmd + ["-filter_complex", fc] + maps)
 
+GAME_ONLY = "--game-only" in sys.argv          # ubah B-roll sahaja: guna semula face/voice/CTA yang sedia ada
 # 1) facecam utama + suara
-piecewise(SRC, [(a, b - a) for a, b in keep], FACE_CROP, os.path.join(out, "face_raw.mp4"), 14, audio=os.path.join(out, "voice_main.wav"))
-run([sys.executable, os.path.join(ROOT, "build", "deglare.py"), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face_main.mp4")])
+if not GAME_ONLY: piecewise(SRC, [(a, b - a) for a, b in keep], FACE_CROP, os.path.join(out, "face_raw.mp4"), 14, audio=os.path.join(out, "voice_main.wav"))
+if not GAME_ONLY: run([sys.executable, os.path.join(ROOT, "build", "deglare.py"), os.path.join(out, "face_raw.mp4"), os.path.join(out, "face_main.mp4")])
 # 2) gameplay: B-roll ikut parts.broll (masa sumber -> masa output)
 def rt(src):
     """masa sumber -> masa output; kalau jatuh dalam jurang yang dibuang, snap ke potongan seterusnya (ikut sumber)"""
@@ -97,12 +98,13 @@ def rt(src):
         acc += b - a
     return best[1] / SPEED if best else acc / SPEED
 marks = [(0.0 if a is None else rt(a), bs) for a, bs in P["broll"]] + [(dur_main, None)]
+SAME = [a is None or abs(a - bs) < 0.01 for a, bs in P["broll"]]   # True = gameplay ikut sumber sendiri (sync suara)
 gp = [(bs, (t1 - t0) * SPEED) for (t0, bs), (t1, _) in zip(marks, marks[1:]) if t1 - t0 > 0.03]
 # B-roll yang mengikut sumber sendiri perlu lompat sama macam face (supaya gameplay sync dengan suara)
 gp2 = []
-for (t0, bs), (t1, _) in zip(marks, marks[1:]):
+for k, ((t0, bs), (t1, _)) in enumerate(zip(marks, marks[1:])):
     if t1 - t0 <= 0.03: continue
-    same = any(a - 0.01 <= bs <= b for a, b in keep)
+    same = SAME[k]
     if same:
         # ambil semula potongan keep yang jatuh dalam tetingkap output ini
         acc = 0.0
@@ -114,29 +116,31 @@ for (t0, bs), (t1, _) in zip(marks, marks[1:]):
         gp2.append((bs, (t1 - t0) * SPEED))
 piecewise(SRC, gp2, GAME_CROP, os.path.join(out, "game_main.mp4"), 18)
 # 3) CTA: buang latar, potong jeda, laju 1.1
-ck = os.path.join(out, "cta_keyed.mp4")
-run([sys.executable, os.path.join(ROOT, "build", "cta_key.py"), CTA, MODEL, ck, "0", f"{ckeep[-1][1] + 0.2:.2f}"])
-cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", ck, "-i", CTA]; fc = ""
-for i, (a, b) in enumerate(ckeep):
-    fc += f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];"
-    fc += f"[1:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0, b - a - 0.012):.3f}:d=0.012[a{i}];"
-n = len(ckeep)
-fc += "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,setpts=PTS/{SPEED},fps={FPS}[vo];"
-fc += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,atempo={SPEED},highpass=f=70,"
-fc += "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=9[ao]"
-run(cmd + ["-filter_complex", fc, "-map", "[vo]"] + ENC + ["-crf", "16", os.path.join(out, "face_cta.mp4"),
-           "-map", "[ao]", "-c:a", "pcm_s16le", "-ar", "48000", os.path.join(out, "voice_cta.wav")])
-piecewise(SRC, [(P["cta_broll"], dur_cta * SPEED + 4.0)], GAME_CROP, os.path.join(out, "game_cta.mp4"), 18)
+if not GAME_ONLY:
+    ck = os.path.join(out, "cta_keyed.mp4")
+    run([sys.executable, os.path.join(ROOT, "build", "cta_key.py"), CTA, MODEL, ck, "0", f"{ckeep[-1][1] + 0.2:.2f}"])
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", ck, "-i", CTA]; fc = ""
+    for i, (a, b) in enumerate(ckeep):
+        fc += f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];"
+        fc += f"[1:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0, b - a - 0.012):.3f}:d=0.012[a{i}];"
+    n = len(ckeep)
+    fc += "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,setpts=PTS/{SPEED},fps={FPS}[vo];"
+    fc += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,atempo={SPEED},highpass=f=70,"
+    fc += "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=9[ao]"
+    run(cmd + ["-filter_complex", fc, "-map", "[vo]"] + ENC + ["-crf", "16", os.path.join(out, "face_cta.mp4"),
+               "-map", "[ao]", "-c:a", "pcm_s16le", "-ar", "48000", os.path.join(out, "voice_cta.wav")])
+    piecewise(SRC, [(P["cta_broll"], dur_cta * SPEED + 4.0)], GAME_CROP, os.path.join(out, "game_cta.mp4"), 18)
 # 4) sambung + pad hujung (kad CTA boleh lebih sikit dari suara)
-run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(out, "face_main.mp4"), "-i", os.path.join(out, "face_cta.mp4"),
+if not GAME_ONLY: run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(out, "face_main.mp4"), "-i", os.path.join(out, "face_cta.mp4"),
      "-filter_complex", f"[0:v]fps={FPS},setsar=1[a];[1:v]fps={FPS},setsar=1[b];[a][b]concat=n=2:v=1:a=0,tpad=stop_mode=clone:stop_duration=3.5[v]",
      "-map", "[v]"] + ENC + ["-crf", "16", "-movflags", "+faststart", os.path.join(out, "face.mp4")])
 run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(out, "game_main.mp4"), "-i", os.path.join(out, "game_cta.mp4"),
      "-filter_complex", f"[1:v]trim=duration={dur_cta + 3.5:.3f}[b];[0:v][b]concat=n=2:v=1:a=0[v]",
      "-map", "[v]"] + ENC + ["-crf", "18", "-movflags", "+faststart", os.path.join(out, "game.mp4")])
-run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(out, "voice_main.wav"), "-i", os.path.join(out, "voice_cta.wav"),
+if not GAME_ONLY: run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(out, "voice_main.wav"), "-i", os.path.join(out, "voice_cta.wav"),
      "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[a]", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", os.path.join(out, "voice.m4a")])
-for f in ("face_raw.mp4", "cta_keyed.mp4"): os.remove(os.path.join(out, f))
+for f in ("face_raw.mp4", "cta_keyed.mp4"):
+    if os.path.exists(os.path.join(out, f)): os.remove(os.path.join(out, f))
 dur = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(out, "voice.m4a")],
                                  capture_output=True, text=True).stdout), 3)
 json.dump({"dur": dur, "dur_main": dur_main, "keep": keep, "ckeep": ckeep, "cuts": cuts, "words": W},

@@ -99,6 +99,9 @@ if _b0 is not None and (_b0[0] is None or rt(_b0[0]) < HOOK + 0.05):
     _t0 = 0.0 if _b0[0] is None else rt(_b0[0])
     OPEN_END = max(_t0 + _b0[1], HOOK + 2.6)
 
+# simpan ruang untuk inset VFX (cth. klip reference Iron Man) supaya sticker tak tindih
+for _src, _n, _cls, _d in S.get("vfx", []):
+    if _cls == "inset": PLACED.append((rt(_src), rt(_src) + _d, 1100, 1400))
 if OPEN_END:
     PLACED.append((HOOK + 0.05, OPEN_END, ZONE[0], ZONE[0] + 70 + max(1, -(-len(_b0[3]) // 27)) * 56 + 40))
 import re as _re
@@ -228,7 +231,7 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
 scene_html = "\n".join(P)
 
 # --- vfx ------------------------------------------------------------------------------
-VFX_FILES = {"few-moments": ("few-moments.mp4", 2.1, True), "galaxy-brain": ("galaxy-brain.mp4", 6, False),
+VFX_FILES = {"ironman": ("ironman.mp4", 1.6, False), "few-moments": ("few-moments.mp4", 2.1, True), "galaxy-brain": ("galaxy-brain.mp4", 6, False),
              "stand-by": ("stand-by.mp4", 3, True), "ff": ("ff.webm", 4, False), "loading": ("loading.webm", 6.2, False)}
 P = []
 for i, (src, name, cls, d) in enumerate(S.get("vfx", [])):
