@@ -179,15 +179,18 @@ GEM = {"blue": "radial-gradient(circle at 35% 30%, #c8f4ff, #2ab8ff 60%, #0a5fb0
        "teal": "radial-gradient(circle at 35% 30%, #d8fff4, #2ee6b8 60%, #0a8a6a)",
        "gold": "radial-gradient(circle at 35% 30%, #fff8d0, #ffd23f 60%, #b88a00)"}
 def icon(c):
+    if c.startswith("jpg:"): return f'<img src="assets/img/{c[4:]}.jpg" alt="" />'
     if c.startswith("img:"): return f'<img class="sc-img" src="assets/img/{c[4:]}.png" alt="" />'
     return f'<div class="sc-gem"><i style="background:{GEM[c]}"></i></div>'
 SCENEWIN = []
 P = []
 for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
-    t0 = max(rt(a), HOOK + 0.05); t1 = min(rt(b), CTA - 0.05)
+    t0 = rt(a) if sp.get("at0") else max(rt(a), HOOK + 0.05); t1 = min(rt(b), CTA - 0.05)
     if sp.get("after_open") and t0 < OPEN_END: t0 = OPEN_END + 0.05
     if t1 - t0 < 1.0: continue
-    _ats = [rt(x[0]) for x in sp.get("items", []) if x[0] is not None] + [rt(sp[k]) for k in ("big_at", "text_at", "x_at") if sp.get(k)]
+    _ats = [rt(x[0]) for x in sp.get("items", []) if x[0] is not None]
+    for col in sp.get("cols", []):
+        _ats += [rt(x) for x in (col[2], col[3]) if x is not None] + [rt(sb[0]) for sb in col[4] if sb[0] is not None] + [rt(sp[k]) for k in ("big_at", "text_at", "x_at") if sp.get(k)]
     if sp.get("pill"): _ats.append(rt(sp["pill"][0]))
     if _ats: t1 = min(max(t1, max(_ats) + sp.get("hold", 1.6)), CTA - 0.05)
     SCENEWIN.append((t0, t1))
@@ -204,6 +207,31 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
                       f'<div class="sc-lab">{esc(lab)}</div>' + (f'<div class="sc-sub">{esc(sub)}</div>' if sub else "") + '</div>'
                       for k, (x, c, lab, sub) in enumerate(sp["items"]))
         body.append(f'<div class="sc-row">{row}</div>')
+    elif kind == "grid":
+        # cols=[(img, label, head_at, x_at, [(at, img, label), ...])]
+        cols = []
+        for k, (c, lab, hat, xat, subs) in enumerate(sp["cols"]):
+            gx = f'<div class="sc-gx" {at(xat, k)}>&#10005;</div>' if xat is not None else ""
+            col = (f'<div class="sc-ico" {at(hat, k + 2)}><div class="sc-ring sm">{icon(c)}{gx}</div>'
+                   f'<div class="sc-lab">{esc(lab)}</div></div>')
+            for j, (sat, sc, sl) in enumerate(subs):
+                col += (f'<div class="sc-arr" {at(sat, k + 3 + j)}>&#8595;</div><div class="sc-ico" {at(sat, k + 3 + j)}>'
+                        f'<div class="sc-ring xs">{icon(sc)}</div><div class="sc-sub" style="color:#fff;font-size:28px;margin-top:0">{esc(sl)}</div></div>')
+            cols.append(f'<div class="sc-col">{col}</div>')
+        body.append(f'<div class="sc-grid">{"".join(cols)}</div>')
+    elif kind == "swap":
+        # out=(img, label, at) ; subs=[(at, img, label, note)]
+        oc, ol, oat = sp["out"]
+        h = (f'<div class="sc-ico" {at(oat, 2)}><div class="sc-ring sm out">{icon(oc)}<div class="sc-gx">&#10005;</div></div>'
+             f'<div class="sc-lab" style="font-size:34px">{esc(ol)}</div></div>')
+        for j, (sat, sc, sl, note) in enumerate(sp["subs"]):
+            h += (f'<div class="sc-arr" {at(sat, 3 + j)}>&#10140;</div><div class="sc-ico" {at(sat, 3 + j)}><div class="sc-ring sm">{icon(sc)}</div>'
+                  f'<div class="sc-lab" style="font-size:34px">{esc(sl)}</div>' + (f'<div class="sc-sub">{esc(note)}</div>' if note else "") + '</div>')
+        body.append(f'<div class="sc-swap">{h}</div>')
+    elif kind == "build":
+        cards = "".join(f'<div class="sc-card" {at(x, k + 2)}>{icon(c)}<b>{esc(t_)}</b><span>{esc(sub)}</span></div>'
+                        for k, (x, c, t_, sub) in enumerate(sp["cards"]))
+        body.append(f'<div class="sc-cards">{cards}</div>')
     elif kind == "stat":
         img = f'<img class="sc-img sc-side" src="assets/img/{sp["img"]}.png" alt="" {at(None, 1)} />' if sp.get("img") else ""
         body.append(f'<div class="sc-statrow">{img}<div {at(sp.get("big_at"), 2)}><div class="sc-big">{esc(sp["big"])}</div>'
@@ -228,9 +256,11 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
         x, txt = sp["pill"]
         pill = f'<div class="sc-pill" {at(x, 6)}><span>{esc(txt)}</span></div>'
     streaks = "".join(f'<div class="sc-streak" style="top:{y}px;opacity:{o}"></div>' for y, o in ((150, .7), (330, .45), (610, .6), (780, .4)))
-    P.append(f'      <div id="sc-{i}" class="clip scene" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-track-index="16">'
+    cls_ = "clip scene half" if sp.get("half") else "clip scene"
+    bstyle = f' style="top:{sp["top"]}px"' if sp.get("top") else ""
+    P.append(f'      <div id="sc-{i}" class="{cls_}" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-track-index="16">'
              f'<div class="sc-bg"><div class="sc-beam"></div>{streaks}</div>'
-             f'<div class="sc-body">{"".join(body)}</div>{pill}</div>')
+             f'<div class="sc-body"{bstyle}>{"".join(body)}</div>{pill}</div>')
 scene_html = "\n".join(P)
 
 # --- vfx ------------------------------------------------------------------------------
@@ -284,7 +314,9 @@ for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM
              "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
              "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html, "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA),
              "{{MUSIC}}": S["music"][0], "{{MUSIC_OFF}}": f(S["music"][1]), "{{MUSIC_VOL}}": str(S["music"][2]),
-             "{{SFX}}": sfx_html, "{{TIMELINE_JSON}}": json.dumps(T)}.items():
+             "{{SFX}}": sfx_html, "{{BADGE_PT}}": esc(S.get("badge", ("TSARITSA", "FIRST IMPRESSION"))[0]),
+             "{{BADGE_LB}}": esc(S.get("badge", ("TSARITSA", "FIRST IMPRESSION"))[1]),
+             "{{CTA_SUB}}": S.get("cta_sub", "<b>Part 2</b>: full guide<br />build + team Tsaritsa"), "{{TIMELINE_JSON}}": json.dumps(T)}.items():
     page = page.replace(k, v)
 
 pd = os.path.join(ROOT, PART); os.makedirs(pd, exist_ok=True)

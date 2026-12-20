@@ -3,6 +3,9 @@ Format sama macam tips-series/build/parts.py, tambah:
 cta      : rakaman CTA berasingan (green screen) -> masa dalam cta.mp4, dilekat di hujung
 team     : kad team (src, [(src, img, label, sub), ...])
 """
+OFFS = {c: c * 100.0 for c in (1, 3, 4, 5, 6, 7, 8, 9, 10, 11)}   # Video 2: masa global = 100*klip + saat
+def g(c, t): return round(OFFS[c] + t, 3)
+
 PARTS = {
     "v1": dict(
         num=1,
@@ -56,5 +59,81 @@ PARTS = {
         music=("knuckle", 0, 0.06),
         gold=["tsaritsa", "6", "tahun", "absolute", "cinema", "throne", "aura", "arrow", "support", "dps", "polearm", "pull",
               "burst", "seal", "sustain", "danica", "alyosha", "s", "tier", "part", "2", "follow", "komen", "skip?", "guide."],
+    ),
+    # ---------------- Video 2: build + ganti watak (substitution), ±48-50s ----------------
+    # masa = g(klip, saat dalam klip talking head). Klip 2 (janji) dibuang (pilihan B).
+    "v2": dict(
+        num=2,
+        segs=[[g(1, 1.0), g(1, 9.6)],                       # korang dah ada Tsaritsa, tapi tak ada Danica, tak ada Mitya... tenang
+              [g(3, 0.0), g(3, 7.0)],                       # build: Silverdawn, Epochal Advent
+              [g(4, 1.0), g(4, 7.0)],                       # team sultan: Tsaritsa, Danica, Mitya, Odette
+              [g(5, 0.5), g(5, 9.0)],                       # tak ada Danica -> Alyosha -> Diona
+              [g(6, 1.2), g(6, 3.6)], [g(6, 6.5), g(6, 9.9)],   # tak ada Mitya -> Yae ... (buang "off-field") ... -> Sucrose
+              [g(7, 0.0), g(7, 7.6)],                       # tak ada Odette -> Qiqi
+              [g(8, 3.8), g(8, 10.5)], [g(8, 11.5), g(8, 14.5)],  # (buang "kalau semua tak ada") team F2P ... murah tapi kuat
+              [g(9, 0.9), g(9, 7.2)],                       # screenshot, teammate mana tak ada, komen
+              [g(10, 0.5), g(10, 3.0)],                     # link download di bio
+              [g(11, 0.0), g(11, 5.9)]],                    # part 3 DPS atau support, follow!
+        fix={"Sarissa,": "Tsaritsa,", "Sarissa": "Tsaritsa", "Danika,": "Danica,", "Danika?": "Danica?", "Mitia,": "Mitya,",
+             "mitya,": "Mitya,", "Silver": "Silverdawn", "Dawn": "", "Epoical": "Epochal", "Tim": "team", "Nika": "Danica,",
+             "Media": "Mitya,", "Audet.": "Odette.", "Al": "Alyosha", "-Yosha.": "", "-Yosha": "", "-Yosha?": "",
+             "Yemiko.": "Yae Miko.", "-fill.": "-field.", "suku": "Sucrose", "ros": "", "Pake": "Pakai", "pake": "pakai",
+             "Tadi": "Takde", "odek,": "Odette,", "cici.": "Qiqi.", "Cici": "Qiqi", "Cici,": "Qiqi,", "di": "dia", "cryo": "Cryo",
+             "stela": "Stellar", "konda.": "Conduct.", "Sukrus.": "Sucrose.", "bayo.": "bio.", "HP,": "HP,"},
+        hook=("POV: DAH PULL TSARITSA...", "TAPI TAK ADA", "TEAM SULTAN DIA"),
+        hook_dur=3.0,
+        badge=("TSARITSA", "BUILD + TEAM"),
+        cta_sub="<b>Part 3</b>: Tsaritsa<br />DPS ke support?",
+        tags=[(g(8, 3.85), 1.8, "STELLAR SWIRL", "SUCROSE")],
+        bubbles=[],
+        stickers=[(g(10, 0.72), 1.8, "LINK|DI BIO", "c-gold", "")],
+        scenes=[
+            (g(1, 1.0), g(1, 9.6), "grid", dict(at0=True, top=200, hold=0.3, cols=[
+                ("img:tsaritsa", "Tsaritsa", None, None, []),
+                ("img:danica", "Danica", None, g(1, 3.32), [(g(1, 6.2), "img:alyosha", "Alyosha"), (g(1, 6.2), "img:diona", "Diona")]),
+                ("img:mitya", "Mitya", None, g(1, 4.58), [(g(1, 6.2), "img:yae", "Yae Miko"), (g(1, 6.2), "img:sucrose", "Sucrose")]),
+                ("img:odette", "Odette", None, None, [(g(1, 6.2), "img:qiqi", "Qiqi"), (g(1, 6.2), "img:sucrose", "Sucrose")])])),
+            (g(3, 0.0), g(3, 7.0), "build", dict(kicker="Build Tsaritsa", hold=0.6, cards=[
+                (g(3, 2.28), "jpg:w_silverdawn", "SILVERDAWN", "WEAPON SIGNATURE"),
+                (g(3, 3.72), "jpg:a_epochal", "EPOCHAL ADVENT", "ARTIFACT")],
+                pill=(g(3, 5.82), "Alternatif: Disenchantment in Deep Shadow"))),
+            (g(4, 1.0), g(4, 7.0), "icons", dict(kicker="Stellar Conduct", title="TEAM SULTAN", hold=1.0, items=[
+                (g(4, 3.64), "img:tsaritsa", "Tsaritsa", "main"), (g(4, 4.78), "img:danica", "Danica", "sustain"),
+                (g(4, 5.3), "img:mitya", "Mitya", "buffer"), (g(4, 6.06), "img:odette", "Odette", "cryo")],
+                pill=(g(4, 6.2), "Mitya: lagi kuat kalau ada constellation"))),
+            (g(5, 0.5), g(5, 9.0), "swap", dict(half=True, title="TAK ADA DANICA?", hold=0.5, out=("img:danica", "Danica", None),
+                subs=[(g(5, 2.58), "img:alyosha", "Alyosha", "regen HP + buff ATK"), (g(5, 8.12), "img:diona", "Diona", "")])),
+            (g(6, 1.2), g(6, 9.9), "swap", dict(half=True, title="TAK ADA MITYA?", hold=0.5, out=("img:mitya", "Mitya", None),
+                subs=[(g(6, 2.8), "img:yae", "Yae Miko", "DMG off-field"), (g(6, 8.62), "img:sucrose", "Sucrose", "")])),
+            (g(7, 0.0), g(7, 7.6), "swap", dict(half=True, title="TAK ADA ODETTE?", hold=0.5, out=("img:odette", "Odette", None),
+                subs=[(g(7, 2.36), "img:qiqi", "Qiqi", "apply Cryo + buff")])),
+            (g(8, 5.9), g(8, 14.5), "icons", dict(kicker="Stellar Swirl", title="TEAM F2P", hold=0.6, items=[
+                (g(8, 6.08), "img:tsaritsa", "Tsaritsa", "main"), (g(8, 7.42), "img:alyosha", "Alyosha", "sustain"),
+                (g(8, 8.52), "img:qiqi", "Qiqi", "cryo"), (g(8, 9.56), "img:sucrose", "Sucrose", "swirl")],
+                pill=(g(8, 11.84), "Sucrose: Viridescent, full EM, swirl Cryo"))),
+            (g(9, 0.9), g(9, 7.2), "grid", dict(kicker="Screenshot ni", hold=0.3, cols=[
+                ("img:tsaritsa", "Tsaritsa", None, None, []),
+                ("img:danica", "Danica", None, None, [(None, "img:alyosha", "Alyosha"), (None, "img:diona", "Diona")]),
+                ("img:mitya", "Mitya", None, None, [(None, "img:yae", "Yae Miko"), (None, "img:sucrose", "Sucrose")]),
+                ("img:odette", "Odette", None, None, [(None, "img:qiqi", "Qiqi"), (None, "img:sucrose", "Sucrose")])])),
+        ],
+        cta_card_at=g(11, 0.0),
+        tail=1.4,
+        memes=[(g(4, 1.74), "zoom", 0.9), (g(8, 13.36), "zoom", 1.0)],
+        vfx=[],
+        sfx=[(g(1, 3.32), "pop", 0.45), (g(1, 4.58), "pop", 0.45), (g(1, 6.2), "sparkle", 0.4),
+             (g(3, 2.28), "pop", 0.4), (g(3, 3.72), "pop", 0.4), (g(4, 1.74), "vine-boom-meme", 0.45),
+             (g(5, 2.58), "whoosh-short", 0.4), (g(5, 8.12), "whoosh-short", 0.4), (g(6, 2.8), "whoosh-short", 0.4),
+             (g(6, 8.62), "whoosh-short", 0.4), (g(7, 2.36), "whoosh-short", 0.4), (g(8, 3.85), "impact-bass-2", 0.4),
+             (g(8, 13.36), "impact-bass-1", 0.5), (g(9, 0.9), "sparkle", 0.35)],
+        # gameplay B-roll: (masa global mula, saat dalam gameplay.mp4)
+        broll=[(None, 9.0), (g(3, 0.0), 24.0), (g(4, 6.3), 69.0), (g(5, 0.5), 186.0), (g(6, 1.2), 104.0),
+               (g(7, 0.0), 236.0), (g(8, 3.8), "SWIRL"), (g(8, 5.9), 246.0), (g(9, 0.9), 252.0), (g(10, 0.5), 32.5),
+               (g(11, 0.0), 274.0)],
+        game=[(None, "cover", 0.5)],
+        music=("knuckle", 0, 0.06),
+        gold=["tsaritsa", "danica", "mitya", "odette", "alyosha", "diona", "yae", "miko", "qiqi", "sucrose", "sultan", "premium",
+              "silverdawn", "epochal", "advent", "murah", "kuat", "stellar", "conduct", "screenshot", "comment", "bio", "dps",
+              "support", "part", "3", "f2p", "cryo"],
     ),
 }
