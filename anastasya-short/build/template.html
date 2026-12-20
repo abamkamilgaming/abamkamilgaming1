@@ -20,23 +20,23 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
 
-      /* ---- layout: facecam top, gameplay bottom (seam at 1000px) ---- */
-      #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 10; }
+      /* ---- layout: facecam atas, gameplay bawah (seam 780px: gameplay lebih besar supaya Tsaritsa jadi fokus) ---- */
+      #facebox { position: absolute; left: 0; top: 0; width: 1080px; height: 780px; overflow: hidden; z-index: 10; }
       #facewrap { position: absolute; inset: 0; transform-origin: 50% 38%; }
-      #face { position: absolute; left: 0; top: -10px; width: 1080px; height: 1020px; object-fit: cover; }
-      #gamebox { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; overflow: hidden; z-index: 9;
+      #face { position: absolute; left: 0; top: -70px; width: 1080px; height: 1020px; object-fit: cover; }
+      #gamebox { position: absolute; left: 0; top: 780px; width: 1080px; height: 1140px; overflow: hidden; z-index: 9;
         background: radial-gradient(ellipse at 50% 50%, #1a2040 0%, #070910 75%); }
       #gamewrap { position: absolute; inset: 0; transform-origin: 50% 50%; }
-      #game { position: absolute; left: -277px; top: 0; width: 1634px; height: 920px; object-fit: fill; }
+      #game { position: absolute; left: -474px; top: 0; width: 2027px; height: 1140px; object-fit: fill; }
       #seam { position: absolute; left: 0; right: 0; top: 994px; height: 12px; z-index: 30;
         background: linear-gradient(90deg, rgba(255,122,26,0) 0%, #ff7a1a 18%, #ffb347 50%, #ff3d7f 82%, rgba(255,61,127,0) 100%);
-        box-shadow: 0 0 28px rgba(255,122,26,0.7), 0 0 60px rgba(255,61,127,0.35); height: 6px; top: 997px; }
+        box-shadow: 0 0 28px rgba(255,122,26,0.7), 0 0 60px rgba(255,61,127,0.35); height: 6px; top: 777px; }
       #vig { position: absolute; inset: 0; z-index: 31; pointer-events: none;
         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
       #flash { position: absolute; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
 
       /* ---- top badge ---- */
-      #badge { position: absolute; left: 0; right: 0; top: 1022px; z-index: 60; text-align: center; }
+      #badge { position: absolute; left: 0; right: 0; top: 802px; z-index: 60; text-align: center; }
       #badge-in { display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 999px;
         background: rgba(10,6,8,0.78); border: 2px solid rgba(255,140,50,0.7); box-shadow: 0 0 22px rgba(255,122,26,0.4); }
       #badge .pt { font-family: var(--font-cap); font-weight: 900; font-size: 30px; color: #fff; border-radius: 999px; padding: 4px 18px;
@@ -45,7 +45,7 @@
 
       /* ---- hook ---- */
       /* hook kecil: frame 0 mesti nampak video bergerak (muka + watak), bukan kad tajuk */
-      #hook { position: absolute; left: 40px; right: 40px; top: 1046px; height: 140px; z-index: 75; text-align: center; }
+      #hook { position: absolute; left: 40px; right: 40px; top: 826px; height: 140px; z-index: 75; text-align: center; }
       #hook-in { display: flex; flex-direction: column; align-items: center; gap: 6px; }
       .hk { display: block; font-family: var(--font-display); line-height: 0.98; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
       #hook::before { content: ""; position: absolute; left: 120px; right: 120px; top: -10px; bottom: 0; z-index: -1;
@@ -73,7 +73,7 @@
       .tg-l { font-family: var(--font-cap); font-weight: 800; font-size: 38px; color: #fff; }
 
       /* ---- explainer scenes (premium motion-graphic cards over the gameplay panel) ---- */
-      .scene { position: absolute; left: 0; top: 1003px; width: 1080px; height: 917px; z-index: 20; overflow: hidden; }
+      .scene { position: absolute; left: 0; top: 783px; width: 1080px; height: 1137px; z-index: 20; overflow: hidden; }
       .sc-bg { position: absolute; inset: 0;
         background:
           radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255,110,30,0.30), rgba(0,0,0,0) 70%),
@@ -151,7 +151,7 @@
       .bub-txt { font-family: var(--font-ui); font-weight: 800; font-size: 48px; line-height: 1.16; color: #111; margin-top: 6px; }
 
       /* ---- captions ---- */
-      #captions { position: absolute; left: 0; right: 0; top: 920px; height: 170px; z-index: 80; }
+      #captions { position: absolute; left: 0; right: 0; top: 668px; height: 170px; z-index: 80; }
       .cap { position: absolute; left: 0; right: 0; top: 0; height: 170px; }
       .cap-in { position: absolute; left: 80px; right: 140px; top: 16px; text-align: center; transform-origin: 50% 60%; }
       .w { font-family: var(--font-cap); font-weight: 900; font-size: 96px; line-height: 1.04; color: #fff;
@@ -170,10 +170,10 @@
       /* ---- vfx overlays ---- */
       .vfx { position: absolute; z-index: 88; }
       .vfx.full { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      .vfx.facefull { left: 0; top: 0; width: 1080px; height: 1000px; object-fit: cover; }
-      .vfx.gamefull { left: 0; top: 1000px; width: 1080px; height: 920px; object-fit: cover; }
-      .vfx.ff { left: 0; top: 1000px; width: 1080px; height: 920px; object-fit: cover; z-index: 40; }
-      .vfx.inset { left: 560px; top: 1110px; width: 480px; height: 270px; object-fit: cover; border-radius: 18px; border: 5px solid #fff;
+      .vfx.facefull { left: 0; top: 0; width: 1080px; height: 780px; object-fit: cover; }
+      .vfx.gamefull { left: 0; top: 780px; width: 1080px; height: 1140px; object-fit: cover; }
+      .vfx.ff { left: 0; top: 780px; width: 1080px; height: 1140px; object-fit: cover; z-index: 40; }
+      .vfx.inset { left: 560px; top: 890px; width: 480px; height: 270px; object-fit: cover; border-radius: 18px; border: 5px solid #fff;
         box-shadow: 0 0 30px rgba(255,80,60,0.6), 0 10px 0 rgba(0,0,0,0.5); transform: rotate(2deg); }
       .vfx.spin { left: 390px; top: 1300px; width: 300px; height: 300px; object-fit: contain; z-index: 41; }
 
@@ -250,8 +250,8 @@
 
       // gameplay framing: cover (focus 0..1) or fit
       T.game.forEach((g) => {
-        if (g.mode === "fit") tl.set("#game", { left: 0, top: 156, width: 1080, height: 608 }, g.t);
-        else tl.set("#game", { left: -554 * g.focus, top: 0, width: 1634, height: 920 }, g.t);
+        if (g.mode === "fit") tl.set("#game", { left: 0, top: 266, width: 1080, height: 608 }, g.t);
+        else tl.set("#game", { left: -947 * g.focus, top: 0, width: 2027, height: 1140 }, g.t);
       });
       tl.fromTo("#gamewrap", { scale: 1.0 }, { scale: 1.06, duration: T.dur, ease: "none" }, 0);
 

@@ -45,6 +45,9 @@ words = []
 for item in WJ["words"]:
     w, s, e = item[:3]
     w = (CFIX if len(item) > 4 else FIX).get(w, w)
+    if len(item) <= 4:                       # pembetulan ikut masa sumber (perkataan sama, maksud lain)
+        for k, v in S.get("fix_src", {}).items():
+            if abs(item[3] - k) < 0.06: w = v
     if not w: continue
     if w.startswith("+") and words:          # sambung tanpa sengkang (cth. power +ful)
         words[-1][0] += w[1:]; words[-1][2] = e; continue
@@ -78,10 +81,10 @@ for i, c in enumerate(caps):
 cap_html = "\n".join(P)
 
 # --- tags / bubbles / stickers ---------------------------------------------------
-# Everything sits in the gameplay panel (y >= 1000) so no text covers the face.
+# Semua grafik dalam panel gameplay (y >= 780) supaya tiada teks atas muka.
 # A small allocator stacks overlapping items vertically within ZONE.
-ZONE = (1088, 1600)
-PLACED = [(0.0, HOOK, 1040, 1170)]          # hook kecil (2 baris) di atas kepala watak
+ZONE = (868, 1600)
+PLACED = [(0.0, HOOK, 820, 950)]          # hook kecil (2 baris) di atas kepala watak
 def place(t0, t1, h, pref=None):
     lo, hi = ZONE
     cands = ([pref] if pref else []) + list(range(lo, hi - h + 1, 10))
@@ -101,7 +104,7 @@ if _b0 is not None and (_b0[0] is None or rt(_b0[0]) < HOOK + 0.05):
 
 # simpan ruang untuk inset VFX (cth. klip reference Iron Man) supaya sticker tak tindih
 for _src, _n, _cls, _d in S.get("vfx", []):
-    if _cls == "inset": PLACED.append((rt(_src), rt(_src) + _d, 1100, 1400))
+    if _cls == "inset": PLACED.append((rt(_src), rt(_src) + _d, 880, 1180))
 if OPEN_END:
     PLACED.append((HOOK + 0.05, OPEN_END, ZONE[0], ZONE[0] + 70 + max(1, -(-len(_b0[3]) // 27)) * 56 + 40))
 import re as _re

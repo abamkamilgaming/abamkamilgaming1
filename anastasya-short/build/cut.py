@@ -8,11 +8,15 @@ SRC, TX, CTA, CTX, MODEL, PART = sys.argv[1:7]
 SPEED, MAXGAP, KEEP, FPS = 1.1, 0.28, 0.12, 60
 sys.path.insert(0, os.path.join(ROOT, "build")); from parts import PARTS
 P = PARTS[PART]
+os.environ.setdefault("CTA_BG", os.path.join(ROOT, "assets", "img", "facecam_bg.jpg"))   # latar bilik untuk CTA
 FACE_CROP, GAME_CROP = "crop=720:668:180:0", "crop=1056:594:12:669"
 
 def tighten(words, segs, drops):
     keep = []
-    for a, b in segs:
+    for seg in segs:
+        a, b = seg[:2]
+        if len(seg) > 2 and seg[2] == "raw":           # simpan bulat-bulat (animasi tanpa potong jeda)
+            keep.append([a, b]); continue
         ws = [w for w in words if w[0] >= a - 0.05 and (w[0] + w[1]) / 2 <= b]
         if not ws: continue
         a = max(a, ws[0][0] - 0.06); b = min(b, ws[-1][1] + 0.12)
@@ -67,13 +71,21 @@ out = os.path.join(ROOT, "assets", PART); os.makedirs(out, exist_ok=True)
 def run(cmd): subprocess.run(cmd, check=True)
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
 
+def duck_expr(a, d):
+    """perlahankan suara dalam julat parts.duck (masa sumber) untuk potongan bermula di a"""
+    out = ""
+    for da, db, v in P.get("duck", []):
+        lo, hi = max(da, a) - a, min(db, a + d) - a
+        if hi > lo: out += f"volume=enable='between(t,{lo:.3f},{hi:.3f})':volume={v},"
+    return out
+
 def piecewise(src, pieces, vf, dst, crf, audio=None):
     """pieces=[(src_start, dur_in_source)] -> concat, speed 1.1"""
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]; fc = ""
     for i, (a, d) in enumerate(pieces):
         cmd += ["-ss", f"{a:.3f}", "-t", f"{d + 0.1:.3f}", "-i", src]
         fc += f"[{i}:v]{vf},fps={FPS},trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}];"
-        if audio: fc += (f"[{i}:a]atrim=duration={d:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,"
+        if audio: fc += (f"[{i}:a]atrim=duration={d:.3f},asetpts=PTS-STARTPTS,{duck_expr(a, d)}afade=t=in:d=0.01,"
                          f"afade=t=out:st={max(0, d - 0.012):.3f}:d=0.012[a{i}];")
     n = len(pieces)
     fc += "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,setpts=PTS/{SPEED}[vo]"
