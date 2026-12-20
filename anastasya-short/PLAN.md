@@ -29,3 +29,5 @@ npx --yes hyperframes@0.9.46 render --resolution portrait -f 60 -q delivery --vi
 - Aset (sfx, muzik, img, potongan) tiada dalam git; dari Google Drive.
 
 Status: final dirender (final/v1.mp4, 46.9s, 60fps). Menunggu review developer sebelum post.
+
+Video 2 (build + team): final dirender (final/v2.mp4, 44.9s, 60fps). Skrip VO: docs/Anastasya_Video2_VO_Script.pdf. Menunggu review developer sebelum post.
