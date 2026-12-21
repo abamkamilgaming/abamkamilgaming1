@@ -1,35 +1,36 @@
-# Genshin 7.3 "The World She Loves" — anime trailer (9:16)
+# Genshin 7.3 — "kalau Genshin jadi anime" (FMA OP1 shot-for-shot, 9:16)
 
-**STATUS: PREVIEW sahaja — belum render final.** Storyboard: `preview/storyboard-1.jpg`, `preview/storyboard-2.jpg`; audio: `preview/audio-mix-preview.mp3`.
+**STATUS: PREVIEW sahaja — belum render final.**
+Preview: `preview/fma-vs-genshin-1.jpg`, `preview/fma-vs-genshin-2.jpg` (frame FMA vs shot Genshin, setiap shot),
+`preview/snapshots-*.jpg` (frame sebenar HyperFrames dengan teks/grade).
 
-- Brief: Content Angle 1 — 7.3 Archon Quest (klimaks Snezhnaya, pengorbanan Cryo Archon, 7 Gnosis / kontrak terakhir Zhongli, kembar Traveler + Asmoday).
-- Creator Search Insight: "genshin impact animations" (+1,000%) → anime-inspired scenes + character showcase edit.
-- Reference: struktur anime opening (hook → cold open perlahan → title drop dengan kilat → kad watak → montaj makin laju → flash-cut klimaks → teaser → end card). Hanya struktur/gaya, tiada aset atau lagu reference dipakai.
-- Wajib brief: redeem code (`CODE` dalam `build/gen.py`, sekarang placeholder **GENSHIN73XYZ**), CTA download link, hashtag #GenshinImpact #TeyvatVSPhanes #TeamCryoArchon.
+## Konsep
+- Lagu: FMA OP1 penuh dari awal sampai habis (91.09 s), loudnorm −14 LUFS.
+- 70 shot, setiap satu dipadankan dengan shot FMA OP1 pada timecode yang sama
+  (komposisi, arah gerak, warna, tempo). Senarai penuh + deskripsi shot FMA: `build/edl.py`.
+- Kredit gaya opening (JP + EN, kiri bawah) bawa Content Angle brief:
+  Anastasya / 6 tahun foreshadowing / Zhongli kontrak terakhir / 7 Gnosis Fatui /
+  kembar Traveler / Furina / Asmoday / Tartaglia / VS Heavenly Principles / pengorbanan Cryo Archon.
+- Hook 0–2.85 s: "KALAU GENSHIN 7.3 JADI ANIME… versi opening Fullmetal Alchemist" (ikut search spike
+  "genshin impact animations" +1,000%).
+- Title drop 16.4–20.95 "原神 GENSHIN IMPACT · 7.3 THE WORLD SHE LOVES" di tempat logo FMA, kilat 21.05.
+- End card 87.1–91.09: download link kat bio, redeem code (placeholder **GENSHIN73XYZ** dalam
+  `build/gen.py`), #GenshinImpact #TeyvatVSPhanes #TeamCryoArchon, FOLLOW → FOLLOWING.
 
-## Timeline (60.6 s)
-| Masa | Bahagian | VO |
-|---|---|---|
-| 0.0–4.3 | HOOK "6 TAHUN DITUNGGU… CRYO ARCHON LAWAN LANGIT!" | "I will hereby strike down a god!" |
-| 4.3–10.2 | Cold open (bar sinematik) + sticker 6 TAHUN FORESHADOW | Edict Throne of Heaven |
-| 10.2–12.6 | Title drop THE WORLD SHE LOVES / 彼女が愛した世界 | — |
-| 12.6–25.5 | Bab 1 Pengorbanan Tsaritsa + kad ANASTASYA | "No wish to be a hero… Survive…" |
-| 25.5–34.0 | Bab 2 7 Gnosis · Kontrak Terakhir + kad VENTI, ZHONGLI | authority of freedom / contracts / love |
-| 34.0–48.5 | Bab 3 Lawan Heavenly Principles → montaj flash-cut + speed lines | "transcend this rule…", "God-slaying armament" |
-| 48.5–55.6 | Bab 4 Apa Lepas Snezhnaya? + kad ASMODAY, KEMBAR TRAVELER | "In the silence of one world…" |
-| 55.6–60.6 | End card: download, redeem code, hashtag, FOLLOW → FOLLOWING | — |
+## Grade / lighting
+- ffmpeg curves (lift shadow, rolloff highlight) + HyperFrames `deep-contrast` 0.5, trim highlight
+  per shot terang, warm temp untuk shot api/padang emas, vignette + bloom.
+- Slow-mo (rate < 1) guna minterpolate blend ke 60 fps.
+- Cutscene ada subtitle burned-in → crop buang 8% bawah.
 
-## Proses
-- Transcribe (faster-whisper small.en, word timestamps) trailer + cutscene compilation.
-- VO dipotong ikut perkataan; pause dalam ayat dipendekkan ke 0.18 s; tiada line/shot diulang.
-- Demucs: vokal diasingkan dari muzik → VO bersih atas music bed trailer (4 chunk, crossfade, cut ikut beat; title drop jatuh atas hit muzik). Ducking sidechain, loudnorm −14 LUFS.
-- Crop 9:16 per shot; cutscene dipotong 8% bawah untuk buang subtitle burned-in.
-- Grade: curves lift shadow + highlight rolloff (ffmpeg) + HyperFrames `deep-contrast` (contrast, vibrance, vignette, bloom), trim highlight untuk shot terang.
+## Nota
+- Panjang 91 s (lebih dari max STYLE.md 1:05) sebab lagu penuh diminta.
+- Lagu FMA berhak cipta: risiko mute/claim di TikTok / ditolak kempen.
 
 ## Rebuild
 ```
-python3 build/cut.py <src_dir>   # src_dir: trailer73.mp4, cutscenes.mkv, htdemucs/trailer_hq/{vocals,no_vocals}.wav
+python3 build/cut.py <src_dir>   # src_dir: fma_op1.mp4, trailer73.mp4, cutscenes.mkv
 python3 build/gen.py
 npx --yes hyperframes@0.9.46 check
-# FINAL (selepas approve): npx --yes hyperframes@0.9.46 render --resolution portrait -f 60 -q delivery --video-bitrate 10M -o final/genshin73-trailer.mp4
+# FINAL (selepas approve): npx --yes hyperframes@0.9.46 render --resolution portrait -f 60 -q delivery --video-bitrate 10M -o final/genshin73-fma.mp4
 ```

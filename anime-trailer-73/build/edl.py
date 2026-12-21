@@ -1,105 +1,100 @@
-"""Edit decision list — Genshin 7.3 "The World She Loves" anime-opening style trailer (9:16, ~60 s).
+"""EDL — Genshin 7.3 as the Fullmetal Alchemist: Brotherhood opening 1 (shot-for-shot, full song, 91.09 s).
 
-Sources (from the user's Google Drive, not in git):
-  T = "Version 7.3 'The World She Loves' Trailer" (1920x1080, 60 fps)
-  C = "Version 7.3 All Cutscenes Compilation" (2560x1440, 60 fps; burned subtitles at the bottom)
+Every shot mirrors the FMA OP shot at the same time code: same cut points (cut-detected from the
+reference), same composition / subject / colour family, same camera move. Audio = the OP song,
+start to end, from the reference file.
 
-Structure follows the reference (anime opening): cold hook -> slow cold open -> title drop on a hit ->
-character intro cards -> accelerating montage -> flash-cut climax -> tease -> end card.
+Sources (user's Google Drive, not in git):
+  T = 7.3 trailer (1920x1080)   C = 7.3 cutscene compilation (2560x1440, burned subtitles at bottom)
 """
 
-# ---- shots: (id, src, src_in, timeline_start, timeline_end, cx, full_height)
-#   cx = horizontal centre of the 9:16 crop (0..1 of source width)
-#   full_height = keep the full frame height (else crop the bottom 8% to drop burned subtitles)
+# (id, src, src_in, t0, t1, cx, full_height, rate, move, fma_shot)
+#   rate < 1 = slow motion; move = camera move copied from the FMA shot
 SHOTS = [
-    # HOOK — "I will hereby strike down a god!"
-    ("h1", "C", 1342.00, 0.00, 2.70, 0.50, 0),
-    ("h2", "C", 1345.05, 2.70, 3.45, 0.50, 0),
-    ("h3", "C", 1346.20, 3.45, 4.30, 0.50, 0),
-    # COLD OPEN — the edict from the Throne of Heaven
-    ("o1", "T", 8.60, 4.30, 7.00, 0.30, 1),
-    ("o2", "T", 16.00, 7.00, 10.20, 0.50, 1),
-    # TITLE DROP
-    ("t1", "T", 20.20, 10.20, 12.60, 0.50, 1),
-    # ACT 1 — the Tsaritsa's sacrifice
-    ("a1", "T", 69.10, 12.60, 14.60, 0.55, 1),
-    ("a2", "T", 71.30, 14.60, 16.30, 0.62, 1),
-    ("a3", "T", 107.20, 16.30, 18.70, 0.60, 1),
-    ("a4", "T", 76.00, 18.70, 21.20, 0.50, 1),
-    ("a5", "T", 163.40, 21.20, 23.80, 0.50, 1),
-    ("a6", "T", 168.80, 23.80, 25.50, 0.50, 1),
-    # ACT 2 — seven Gnosis / Zhongli's final contract
-    ("b1", "C", 1099.00, 25.50, 27.40, 0.45, 0),
-    ("b2", "C", 1102.20, 27.40, 28.40, 0.50, 0),
-    ("b3", "C", 1108.00, 28.40, 30.70, 0.36, 0),
-    ("b4", "C", 1111.10, 30.70, 31.60, 0.45, 0),
-    ("b5", "C", 1310.00, 31.60, 34.00, 0.50, 0),
-    # ACT 3 — against the Heavenly Principles
-    ("c1", "T", 124.40, 34.00, 35.00, 0.50, 1),
-    ("c2", "T", 128.30, 35.00, 36.30, 0.50, 1),
-    ("c3", "T", 132.30, 36.30, 38.20, 0.50, 1),
-    ("c4", "T", 140.00, 38.20, 40.10, 0.50, 1),
-    ("c5", "C", 1315.00, 40.10, 41.30, 0.45, 0),
-    ("c6", "C", 1317.00, 41.30, 42.60, 0.45, 0),
-    ("c7", "C", 1336.00, 42.60, 43.90, 0.50, 0),
-    ("c8", "T", 281.00, 43.90, 44.50, 0.50, 1),
-    # flash-cut montage
-    ("m1", "T", 262.00, 44.50, 44.95, 0.50, 1),
-    ("m2", "T", 271.00, 44.95, 45.40, 0.45, 1),
-    ("m3", "T", 277.00, 45.40, 45.80, 0.50, 1),
-    ("m4", "T", 276.20, 45.80, 46.25, 0.45, 1),
-    ("m5", "T", 279.50, 46.25, 46.75, 0.55, 1),
-    ("m6", "T", 285.00, 46.75, 47.25, 0.50, 1),
-    ("m7", "T", 278.00, 47.25, 47.85, 0.50, 1),
-    ("m8", "T", 286.00, 47.85, 48.50, 0.50, 1),
-    # ACT 4 — what lies beyond Snezhnaya
-    ("d1", "T", 200.30, 48.50, 50.00, 0.45, 1),
-    ("d2", "T", 203.00, 50.00, 51.60, 0.50, 1),
-    ("d3", "C", 1488.00, 51.60, 53.20, 0.55, 0),
-    ("d4", "T", 213.00, 53.20, 55.60, 0.50, 1),
-    # END CARD
-    ("e1", "T", 298.30, 55.60, 60.60, 0.50, 1),
+    ("s01", "-", 0, 0.00, 1.00, 0.5, 1, 1, "none", "black"),
+    ("s02", "C", 1155.6, 1.00, 2.90, 0.50, 0, 1, "pushslow", "curtain + emblem, symmetric"),
+    ("s03", "C", 584.0, 2.90, 5.00, 0.50, 0, 1, "pushslow", "Ed front-on in front of curtain, hair in wind"),
+    ("s04", "C", 1372.2, 5.00, 6.50, 0.60, 0, 1, "pushfast", "hands thrust at camera, sky"),
+    ("s05", "C", 765.8, 6.50, 7.97, 0.45, 0, 1, "drift", "mother in green field, wind"),
+    ("s06", "C", 1219.2, 7.97, 9.67, 0.40, 0, 1, "drift", "two kids looking out"),
+    ("s07", "C", 1342.2, 9.67, 12.70, 0.50, 0, 0.8, "pushslow", "extreme close-up eyes (Hohenheim)"),
+    ("s08", "C", 1482.0, 12.70, 13.47, 0.50, 0, 1, "pushfast", "red glow in darkness"),
+    ("s09", "C", 1045.2, 13.47, 16.50, 0.50, 0, 0.8, "drift", "silhouettes in raging fire"),
+    ("s10", "C", 1047.6, 16.50, 19.00, 0.55, 0, 0.6, "pushslow", "TITLE over fire"),
+    ("s11", "C", 1253.6, 19.00, 21.00, 0.55, 0, 0.8, "pushslow", "TITLE over night + explosion"),
+    ("s12", "C", 1260.4, 21.00, 21.80, 0.50, 0, 1, "none", "dark blue + vertical lightning"),
+    ("s13", "C", 843.8, 21.80, 27.93, 0.40, 0, 0.68, "pushslow", "Ed in golden wheat field, wind"),
+    ("s14", "C", 250.0, 27.93, 28.93, 0.50, 0, 1, "pushfast", "hands clap"),
+    ("s15", "C", 148.0, 28.93, 29.93, 0.50, 0, 1, "pushfast", "both hands thrust at camera"),
+    ("s16", "C", 1111.0, 29.93, 35.40, 0.42, 0, 0.5, "drift", "Hohenheim mid shot, wind, coat"),
+    ("s17", "C", 278.6, 35.40, 35.70, 0.50, 0, 1, "whip", "grass whip"),
+    ("s18", "C", 1448.2, 35.70, 37.33, 0.50, 0, 1, "drift", "kids together (sleeping pile)"),
+    ("s19", "C", 440.0, 37.33, 39.07, 0.50, 0, 1, "none", "green field with trees, sky"),
+    ("s20", "C", 1020.0, 39.07, 40.60, 0.50, 0, 1, "tiltup", "armour tilt up (Al)"),
+    ("s21", "C", 290.5, 40.60, 42.57, 0.62, 0, 1, "none", "tiny figure walking in a flower field, wide"),
+    ("s22", "C", 1562.0, 42.57, 43.17, 0.50, 0, 1, "pushfast", "running legs, sky"),
+    ("s23", "C", 1574.2, 43.17, 43.70, 0.45, 0, 1, "pushfast", "running"),
+    ("s24", "C", 1576.0, 43.70, 44.00, 0.45, 0, 1, "pushfast", "running"),
+    ("s25", "C", 1010.0, 44.00, 45.40, 0.45, 0, 1, "pushslow", "Hughes close, dark bg"),
+    ("s26", "C", 1016.0, 45.40, 46.30, 0.30, 0, 1, "drift", "Mustang from behind, dark"),
+    ("s27", "C", 1456.4, 46.30, 46.80, 0.60, 0, 1, "pushfast", "red flash"),
+    ("s28", "C", 1478.0, 46.80, 47.37, 0.50, 0, 1, "pushfast", "face in red"),
+    ("s29", "C", 1587.6, 47.37, 49.47, 0.40, 0, 1, "pushslow", "young Ed close, sad, warm"),
+    ("s30", "C", 1240.0, 49.47, 51.17, 0.45, 0, 1, "drift", "kid running, lightning"),
+    ("s31", "C", 779.6, 51.17, 52.83, 0.50, 0, 1, "pushslow", "young Al close"),
+    ("s32", "C", 1500.2, 52.83, 53.00, 0.45, 0, 1, "none", "Winry face pop"),
+    ("s33", "C", 1065.2, 53.00, 54.50, 0.44, 0, 1, "drift", "Winry standing in front of house"),
+    ("s34", "C", 1458.2, 54.50, 54.80, 0.55, 0, 1, "pushfast", "Lust, red"),
+    ("s35", "C", 1460.2, 54.80, 55.13, 0.50, 0, 1, "pushfast", "Lust, red"),
+    ("s36", "C", 1476.0, 55.13, 56.17, 0.55, 0, 1, "pushslow", "Lust face"),
+    ("s37", "C", 1234.2, 56.17, 56.47, 0.50, 0, 1, "pushfast", "flame snap"),
+    ("s38", "C", 1236.0, 56.47, 57.17, 0.50, 0, 1, "pushfast", "fire"),
+    ("s39", "C", 1398.0, 57.17, 57.97, 0.50, 0, 1, "drift", "dark fall"),
+    ("s40", "C", 1424.0, 57.97, 58.70, 0.48, 0, 1, "pushslow", "Armstrong, sky"),
+    ("s40b", "C", 642.0, 58.70, 59.70, 0.50, 0, 1, "none", "two side by side (salute)"),
+    ("s41", "C", 985.0, 59.70, 59.97, 0.50, 0, 1, "pushfast", "Greed grin"),
+    ("s42", "C", 1386.0, 59.97, 60.47, 0.45, 0, 1, "pushfast", "leap off building"),
+    ("s43", "C", 988.0, 60.47, 61.30, 0.50, 0, 1, "pushslow", "Greed masked"),
+    ("s44", "C", 206.0, 61.30, 62.03, 0.50, 0, 1, "none", "HQ building wide"),
+    ("s45", "C", 936.2, 62.03, 63.00, 0.50, 0, 1, "pushslow", "Bradley close, stern"),
+    ("s46", "C", 1036.0, 63.00, 63.80, 0.50, 0, 1, "pushfast", "long corridor"),
+    ("s47", "C", 1563.8, 63.80, 64.47, 0.45, 0, 1, "pushslow", "Ed close, determined"),
+    ("s48", "C", 1206.0, 64.47, 66.33, 0.50, 0, 1, "drift", "city wide, figures far"),
+    ("s49", "T", 93.2, 66.33, 67.17, 0.50, 1, 1, "pushfast", "fight"),
+    ("s50", "T", 95.3, 67.17, 67.67, 0.45, 1, 1, "pushfast", "fight"),
+    ("s51", "T", 97.3, 67.67, 68.47, 0.50, 1, 1, "pushfast", "fight"),
+    ("s52", "T", 98.4, 68.47, 68.97, 0.45, 1, 1, "pushfast", "fight"),
+    ("s53", "C", 1264.2, 68.97, 69.23, 0.55, 0, 1, "pushfast", "explosion"),
+    ("s54", "C", 1242.0, 69.23, 69.53, 0.50, 0, 1, "pushfast", "fire"),
+    ("s55", "T", 271.0, 69.53, 69.77, 0.50, 1, 1, "pushfast", "fire"),
+    ("s56", "C", 99.5, 69.77, 73.10, 0.45, 0, 0.8, "pushslow", "Scar sitting still, dark"),
+    ("s57", "C", 98.0, 73.10, 74.83, 0.50, 0, 1, "pushslow", "Scar close, hooded, dark"),
+    ("s58", "C", 700.0, 74.83, 76.67, 0.50, 0, 1, "drift", "figure in waterfall light"),
+    ("s59", "T", 222.0, 76.67, 79.97, 0.50, 1, 0.5, "none", "balcony railing, calm vista"),
+    ("s60", "C", 824.0, 79.97, 81.20, 0.50, 0, 1, "pan", "desert fight, orange"),
+    ("s61", "C", 826.0, 81.20, 82.37, 0.45, 0, 1, "pushfast", "desert fight, orange"),
+    ("s62", "C", 1242.6, 82.37, 82.87, 0.50, 0, 1, "pushfast", "orange hit"),
+    ("s63", "C", 1246.0, 82.87, 83.20, 0.50, 0, 1, "pushfast", "orange blur"),
+    ("s64", "C", 1504.0, 83.20, 85.03, 0.50, 0, 1, "pushslow", "Winry close in light"),
+    ("s65", "C", 1296.0, 85.03, 85.43, 0.45, 0, 1, "pushfast", "Ed close"),
+    ("s66", "C", 1304.2, 85.43, 86.03, 0.50, 0, 1, "spin", "swirl"),
+    ("s67", "C", 1346.2, 86.03, 86.67, 0.50, 0, 1, "spin", "spinning in vortex"),
+    ("s68", "C", 1188.0, 86.67, 87.10, 0.50, 0, 1, "none", "white"),
+    ("s69", "T", 298.4, 87.10, 91.09, 0.50, 1, 1, "pushslow", "final shot (road) -> key art + CTA"),
 ]
-TOTAL = 60.60
+TOTAL = 91.09
+SONG = ("ref", 0.0, TOTAL)   # FMA OP1 audio, whole song
 
-# ---- voice lines: (id, src, [(in, out), ...] spoken ranges joined with short gaps, timeline_start, who, en, bm)
-#   pauses inside a line are already cut: each range is a phrase, joined with GAP seconds of air.
-VO = [
-    ("v_hook", "Craw", [(1341.62, 1345.95)], 0.00, "ANASTASYA",
-     "I will hereby strike down a god!", "Aku akan tumbangkan tuhan!"),
-    ("v_o1", "T", [(2.24, 4.58)], 4.60, "THRONE OF HEAVEN",
-     "Greetings, Tsaritsa of Snezhnaya.", "Salam, Tsaritsa Snezhnaya."),
-    ("v_o2", "T", [(4.80, 7.78)], 7.06, "THRONE OF HEAVEN",
-     "I come to deliver an edict on behalf of the Throne of Heaven.", "Aku bawa titah daripada Takhta Syurga."),
-    ("v_a1", "T", [(63.05, 64.45), (64.79, 66.90)], 12.80, "ANASTASYA",
-     "I’ve no wish to be a hero, and I have no need to be mourned.", "Aku tak nak jadi hero. Tak perlu ditangisi."),
-    ("v_a2", "T", [(68.03, 70.24)], 16.55, "ANASTASYA",
-     "They need only remember one thing.", "Mereka cuma perlu ingat satu benda."),
-    ("v_a3", "T", [(70.68, 71.45), (72.47, 74.08)], 18.95, "ANASTASYA",
-     "Survive… by any means necessary.", "Teruskan hidup… walau dengan apa cara sekalipun."),
-    ("v_a4", "T", [(38.74, 41.90)], 21.65, "SNEZHNAYA",
-     "That sacrifice is the kind of love we cannot bear.", "Pengorbanan itu… cinta yang kami tak sanggup tanggung."),
-    ("v_b1", "C", [(1097.32, 1099.78)], 25.80, "VENTI",
-     "Barbatos brings you the authority of freedom.", "Barbatos beri kau kuasa kebebasan."),
-    ("v_b2", "C", [(1105.94, 1108.82)], 28.45, "ZHONGLI",
-     "Morax grants you the authority of contracts.", "Morax kurniakan kuasa kontrak."),
-    ("v_b3", "C", [(1310.16, 1311.92)], 31.70, "ANASTASYA",
-     "By the authority of love.", "Dengan kuasa cinta."),
-    ("v_c1", "T", [(275.92, 277.92)], 34.15, "HEAVENLY PRINCIPLES",
-     "Resistance was always expected.", "Penentangan memang dah dijangka."),
-    ("v_c2", "T", [(279.22, 281.16), (282.28, 284.30)], 36.40, "HEAVENLY PRINCIPLES",
-     "We must transcend this rule before the new world can dawn.", "Kita mesti lampaui hukum ini sebelum dunia baru terbit."),
-    ("v_c3", "C", [(1315.84, 1318.18), (1318.68, 1319.90)], 40.75, "ANASTASYA",
-     "Initiating authority transcendence. God-slaying armament.", "Mulakan transendensi kuasa. Senjata pembunuh tuhan."),
-    ("v_d1", "C", [(1503.52, 1505.36), (1505.98, 1507.84)], 48.90, "???",
-     "In the silence of one world, let us hear the quickening of another.", "Dalam sunyi satu dunia… dengarlah degup dunia yang lain."),
-]
-GAP = 0.18  # air between phrases of one line
-
-# ---- music bed: (src_in, timeline_start, timeline_end) from the trailer's instrumental stem
-BED = [
-    (13.12, 4.30, 25.50),    # src 19.02 hit lands on the title drop (10.20)
-    (221.00, 25.50, 48.50),  # build -> climax
-    (200.00, 48.50, 55.60),  # the Asmoday reveal cue
-    (296.60, 55.60, 60.60),  # finale hit + key-art tail
+# credits in anime-OP style (small, bottom-left) -> carry the brief beats
+CREDITS = [
+    (3.1, 4.9, "アナスタシア", "ANASTASYA — Cryo Archon"),
+    (22.4, 27.6, "6年の伏線", "6 tahun foreshadowing… klimaks Snezhnaya"),
+    (30.3, 35.2, "鍾離", "ZHONGLI — Kontrak Terakhir"),
+    (39.2, 42.4, "七つの神の心", "7 Gnosis · dikumpul Fatui Harbingers"),
+    (47.5, 49.3, "旅人の片割れ", "Kembar Traveler yang hilang"),
+    (53.1, 54.4, "フリーナ", "FURINA"),
+    (55.2, 56.1, "アスモデウス", "ASMODAY"),
+    (58.0, 58.68, "タルタリヤ", "TARTAGLIA"),
+    (62.1, 62.95, "天理", "VS Heavenly Principles"),
+    (69.9, 73.0, "氷神の犠牲", "Pengorbanan Cryo Archon untuk Snezhnaya"),
 ]
