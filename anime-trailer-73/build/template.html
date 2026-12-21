@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #07050a;
+        --orange: #ff6e1e;
+        --pink: #ff2d6f;
+        --gold: #ffd36b;
+        --ice: #9fe6ff;
+        --font: "Montserrat", sans-serif;
+        --jp: "Noto Sans JP", sans-serif;
+        --serif: "Playfair Display", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      .shotwrap { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* light shading so text reads; vignette + cinematic bars */
+      #shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; z-index: 60; pointer-events: none;
+        background: linear-gradient(180deg, rgba(7,5,10,0) 0%, rgba(7,5,10,0.55) 45%, rgba(7,5,10,0.82) 100%); }
+      #shade-t { position: absolute; left: 0; right: 0; top: 0; height: 360px; z-index: 60; pointer-events: none;
+        background: linear-gradient(0deg, rgba(7,5,10,0) 0%, rgba(7,5,10,0.5) 100%); }
+      .bar { position: absolute; left: 0; right: 0; height: 170px; background: #000; z-index: 61; }
+      #bar-t { top: 0; transform-origin: 50% 0; }
+      #bar-b { bottom: 0; transform-origin: 50% 100%; }
+      #glowline { position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 62; opacity: 0;
+        background: linear-gradient(90deg, rgba(255,110,30,0), var(--orange) 25%, var(--pink) 75%, rgba(255,45,111,0));
+        box-shadow: 0 0 24px var(--orange); }
+      #flash { position: absolute; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
+      #speed { position: absolute; left: -420px; top: -420px; width: 1920px; height: 2760px; z-index: 59; opacity: 0; pointer-events: none;
+        background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.0) 0deg 4deg, rgba(255,255,255,0.55) 4deg 4.6deg, rgba(255,255,255,0) 4.6deg 9deg);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 380px, #000 760px);
+        mask-image: radial-gradient(circle at 50% 50%, transparent 0 380px, #000 760px); }
+      #bolt { position: absolute; left: 520px; top: -40px; width: 14px; height: 2000px; z-index: 94; opacity: 0;
+        background: linear-gradient(180deg, #fff, #cdeeff 50%, #fff); box-shadow: 0 0 40px 12px rgba(159,230,255,0.9), 0 0 120px 40px rgba(80,140,255,0.6);
+        clip-path: polygon(40% 0, 100% 0, 55% 30%, 100% 31%, 30% 65%, 70% 66%, 0 100%, 35% 62%, 0 61%, 50% 28%, 0 27%); }
+
+      /* HOOK */
+      #hook { position: absolute; left: 0; right: 0; top: 1060px; height: 620px; z-index: 80; text-align: center; }
+      #hk-badge { display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 999px;
+        background: rgba(10,6,14,0.82); border: 3px solid var(--orange); box-shadow: 0 0 26px rgba(255,110,30,0.55); }
+      #hk-badge b { font-family: var(--font); font-weight: 900; font-size: 30px; color: #fff; padding: 4px 16px; border-radius: 999px;
+        background: linear-gradient(90deg, var(--orange), var(--pink)); }
+      #hk-badge span { font-family: var(--font); font-weight: 800; font-size: 30px; color: #fff; letter-spacing: 0.06em; }
+      #hk1 { font-family: var(--font); font-weight: 900; font-size: 70px; color: #fff; margin-top: 26px; letter-spacing: 0.01em;
+        text-shadow: 0 0 3px #000, 0 3px 0 #000, 0 0 26px rgba(0,0,0,0.95); -webkit-text-stroke: 2px rgba(0,0,0,0.6); paint-order: stroke fill; }
+      #hk2 { font-family: var(--font); font-weight: 900; font-size: 150px; line-height: 0.95; letter-spacing: -0.02em; margin-top: 6px;
+        background: linear-gradient(180deg, #fff6d0 0%, var(--gold) 38%, var(--orange) 100%); -webkit-background-clip: text; background-clip: text;
+        color: transparent; filter: drop-shadow(0 0 26px rgba(255,140,40,0.75)) drop-shadow(0 8px 0 rgba(0,0,0,0.85)); }
+      #hk3 { display: inline-block; font-family: var(--font); font-weight: 900; font-size: 66px; color: #fff; margin-top: 30px;
+        padding: 10px 40px; border-radius: 999px; background: var(--pink); box-shadow: 0 0 40px rgba(255,45,111,0.85); }
+      #hk-jp { font-family: var(--jp); font-weight: 900; font-size: 40px; color: rgba(255,255,255,0.85); letter-spacing: 0.4em; margin-top: 22px;
+        text-shadow: 0 0 18px rgba(159,230,255,0.9); }
+
+      /* TITLE DROP */
+      #title { position: absolute; inset: 0; z-index: 82; }
+      #ti-wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, rgba(7,5,10,0.15), rgba(7,5,10,0.75) 75%); }
+      #ti-jp { position: absolute; right: 92px; top: 330px; writing-mode: vertical-rl; font-family: var(--jp); font-weight: 900; font-size: 96px;
+        letter-spacing: 0.18em; color: #fff; text-shadow: 0 0 30px rgba(159,230,255,0.95), 0 0 80px rgba(80,140,255,0.7); }
+      #ti-main { position: absolute; left: 70px; right: 70px; top: 1120px; text-align: left; }
+      #ti-k { font-family: var(--font); font-weight: 800; font-size: 34px; letter-spacing: 0.32em; color: var(--ice); }
+      .ti-w { display: block; font-family: var(--font); font-weight: 900; font-size: 150px; line-height: 0.92; letter-spacing: -0.03em; color: #fff;
+        text-shadow: 0 0 34px rgba(159,230,255,0.75), 0 10px 0 rgba(0,0,0,0.6); }
+      #ti-w2 { background: linear-gradient(90deg, #fff 0%, var(--ice) 45%, #6fa8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 28px rgba(120,180,255,0.8)); text-shadow: none; }
+      #ti-rule { width: 760px; height: 6px; margin-top: 26px; background: linear-gradient(90deg, var(--orange), var(--pink), rgba(255,45,111,0)); transform-origin: 0 50%;
+        box-shadow: 0 0 18px var(--orange); }
+      #ti-sub { font-family: var(--font); font-weight: 800; font-size: 36px; color: #fff; margin-top: 20px; letter-spacing: 0.12em; }
+
+      /* act badges */
+      .act { position: absolute; left: 0; right: 0; top: 214px; height: 90px; z-index: 78; }
+      .act-in { position: absolute; left: 60px; display: inline-flex; align-items: center; gap: 14px; padding: 10px 28px 10px 10px; border-radius: 999px;
+        background: rgba(10,6,14,0.84); border: 3px solid var(--orange); box-shadow: 0 0 24px rgba(255,110,30,0.55), inset 0 0 18px rgba(255,110,30,0.2); }
+      .act-n { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+        font-family: var(--font); font-weight: 900; font-size: 32px; color: #fff; background: radial-gradient(circle at 35% 30%, #ffb347, var(--orange)); box-shadow: 0 0 16px var(--orange); }
+      .act-k { font-family: var(--font); font-weight: 900; font-size: 30px; color: #ffb347; letter-spacing: 0.06em; }
+      .act-dot { font-family: var(--font); font-weight: 900; font-size: 30px; color: rgba(255,255,255,0.8); }
+      .act-l { font-family: var(--font); font-weight: 800; font-size: 32px; color: #fff; }
+
+      /* character intro cards */
+      .chr { position: absolute; left: 0; right: 0; top: 1040px; height: 330px; z-index: 79; }
+      .chr-slash { position: absolute; left: -60px; top: 40px; width: 960px; height: 240px; transform: skewX(-14deg); transform-origin: 0 50%;
+        background: linear-gradient(90deg, rgba(10,6,14,0.92) 0%, rgba(10,6,14,0.78) 70%, rgba(10,6,14,0) 100%);
+        border-left: 14px solid var(--tone); box-shadow: -8px 0 40px var(--tone); }
+      .chr-txt { position: absolute; left: 80px; top: 48px; }
+      .chr-jp { font-family: var(--jp); font-weight: 900; font-size: 40px; color: var(--tone); letter-spacing: 0.3em; text-shadow: 0 0 16px var(--tone); }
+      .chr-name { font-family: var(--font); font-weight: 900; font-size: 112px; line-height: 1; color: #fff; letter-spacing: -0.01em; margin-top: 2px;
+        text-shadow: 0 0 26px rgba(255,255,255,0.35), 0 6px 0 rgba(0,0,0,0.7); white-space: nowrap; }
+      .chr-role { font-family: var(--font); font-weight: 800; font-size: 32px; color: #fff; letter-spacing: 0.12em; margin-top: 8px; opacity: 0.92; }
+      .chr.ice { --tone: #8fdcff; } .chr.anemo { --tone: #5ff0c8; } .chr.geo { --tone: #ffc24a; } .chr.red { --tone: #ff3b4e; } .chr.gold { --tone: #ffe08a; }
+      #ch-lum .chr-name { font-size: 80px; }
+      #ch-asm .chr-role, #ch-lum .chr-role { font-size: 30px; letter-spacing: 0.06em; }
+
+      /* subtitles */
+      .sub { position: absolute; left: 0; right: 0; top: 1410px; height: 260px; z-index: 81; text-align: center; }
+      .sub-in { position: absolute; left: 70px; right: 70px; top: 0; }
+      .sub-who { display: inline-block; font-family: var(--font); font-weight: 900; font-size: 28px; letter-spacing: 0.28em; color: #ffb347;
+        padding: 4px 16px; border-radius: 6px; background: rgba(10,6,14,0.7); }
+      .sub-en { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 54px; line-height: 1.12; color: #fff; margin-top: 12px;
+        text-shadow: 0 2px 4px #000, 0 0 22px rgba(0,0,0,0.9); }
+      .sub-bm { font-family: var(--font); font-weight: 700; font-size: 34px; line-height: 1.2; color: rgba(255,236,200,0.95); margin-top: 10px;
+        text-shadow: 0 2px 4px #000, 0 0 14px rgba(0,0,0,0.9); }
+
+      /* stickers */
+      .stk { position: absolute; left: 0; right: 0; top: 380px; height: 360px; z-index: 83; }
+      .stk-in { position: absolute; right: 50px; top: 0; text-align: center; transform-origin: 50% 50%; }
+      .stk-top { display: block; font-family: var(--font); font-weight: 900; font-size: 64px; color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill;
+        text-shadow: 0 6px 0 #000; }
+      .stk-big { display: block; font-family: var(--font); font-weight: 900; font-size: 104px; line-height: 0.95; -webkit-text-stroke: 6px #000; paint-order: stroke fill;
+        text-shadow: 0 9px 0 #000, 0 0 40px rgba(255,110,30,0.7); }
+      .gold { color: var(--gold); } .red { color: #ff3b4e; }
+
+      /* END CARD */
+      #endcard { position: absolute; left: 0; right: 0; top: 1000px; height: 760px; z-index: 84; text-align: center; }
+      #ec-k { display: inline-block; font-family: var(--font); font-weight: 900; font-size: 34px; letter-spacing: 0.3em; color: var(--ice); padding: 8px 22px; border-radius: 10px; background: rgba(10,6,14,0.8); }
+      #ec-dl { display: inline-flex; align-items: center; gap: 18px; margin-top: 18px; padding: 20px 46px; border-radius: 999px; background: var(--pink);
+        box-shadow: 0 0 44px rgba(255,45,111,0.9); font-family: var(--font); font-weight: 900; font-size: 54px; color: #fff; }
+      #ec-code { display: inline-flex; align-items: center; gap: 18px; margin-top: 24px; padding: 14px 30px; border-radius: 18px;
+        background: rgba(10,6,14,0.86); border: 3px dashed var(--gold); box-shadow: 0 0 24px rgba(255,211,107,0.4); }
+      #ec-code .lb { font-family: var(--font); font-weight: 800; font-size: 28px; color: #ffb347; letter-spacing: 0.1em; }
+      #ec-code .cd { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 50px; color: #fff; letter-spacing: 0.08em; }
+      #ec-tags { font-family: var(--font); font-weight: 800; font-size: 30px; color: rgba(255,255,255,0.9); margin-top: 22px; letter-spacing: 0.02em; }
+      #ec-follow { position: absolute; left: 90px; right: 90px; top: 450px; height: 170px; border-radius: 30px; background: rgba(10,6,14,0.92);
+        border: 3px solid var(--orange); box-shadow: 0 0 34px rgba(255,110,30,0.55); display: flex; align-items: center; gap: 24px; padding: 0 30px; text-align: left; }
+      #ec-av { width: 110px; height: 110px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 35% 30%, #ffb347, var(--orange) 55%, var(--pink)); font-family: var(--font); font-weight: 900; font-size: 44px; color: #fff;
+        box-shadow: 0 0 20px var(--orange); }
+      #ec-name { font-family: var(--font); font-weight: 900; font-size: 38px; white-space: nowrap; color: #fff; }
+      #ec-tag { font-family: var(--font); font-weight: 700; font-size: 26px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+      #ec-btn { position: relative; margin-left: auto; width: 260px; height: 84px; flex: none; }
+      .btn { position: absolute; inset: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+        font-family: var(--font); font-weight: 900; font-size: 30px; color: #fff; white-space: nowrap; }
+      #btn-f { background: #fe2c55; box-shadow: 0 0 26px rgba(254,44,85,0.85); }
+      #btn-d { background: #3a3340; opacity: 0; }
+      #hand { position: absolute; right: 70px; top: 600px; font-size: 96px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+{{SHOTS}}
+      <div id="speed"></div>
+      <div id="shade-t"></div>
+      <div id="shade-b"></div>
+      <div id="bar-t" class="bar"></div>
+      <div id="bar-b" class="bar"></div>
+
+      <div id="hook" class="clip" data-start="0" data-duration="4.25" data-track-index="4">
+        <div id="hook-in">
+          <div id="hk-badge"><b>7.3</b><span>GENSHIN ANIMATION</span></div>
+          <div id="hk1">6 TAHUN DITUNGGU…</div>
+          <div id="hk2">CRYO ARCHON</div>
+          <div id="hk3">LAWAN LANGIT!</div>
+          <div id="hk-jp">氷の神、天に叛く</div>
+        </div>
+      </div>
+
+      <div id="title" class="clip" data-start="10.2" data-duration="2.4" data-track-index="4">
+        <div id="ti-wash" style="opacity:0"></div>
+        <div id="ti-jp">彼女が愛した世界</div>
+        <div id="ti-main">
+          <div id="ti-k">GENSHIN IMPACT · VERSI 7.3</div>
+          <span class="ti-w" id="ti-w1">THE WORLD</span>
+          <span class="ti-w" id="ti-w2">SHE LOVES</span>
+          <div id="ti-rule"></div>
+          <div id="ti-sub">#TEYVATVSPHANES</div>
+        </div>
+      </div>
+
+{{ACTS}}
+{{CHARS}}
+{{SUBS}}
+{{STICKERS}}
+
+      <div id="endcard" class="clip" data-start="55.6" data-duration="5" data-track-index="9">
+        <div id="ec-k">ARCHON QUEST 7.3 · DAH KELUAR</div>
+        <div id="ec-dl">⬇ DOWNLOAD · LINK KAT BIO</div>
+        <div><div id="ec-code"><span class="lb">REDEEM CODE</span><span class="cd">{{CODE}}</span></div></div>
+        <div id="ec-tags">#GenshinImpact #TeyvatVSPhanes #TeamCryoArchon</div>
+        <div id="ec-follow">
+          <div id="ec-av">AK</div>
+          <div><div id="ec-name">AbamKamil Gaming</div><div id="ec-tag">for more Genshin Impact edits</div></div>
+          <div id="ec-btn"><div id="btn-f" class="btn">+ FOLLOW</div><div id="btn-d" class="btn">✓ FOLLOWING</div></div>
+        </div>
+        <div id="hand">👆</div>
+      </div>
+
+      <div id="glowline"></div>
+      <div id="bolt"></div>
+      <div id="flash"></div>
+
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="{{TOTAL}}" data-volume="1" data-track-index="11"></audio>
+{{SFX}}
+    </div>
+    <script>
+      const T = {{TIMELINE_JSON}};
+      const tl = gsap.timeline({ paused: true });
+      const FAST = new Set(["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "h2", "h3"]);
+
+      // --- shot motion: slow push everywhere, slam-in on the hook / montage, drift on the title
+      T.shots.forEach(([id, s, e]) => {
+        const el = "#w-" + id, d = e - s;
+        if (id === "h1") {
+          tl.fromTo(el, { scale: 1.18 }, { scale: 1.04, duration: 0.5, ease: "power3.out" }, 0);
+          tl.to(el, { scale: 1.12, duration: d - 0.5, ease: "none" }, 0.5);
+        } else if (FAST.has(id)) {
+          tl.fromTo(el, { scale: 1.22, rotation: 0 }, { scale: 1.04, duration: 0.22, ease: "power4.out" }, s);
+          [14, -12, 8, -5, 0].forEach((x, i) => tl.to(el, { x: x, duration: 0.03, ease: "none" }, s + i * 0.03));
+          tl.to(el, { scale: 1.0, duration: Math.max(0.05, d - 0.22), ease: "none" }, s + 0.22);
+        } else if (id === "t1") {
+          tl.fromTo(el, { scale: 1.12 }, { scale: 1.0, duration: d, ease: "power2.out" }, s);
+        } else if (id === "e1") {
+          tl.fromTo(el, { scale: 1.0, y: 0 }, { scale: 1.08, y: -40, duration: d, ease: "none" }, s);
+        } else {
+          const up = ["o1", "a3", "c3", "d4", "b3"].includes(id);
+          tl.fromTo(el, { scale: up ? 1.0 : 1.08 }, { scale: up ? 1.08 : 1.0, duration: d, ease: "none" }, s);
+        }
+      });
+
+      // --- flashes
+      T.flash.forEach(([t, a]) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: a, duration: 0.03, ease: "none" }, Math.max(0, t - 0.03));
+        tl.to("#flash", { opacity: 0, duration: a > 0.7 ? 0.32 : 0.16, ease: "power2.out" }, t);
+      });
+
+      // --- lightning bolt on the title drop (anime OP beat)
+      tl.fromTo("#bolt", { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.06, ease: "none" }, 10.08);
+      tl.to("#bolt", { opacity: 0, duration: 0.18, ease: "power2.in" }, 10.26);
+
+      // --- cinematic bars: in for the cold open, out on the title
+      tl.set(".bar", { scaleY: 0 }, 0);
+      tl.to(".bar", { scaleY: 1, duration: 0.5, ease: "power3.out" }, 4.3);
+      tl.to(".bar", { scaleY: 0, duration: 0.25, ease: "power3.in" }, 9.95);
+      tl.set("#glowline", { opacity: 0 }, 0);
+
+      // --- speed lines through the flash-cut montage
+      tl.set("#speed", { opacity: 0, rotation: 0 }, 0);
+      tl.to("#speed", { opacity: 0.55, duration: 0.1 }, 44.5);
+      [44.5, 44.95, 45.4, 45.8, 46.25, 46.75, 47.25, 47.85].forEach((t, i) => tl.set("#speed", { rotation: i % 2 ? 2.2 : -1.6, scale: 1 + (i % 3) * 0.04 }, t));
+      tl.to("#speed", { opacity: 0, duration: 0.2 }, 48.3);
+
+      // --- hook (frame 0 already shows the text: it is the thumbnail)
+      tl.fromTo("#hk2", { scale: 1.06 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
+      tl.fromTo("#hk1", { y: -16, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#hk3", { scale: 1 }, { scale: 1.12, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 0.6);
+      tl.fromTo("#hk-jp", { scale: 1.15 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#hk2", { scale: 1.06, duration: 3.4, ease: "none" }, 0.35);
+      [2.7, 3.45].forEach((t) => {
+        tl.to("#hook-in", { x: 10, duration: 0.03 }, t);
+        tl.to("#hook-in", { x: -8, duration: 0.03 }, t + 0.03);
+        tl.to("#hook-in", { x: 0, duration: 0.03 }, t + 0.06);
+      });
+      tl.to("#hook-in", { opacity: 0, y: -30, duration: 0.14, ease: "power2.in" }, 4.1);
+
+      // --- title drop
+      tl.fromTo("#ti-wash", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 10.2);
+      tl.fromTo("#ti-w1", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 10.22);
+      tl.fromTo("#ti-w2", { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 10.32);
+      tl.fromTo("#ti-k", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 10.3);
+      tl.fromTo("#ti-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 10.45);
+      tl.fromTo("#ti-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 10.65);
+      tl.fromTo("#ti-jp", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 10.25);
+      tl.to("#ti-main", { scale: 1.04, duration: 1.8, ease: "none", transformOrigin: "0% 50%" }, 10.55);
+      tl.to(["#ti-main", "#ti-jp", "#ti-wash"], { opacity: 0, duration: 0.14, ease: "power2.in" }, 12.44);
+
+      // --- act badges
+      document.querySelectorAll(".act").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration), inner = el.querySelector(".act-in");
+        tl.fromTo(inner, { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, s + 0.05);
+        tl.fromTo(inner.querySelector(".act-n"), { scale: 0.3 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, s + 0.15);
+        tl.to(inner, { opacity: 0, x: -30, duration: 0.15, ease: "power2.in" }, s + d - 0.17);
+      });
+
+      // --- character cards
+      document.querySelectorAll(".chr").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+        tl.fromTo(el.querySelector(".chr-slash"), { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power4.out" }, s);
+        tl.fromTo(el.querySelector(".chr-name"), { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, s + 0.08);
+        tl.fromTo(el.querySelector(".chr-jp"), { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, s + 0.12);
+        tl.fromTo(el.querySelector(".chr-role"), { y: 14, opacity: 0 }, { y: 0, opacity: 0.92, duration: 0.25 }, s + 0.25);
+        tl.to(el.querySelector(".chr-txt"), { x: 18, duration: d - 0.4, ease: "none" }, s + 0.38);
+        tl.to(el, { opacity: 0, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+
+      // --- subtitles
+      document.querySelectorAll(".sub").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration), inner = el.querySelector(".sub-in");
+        tl.fromTo(inner, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "power2.out" }, s);
+        tl.to(inner, { opacity: 0, duration: 0.12 }, s + d - 0.13);
+      });
+
+      // --- stickers
+      document.querySelectorAll(".stk").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration), r = parseFloat(el.dataset.rot), inner = el.querySelector(".stk-in");
+        tl.fromTo(inner, { scale: 2.2, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.2, ease: "back.out(1.8)" }, s);
+        tl.to(inner, { scale: 1.06, duration: Math.max(0.1, d - 0.35), ease: "none" }, s + 0.2);
+        tl.to(inner, { opacity: 0, scale: 1.15, duration: 0.12, ease: "power2.in" }, s + d - 0.13);
+      });
+
+      // --- end card + follow (last 2.8 s per STYLE)
+      tl.fromTo("#ec-k", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 55.65);
+      tl.fromTo("#ec-dl", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, 56.2);
+      tl.fromTo("#ec-dl", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 56.5);
+      tl.fromTo("#ec-code", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 56.8);
+      tl.fromTo("#ec-tags", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 57.2);
+      tl.fromTo("#ec-follow", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 57.4);
+      tl.fromTo("#hand", { opacity: 0, x: 40, y: 60 }, { opacity: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 58.0);
+      tl.to("#hand", { y: -24, duration: 0.18, ease: "power2.in" }, 58.4);
+      tl.to("#hand", { y: 0, duration: 0.18, ease: "power2.out" }, 58.58);
+      tl.to("#btn-f", { opacity: 0, duration: 0.08 }, 58.6);
+      tl.to("#btn-d", { opacity: 1, duration: 0.08 }, 58.6);
+      tl.fromTo("#ec-btn", { scale: 0.85 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 58.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
