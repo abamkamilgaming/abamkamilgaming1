@@ -1,4 +1,4 @@
-# Genshin 7.3 — "kalau Genshin jadi anime" (FMA OP1 shot-for-shot, 9:16)
+# Genshin 7.3 — "kalau Genshin jadi anime" (FMA OP1 shot-for-shot, landscape 16:9 1920x1080)
 
 **STATUS: PREVIEW sahaja — belum render final.**
 Preview: `preview/fma-vs-genshin-1.jpg`, `preview/fma-vs-genshin-2.jpg` (frame FMA vs shot Genshin, setiap shot),
@@ -8,10 +8,14 @@ Preview: `preview/fma-vs-genshin-1.jpg`, `preview/fma-vs-genshin-2.jpg` (frame F
 - Lagu: FMA OP1 penuh dari awal sampai habis (91.09 s), loudnorm −14 LUFS.
 - 70 shot, setiap satu dipadankan dengan shot FMA OP1 pada timecode yang sama
   (komposisi, arah gerak, warna, tempo). Senarai penuh + deskripsi shot FMA: `build/edl.py`.
-- Kredit gaya opening (JP + EN, kiri bawah) bawa Content Angle brief:
-  Anastasya / 6 tahun foreshadowing / Zhongli kontrak terakhir / 7 Gnosis Fatui /
-  kembar Traveler / Furina / Asmoday / Tartaglia / VS Heavenly Principles / pengorbanan Cryo Archon.
-- Hook 0–2.85 s: "KALAU GENSHIN 7.3 JADI ANIME… versi opening Fullmetal Alchemist" (ikut search spike
+- Overlay OP versi broadcast (`build/opcredits.py`), masa/posisi/tipografi diukur dari rakaman OP episod:
+  - lirik Jepun on-screen sebijik (26 baris);
+  - 14 blok staff credit: layout + masa + role kanji sama, tapi nama = beat brief (Anastasya, 6 tahun
+    foreshadowing, Zhongli / Final Contract, 7 Gnosis / Fatui Harbingers, Traveler & Paimon, Lost Twin & Asmoday,
+    Tartaglia, Heavenly Principles / #TeyvatVSPhanes, pengorbanan Cryo Archon, cerita tak habis di Snezhnaya).
+    Nama staff/syarikat FMA tak diletak atas footage Genshin (misattribution); blok lagu tema (「again」YUI) kekal sebijik.
+- Semua teks lain dalam English (hook, end card).
+- Hook 0–2.85 s: "WHAT IF GENSHIN 7.3 WAS AN ANIME… in the Fullmetal Alchemist opening style" (ikut search spike
   "genshin impact animations" +1,000%).
 - Title drop 16.4–20.95 "原神 GENSHIN IMPACT · 7.3 THE WORLD SHE LOVES" di tempat logo FMA, kilat 21.05.
 - End card 87.1–91.09: download link kat bio, redeem code (placeholder **GENSHIN73XYZ** dalam
@@ -21,7 +25,9 @@ Preview: `preview/fma-vs-genshin-1.jpg`, `preview/fma-vs-genshin-2.jpg` (frame F
 - ffmpeg curves (lift shadow, rolloff highlight) + HyperFrames `deep-contrast` 0.5, trim highlight
   per shot terang, warm temp untuk shot api/padang emas, vignette + bloom.
 - Slow-mo (rate < 1) guna minterpolate blend ke 60 fps.
-- Cutscene ada subtitle burned-in → crop buang 8% bawah.
+- Cutscene: crop buang subtitle burned-in (8% bawah) + tag uploader kat bucu kanan atas.
+- Shot gurun/bumbung FMA (oren) → tone sepia-oren dalam `cut.py` (TONE).
+- Avatar kad follow: `assets/brand/avatar.jpg` (tak masuk git).
 
 ## Nota
 - Panjang 91 s (lebih dari max STYLE.md 1:05) sebab lagu penuh diminta.
