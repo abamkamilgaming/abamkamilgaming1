@@ -1,6 +1,6 @@
 # Genshin 7.3 — "kalau Genshin jadi anime" (FMA OP1 shot-for-shot, landscape 16:9 1920x1080)
 
-**STATUS: PREVIEW sahaja — belum render final.**
+**STATUS: FINAL dirender 2026-12-21** — `final/genshin73-fma-opening.mp4` (1920x1080, 60fps, H.264 High, 8 Mbps, AAC, 91.1s). Command: `npx --yes hyperframes@0.9.46 render -f 60 -q delivery --video-bitrate 8M --format mp4 -o final/genshin73-fma-opening.mp4 .` (~90 min). Redeem code masih placeholder `GENSHIN73XYZ`.
 Preview: `preview/fma-vs-genshin-1.jpg`, `preview/fma-vs-genshin-2.jpg` (frame FMA vs shot Genshin, setiap shot),
 `preview/snapshots-*.jpg` (frame sebenar HyperFrames dengan teks/grade).
 
