@@ -321,20 +321,34 @@ HLS, P = [], []
 # hl=[(src, durasi, x, y, jejari, label[, zoom])]: jejari 0 = full screen sahaja (tiada bulatan / blink)
 for i, e in enumerate(S.get("hl", [])):
     src, d, sx, sy, r, lab = e[:6]; zm = e[6] if len(e) > 6 else 1.0
+    bx = e[7] if len(e) > 7 else None                          # (separuh lebar, separuh tinggi) = petak, bukan bulatan
     t = rt(src); FS = 1920 / 1080 * zm; W, H = 1920 * FS, 1080 * FS
+    nxt = [rt(a) for a, *_ in S.get("broll", []) if a is not None and rt(a) > t + 0.02]
+    if nxt and t + d > min(nxt): d = round(min(nxt) - t, 3)   # highlight habis sebelum footage bertukar
+    if r > 0 and d < 1.2: print(f"AMARAN: highlight {i} cuma {d:.2f}s (blink 3 kali perlukan 1.2s)")
     left = min(0.0, max(1080 - W, 540 - sx * FS)); top = min(0.0, max(1920 - H, 960 - sy * FS))
     sc = 1 + 0.06 * t / DUR                                   # #gamewrap zoom perlahan (origin tengah)
     cx = 540 + (left + sx * FS - 540) * sc; cy = 960 + (top + sy * FS - 960) * sc; rr = r * FS * sc
     HLS.append({"t": t, "d": d, "box": {"left": round(left, 1), "top": round(top, 1), "width": round(W, 1), "height": round(H, 1)},
                 "rest": game_at(t + d), "ring": r > 0})
+    if bx:
+        bw, bh = bx[0] * FS * sc, bx[1] * FS * sc; rr = bh
+        shape = f'<div class="hl-ring hl-box" style="left:{cx - bw:.0f}px;top:{cy - bh:.0f}px;width:{2 * bw:.0f}px;height:{2 * bh:.0f}px"></div>'
+    else:
+        shape = f'<div class="hl-ring" style="left:{cx - rr:.0f}px;top:{cy - rr:.0f}px;width:{2 * rr:.0f}px;height:{2 * rr:.0f}px"></div>'
+    for a, *_ in S.get("broll", []):
+        if a is not None and t + 0.02 < rt(a) < t + d - 0.02:
+            print(f"AMARAN: potongan B-roll {rt(a):.2f}s masuk dalam highlight {i} ({t:.2f}-{t + d:.2f}s)")
     inner = "" if r <= 0 else (
-        f'<div class="hl-ring" style="left:{cx - rr:.0f}px;top:{cy - rr:.0f}px;width:{2 * rr:.0f}px;height:{2 * rr:.0f}px"></div>'
+        shape +
         f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>'
         f'<div class="hl-lab" style="top:{min(1480, max(1140, cy + rr + 150)):.0f}px">{esc(lab)}</div>')
     P.append(f'      <div id="hl-{i}" class="clip hl" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="17">{inner}</div>')
 hl_html = "\n".join(P)
 memes = [{"t": rt(src), "kind": k, "d": d} for src, k, d in S.get("memes", [])]
 game = [{"t": 0 if src is None else rt(src), "mode": m, "focus": fo} for src, m, fo in S.get("game", [(None, "cover", 0.5)])]
+# framing biasa tak boleh ganggu highlight full screen (highlight set framing sendiri, dan pulihkan bila habis)
+game = [g for g in game if not any(h["t"] + 0.02 < g["t"] < h["t"] + h["d"] - 0.02 for h in HLS)]
 T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game, "hl": HLS, "hk3_at": rt(S["hk3_at"]) if S.get("hk3_at") is not None else None}
 hk = S["hook"]
 T["cta_face"] = WJ["dur_main"]

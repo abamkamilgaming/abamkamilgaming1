@@ -184,27 +184,27 @@ PARTS = {
              (g3(3, 9.1), "vine-boom-meme", 0.45), (g3(4, 2.1), "sparkle", 0.35), (g3(4, 12.2), "ping", 0.4)],
         # gameplay B-roll (gp.mp4 PS5): 745 = burst DPS, 541K + 3 teammate dalam sangkar; 733 = nuke 610K; 687 = burst Tsaritsa
         # entry ke-3 = kelajuan (0.3 = slow-mo supaya angka damage sempat dibaca)
-        broll=[(None, 745.31, 0.6), (g3(1, 8.2), 732.9, 0.3), (g3(1, 9.75), 197.0), (g3(1, 11.6), 516.8), (g3(1, 13.3), 760.0),
+        broll=[(None, 745.31, 0.6), (g3(1, 8.2), 732.9, 0.3), (g3(1, 9.75), 197.0), (g3(1, 11.7), 516.8), (g3(1, 13.4), 760.0),
                (g3(2, 0.0), 762.0), (g3(2, 1.9), 764.0),
                (g3(2, 4.0), 503.65),                      # burst support betul: close-up + gerbang kristal + flash
                (g3(2, 5.2), 506.0), (g3(2, 6.0), 516.8),  # swap keluar -> Tsaritsa dalam lokap (sangkar atas slot Anastasya)
-               (g3(2, 7.4), 726.0), (g3(2, 10.7), 729.6), (g3(2, 13.3), 732.85, 0.35),
+               (g3(2, 7.55), 726.0), (g3(2, 10.7), 729.6), (g3(2, 13.3), 732.85, 0.35),
                (g3(3, 0.0), 156.0), (g3(3, 2.6), 390.0), (g3(3, 5.0), 191.6), (g3(3, 5.7), 195.4), (g3(3, 10.4), 203.0),
                (g3(3, 12.9), 188.0),
                (g3(4, 0.0), 538.0), (g3(4, 11.7), 547.0),
                (g3(5, 0.0), 731.0)],
-        game=[(None, "cover", 0.5), (g3(1, 8.2), "cover", 0.95), (g3(1, 9.75), "cover", 0.95), (g3(1, 11.6), "cover", 0.9),
-              (g3(1, 13.3), "cover", 0.5), (g3(2, 4.0), "cover", 0.5), (g3(2, 6.0), "cover", 0.9), (g3(2, 7.4), "cover", 0.5),
+        game=[(None, "cover", 0.5), (g3(1, 8.2), "cover", 0.95), (g3(1, 9.75), "cover", 0.95), (g3(1, 11.7), "cover", 0.9),
+              (g3(1, 13.4), "cover", 0.5), (g3(2, 4.0), "cover", 0.5), (g3(2, 6.0), "cover", 0.9), (g3(2, 7.55), "cover", 0.5),
               (g3(3, 5.7), "cover", 0.95), (g3(3, 10.4), "cover", 0.5), (g3(4, 0.0), "cover", 0.45)],
         # highlight full screen: (src, durasi, x, y, jejari, label, zoom) dalam piksel gameplay 1920x1080; jejari 0 = full screen je
         hl=[(g3(1, 0.8), 1.62, 840, 260, 0, "", 1.0),                        # hook: full screen gameplay 541207 sampai habis "Damage Tsaritsa kecik?" (suara tetap jalan, muka masuk lepas tu)
-            (g3(1, 8.2), 1.45, 1200, 380, 0, "", 1.0),                       # 610,838 slow-mo full screen
-            (g3(1, 10.3), 1.3, 1700, 440, 120, "3 TEAMMATE DALAM LOKAP", 1.7),  # "satu kunci team"
-            (g3(1, 12.2), 1.3, 1630, 322, 95, "TSARITSA DALAM LOKAP", 1.9),    # "satu dia masuk lokap"
-            (g3(2, 1.95), 1.35, 950, 300, 85, "CROWN", 1.0),
-            (g3(2, 6.2), 1.4, 1630, 322, 95, "TSARITSA DALAM LOKAP", 1.9),
-            (g3(2, 13.5), 1.1, 1200, 380, 0, "", 1.0),                       # nuke 610,838 slow-mo full screen
-            (g3(3, 6.3), 1.45, 1700, 440, 120, "3 TEAMMATE DALAM LOKAP", 1.7)],
+            (g3(1, 8.2), 2.0, 1200, 380, 0, "", 1.0),                       # 610,838 slow-mo full screen
+            (g3(1, 10.0), 2.0, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108)),  # "satu kunci team" (petak 3 sangkar)
+            (g3(1, 11.7), 2.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),      # "satu dia masuk lokap" (petak sangkar Anastasya)
+            (g3(2, 1.95), 1.35, 950, 300, 85, "", 1.0),
+            (g3(2, 6.0), 2.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),
+            (g3(2, 13.5), 2.0, 1200, 380, 0, "", 1.0),                       # nuke 610,838 slow-mo full screen
+            (g3(3, 6.3), 1.45, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108))],
         g_game={"preset": "deep-contrast", "intensity": 0.22,
                 "adjust": {"exposure": -0.06, "contrast": 0.06, "highlights": -0.45, "whites": -0.3, "shadows": 0.06,
                            "vibrance": -0.05, "saturation": -0.16}},
