@@ -18,7 +18,7 @@ Rekod klip 1 dalam 3 versi (STYLE.md 4.5f). Bridge hook ditanda [BRIDGE].
 
 1. HOOK — rekod 3 versi:
    - UTAMA (tangga hook 4.3b; suara ~2.5s, hasil + tempoh dibawa oleh text hook):
-     text frame 0 "DAMAGE TSARITSA KECIK? / CRIT +48% DALAM 30 SAAT";
+     text frame 0 "DAMAGE TSARITSA KECIK? / CRIT +48% / GUNA TRICK LOKAP";
      frame 0: burst mod DPS, 3 teammate dikunci, damage melonjak ke 70K < 1s.
      "Damage Tsaritsa kecik? Trick lokap ni, Crit naik 48 peratus."
      Tahan (~2.5s, visual crown -> lokap): "Dua mode. Satu kunci team. Satu dia masuk lokap. Mula support."

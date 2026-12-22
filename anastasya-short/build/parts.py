@@ -154,7 +154,7 @@ PARTS = {
              "up.": "", "di": "", "Tep": "Tap", "feel.": "field.", "timit": "teammate", "BOW!": "nuke!", "Hole": "Hold",
              "antara": "atas", "saya,": "air,", "daugang,": "dorang,", "kau": "korang", "orang": "", "-fill,": "-field,",
              "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu", "Minimum": "minimum."},
-        hook=("DAMAGE TSARITSA KECIK?", "CRIT +48%", "DALAM 30 SAAT"),
+        hook=("DAMAGE TSARITSA KECIK?", "CRIT +48%", "GUNA TRICK LOKAP"),
         hook_dur=2.8,
         badge=("TSARITSA", "DPS / SUPPORT"),
         nocap=[(g3(1, 0.0), g3(1, 7.4))],              # hook: text + nombor damage je, subtitle masuk pada "Dua mode"
