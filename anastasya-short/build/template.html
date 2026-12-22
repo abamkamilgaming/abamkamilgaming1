@@ -33,6 +33,14 @@
         box-shadow: 0 0 28px rgba(255,122,26,0.7), 0 0 60px rgba(255,61,127,0.35); height: 6px; top: 777px; }
       #vig { position: absolute; inset: 0; z-index: 31; pointer-events: none;
         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
+      .hl { position: absolute; inset: 0; z-index: 41; pointer-events: none; }
+      .hl-ring { position: absolute; border: 10px solid #ff2b2b; border-radius: 50%;
+        box-shadow: 0 0 26px rgba(255,43,43,0.85), inset 0 0 20px rgba(255,43,43,0.45); }
+      .hl-arrow { position: absolute; width: 120px; text-align: center; font-size: 130px; line-height: 1; color: #ff2b2b;
+        text-shadow: 0 0 18px rgba(0,0,0,0.7); }
+      .hl-lab { position: absolute; left: 0; right: 0; text-align: center; }
+      .hl-lab { font-family: var(--font-cap); font-weight: 900; font-size: 68px; color: #fff; letter-spacing: 0.04em;
+        text-shadow: 0 4px 0 #b30000, 0 0 22px rgba(255,43,43,0.9), 0 0 4px #000; }
       #flash { position: absolute; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
 
       /* ---- top badge ---- */
@@ -236,6 +244,7 @@
       <div id="vig"></div>
 {{VFX}}
 {{SCENES}}
+{{HL}}
       <div id="badge"><div id="badge-in"><span class="pt">{{BADGE_PT}}</span><span class="lb">{{BADGE_LB}}</span></div></div>
 
       <div id="hook" class="clip" data-start="0" data-duration="{{HOOK_DUR}}" data-track-index="4">
@@ -254,7 +263,7 @@
       <div id="cta" class="clip" data-start="{{CTA_START}}" data-duration="{{CTA_DUR}}" data-track-index="8">
         <div id="cta-dim"></div>
         <div id="cta-card">
-          <div id="cta-av"><img src="assets/img/abamkamil.jpg" alt="" style="width:100%;height:100%;object-fit:cover" /></div>
+          <div id="cta-av"><img src="assets/img/{{AVATAR}}.jpg" alt="" style="width:100%;height:100%;object-fit:cover" /></div>
           <div id="cta-name">AbamKamil Gaming</div>
           <div id="cta-sub">{{CTA_SUB}}</div>
           <div id="cta-btn"><span id="cb1">+ FOLLOW</span><span id="cb2">&#10003; FOLLOWING</span></div>
@@ -283,6 +292,22 @@
         else tl.set("#game", { left: -947 * g.focus, top: 0, width: 2027, height: 1140 }, g.t);
       });
       tl.fromTo("#gamewrap", { scale: 1.0 }, { scale: 1.06, duration: T.dur, ease: "none" }, 0);
+
+      // highlight: gameplay full screen + bulatan merah berkelip 3 kali (sfx blink ditambah oleh gen.py)
+      (T.hl || []).forEach((h, i) => {
+        const el = "#hl-" + i;
+        tl.set("#gamebox", { top: 0, height: 1920 }, h.t);
+        tl.set("#game", { left: h.left, top: 0, width: 3413, height: 1920 }, h.t);
+        tl.set(["#facebox", "#seam", "#badge"], { opacity: 0 }, h.t);
+        tl.set(el, { opacity: 0 }, h.t);
+        [0, 1, 2].forEach((k) => {
+          tl.set(el, { opacity: 1 }, h.t + 0.08 + 0.4 * k);
+          if (k < 2) tl.set(el, { opacity: 0 }, h.t + 0.08 + 0.4 * k + 0.26);
+        });
+        tl.set("#gamebox", { top: 780, height: 1140 }, h.t + h.d);
+        tl.set("#game", h.rest, h.t + h.d);
+        tl.set(["#facebox", "#seam", "#badge"], { opacity: 1 }, h.t + h.d);
+      });
 
       // hook: frame 0 sudah boleh dibaca (tiada fade dari kosong), muka + watak bergerak dari saat pertama
       tl.set("#badge", { opacity: 0 }, 0);

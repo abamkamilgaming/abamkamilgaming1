@@ -287,6 +287,8 @@ sfx = [(0.0, "impact-bass-1", 0.5), (0.0, "whoosh", 0.35)]
 for a, b in TAGWIN: sfx.append((a - 0.05, "whoosh-short", 0.4))
 for b in S.get("bubbles", []): sfx.append((0.0 if b[0] is None else rt(b[0]), "pop", 0.5))
 for src, name, vol in S.get("sfx", []): sfx.append((rt(src), name, vol))
+for src, d, *_ in S.get("hl", []):
+    for k in range(3): sfx.append((rt(src) + 0.08 + 0.4 * k, "blink", 0.55))
 sfx.append((CTA, "whoosh", 0.4)); sfx.append((CTA + 1.5, "notification", 0.45))
 P = []
 for i, (t, n, v) in enumerate(sorted(sfx)):
@@ -304,15 +306,38 @@ G_GAME = {"preset": "deep-contrast", "intensity": 0.4,
           "adjust": {"exposure": 0.03, "contrast": 0.1, "highlights": -0.12, "shadows": 0.1, "vibrance": 0.25, "temperature": 0.02},
           "effects": {"bloom": 0.15}}
 
+G_GAME = S.get("g_game", G_GAME)
+# highlight: gameplay jadi full screen, bulatan merah berkelip 3 kali + anak panah + label (rujukan video lama AbamKamil)
+# hl=[(src, durasi, x, y, jejari, label)] -> x, y, jejari dalam piksel frame gameplay asal 1920x1080
+GAMEL = sorted(((0 if a is None else rt(a)), m, fo) for a, m, fo in S.get("game", [(None, "cover", 0.5)]))
+def game_at(t):
+    cur = GAMEL[0]
+    for g_ in GAMEL:
+        if g_[0] <= t + 1e-6: cur = g_
+    return ({"left": 0, "top": 266, "width": 1080, "height": 608} if cur[1] == "fit"
+            else {"left": round(-947 * cur[2], 1), "top": 0, "width": 2027, "height": 1140})
+HLS, P = [], []
+FS = 1920 / 1080
+for i, (src, d, sx, sy, r, lab) in enumerate(S.get("hl", [])):
+    t = rt(src)
+    left = min(0.0, max(1080 - 1920 * FS, 540 - sx * FS))
+    sc = 1 + 0.06 * t / DUR                                   # #gamewrap zoom perlahan (origin tengah)
+    cx = 540 + (left + sx * FS - 540) * sc; cy = 960 + (sy * FS - 960) * sc; rr = r * FS * sc
+    HLS.append({"t": t, "d": d, "left": round(left, 1), "rest": game_at(t + d)})
+    P.append(f'      <div id="hl-{i}" class="clip hl" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="17">'
+             f'<div class="hl-ring" style="left:{cx - rr:.0f}px;top:{cy - rr:.0f}px;width:{2 * rr:.0f}px;height:{2 * rr:.0f}px"></div>'
+             f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>'
+             f'<div class="hl-lab" style="top:{max(1480, cy + rr + 150):.0f}px">{esc(lab)}</div></div>')
+hl_html = "\n".join(P)
 memes = [{"t": rt(src), "kind": k, "d": d} for src, k, d in S.get("memes", [])]
 game = [{"t": 0 if src is None else rt(src), "mode": m, "focus": fo} for src, m, fo in S.get("game", [(None, "cover", 0.5)])]
-T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game}
+T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game, "hl": HLS}
 hk = S["hook"]
 T["cta_face"] = WJ["dur_main"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
              "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": vfx_html, "{{HOOK_DUR}}": f(HOOK),
-             "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
+             "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{HL}}": hl_html, "{{AVATAR}}": S.get("avatar", "abamkamil"), "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
              "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html, "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA),
              "{{MUSIC}}": S["music"][0], "{{MUSIC_OFF}}": f(S["music"][1]), "{{MUSIC_VOL}}": str(S["music"][2]),
              "{{SFX}}": sfx_html, "{{BADGE_PT}}": esc(S.get("badge", ("TSARITSA", "FIRST IMPRESSION"))[0]),

@@ -148,16 +148,16 @@ PARTS = {
         segs=[[g3(1, 0.8), g3(1, 14.4)],                    # damage kecik? trick lokap, crit 48%, dua mode, mula support
               [g3(2, 0.0), g3(2, 14.6)],                    # support: tap E crown ... terus nuke
               [g3(3, 0.0), g3(3, 14.8)],                    # DPS: hold E, burst, lokap 3 teammate, 48%, 5 NA + skill 3x
-              [g3(4, 0.0), g3(4, 14.8)],                    # cheat sheet
+              [g3(4, 0.0), g3(4, 13.9)],                    # cheat sheet (habis tepat lepas "2000", buang "minimum")
               [g3(5, 0.0), g3(5, 8.3)]],                    # CTA
         fix={"Saritsa": "Tsaritsa", "kecil.": "kecik?", "Trit": "Trick", "lockup": "lokap", "lockup.": "lokap.", "lock": "lokap",
              "up.": "", "di": "", "Tep": "Tap", "feel.": "field.", "timit": "teammate", "BOW!": "nuke!", "Hole": "Hold",
              "antara": "atas", "saya,": "air,", "daugang,": "dorang,", "kau": "korang", "orang": "", "-fill,": "-field,",
-             "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu", "Minimum": "minimum."},
+             "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu"},
         hook=("DAMAGE TSARITSA KECIK?", "CRIT +48%", "GUNA TRICK LOKAP"),
         hook_dur=2.8,
         badge=("TSARITSA", "DPS / SUPPORT"),
-        nocap=[(g3(1, 0.0), g3(1, 7.4))],              # hook: text + nombor damage je, subtitle masuk pada "Dua mode"
+        nocap=[(g3(1, 0.0), g3(1, 8.5))],              # hook: text + nombor damage je, subtitle masuk pada "Dua mode"
         cta_sub="<b>Siri Tsaritsa</b><br />Part 1–3 di profile",
         tags=[(g3(2, 0.0), 2.2, "SUPPORT", "TAP E"), (g3(3, 2.6), 2.2, "DPS", "HOLD E")],
         bubbles=[],
@@ -166,31 +166,40 @@ PARTS = {
                   (g3(5, 0.0), 2.6, "DPS|ATAU SUPPORT?", "c-gold", "KOMEN BAWAH"),
                   (g3(5, 4.34), 1.8, "LINK|DI BIO", "c-gold", "")],
         scenes=[
-            (g3(4, 2.1), g3(4, 14.8), "list", dict(kicker="Screenshot ni", title="DPS ATAU SUPPORT?", hold=1.0, items=[
+            (g3(4, 2.1), g3(4, 13.9), "list", dict(kicker="Screenshot ni", title="DPS ATAU SUPPORT?", hold=1.0, items=[
                 (g3(4, 3.8), "ok", "DPS: Tsaritsa on-field", "Hold E · naikkan SKILL dulu"),
                 (g3(4, 7.7), "ok", "SUPPORT: watak lain on-field", "Tap E · naikkan BURST dulu"),
-                (g3(4, 11.7), "ok", "ATK minimum 2000", "full buff Stellar")])),
+                (g3(4, 11.7), "ok", "ATK 2000", "full buff Stellar")])),
         ],
         cta_card_at=g3(5, 6.6),
         tail=1.4,
-        memes=[(g3(1, 8.5), "zoom", 0.8), (g3(2, 13.58), "flash", 0.25), (g3(2, 13.58), "zoom", 1.1),
+        memes=[(g3(1, 8.45), "flash", 0.15), (g3(2, 13.58), "flash", 0.25), (g3(2, 13.58), "zoom", 1.1),
                (g3(3, 5.7), "flash", 0.2), (g3(3, 9.1), "zoom", 0.9)],
         vfx=[],
-        sfx=[(g3(1, 8.5), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
+        sfx=[(g3(1, 8.45), "vine-boom-meme", 0.6), (g3(1, 9.75), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
              (g3(2, 9.5), "pop", 0.4), (g3(2, 13.58), "impact-bass-1", 0.55), (g3(3, 5.7), "glitch-1", 0.4),
              (g3(3, 9.1), "vine-boom-meme", 0.45), (g3(4, 2.1), "sparkle", 0.35), (g3(4, 12.2), "ping", 0.4)],
-        # gameplay B-roll (gp.mp4 PS5): 745 = burst DPS, 541K + 3 teammate dalam sangkar; 733 = nuke support 610K
-        broll=[(None, 745.31), (g3(1, 8.4), 197.0), (g3(1, 11.3), 703.0), (g3(1, 13.3), 760.0),
-               (g3(2, 0.0), 762.0), (g3(2, 4.0), 677.5), (g3(2, 5.4), 703.0), (g3(2, 7.0), 726.0), (g3(2, 10.7), 729.6),
-               (g3(2, 13.3), 732.4),
+        # gameplay B-roll (gp.mp4 PS5): 745 = burst DPS, 541K + 3 teammate dalam sangkar; 733 = nuke 610K; 687 = burst Tsaritsa
+        # entry ke-3 = kelajuan (0.3 = slow-mo supaya angka damage sempat dibaca)
+        broll=[(None, 745.31), (g3(1, 8.2), 732.9, 0.3), (g3(1, 9.75), 197.0), (g3(1, 11.3), 703.0), (g3(1, 13.3), 760.0),
+               (g3(2, 0.0), 762.0), (g3(2, 1.9), 764.0), (g3(2, 4.0), 686.9), (g3(2, 5.4), 703.0), (g3(2, 7.0), 726.0),
+               (g3(2, 10.7), 729.6), (g3(2, 13.3), 732.4),
                (g3(3, 0.0), 156.0), (g3(3, 2.6), 390.0), (g3(3, 5.0), 191.6), (g3(3, 5.7), 195.0), (g3(3, 10.4), 203.0),
                (g3(3, 12.9), 188.0),
                (g3(4, 0.0), 538.0), (g3(4, 11.7), 547.0),
                (g3(5, 0.0), 731.0)],
-        game=[(None, "cover", 0.5), (g3(1, 8.4), "cover", 0.95), (g3(1, 11.3), "cover", 0.9), (g3(1, 13.3), "cover", 0.5),
-              (g3(2, 5.4), "cover", 0.9), (g3(2, 7.0), "cover", 0.5), (g3(3, 5.7), "cover", 0.95), (g3(3, 10.4), "cover", 0.5),
-              (g3(4, 0.0), "cover", 0.45)],          # focus kanan = nampak party list (teammate dalam sangkar / Tsaritsa dalam lokap)
-        music=("knuckle", 0, 0.06),
+        game=[(None, "cover", 0.5), (g3(1, 8.2), "cover", 0.95), (g3(1, 9.75), "cover", 0.95), (g3(1, 11.3), "cover", 0.9),
+              (g3(1, 13.3), "cover", 0.5), (g3(2, 4.0), "cover", 0.5), (g3(2, 5.4), "cover", 0.9), (g3(2, 7.0), "cover", 0.5),
+              (g3(3, 5.7), "cover", 0.95), (g3(3, 10.4), "cover", 0.5), (g3(4, 0.0), "cover", 0.45)],
+        # highlight full screen: (src, durasi, x, y, jejari, label) dalam piksel gameplay 1920x1080
+        hl=[(g3(2, 1.95), 1.35, 950, 300, 85, "CROWN"),
+            (g3(2, 5.6), 1.35, 1700, 322, 85, "TSARITSA DALAM LOKAP"),
+            (g3(3, 5.9), 1.45, 1680, 470, 190, "3 TEAMMATE DALAM LOKAP")],
+        g_game={"preset": "deep-contrast", "intensity": 0.22,
+                "adjust": {"exposure": -0.06, "contrast": 0.06, "highlights": -0.45, "whites": -0.3, "shadows": 0.06,
+                           "vibrance": -0.05, "saturation": -0.16}},
+        avatar="abamkamil_v3",
+        music=("tsaritsa", 0, 0.07),
         gold=["tsaritsa", "lokap", "lokap.", "48%", "16%", "crit", "dps", "support", "support.", "crown", "nuke", "burst", "skill",
               "2000", "screenshot", "bio", "air", "teammate", "komen"],
     ),

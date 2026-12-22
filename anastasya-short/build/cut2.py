@@ -86,13 +86,13 @@ if "--game-only" not in sys.argv:
         run(["python3", os.path.join(ROOT, "build", "smooth.py"), raw_face, os.path.join(out, "face.mp4"), str(P["smooth"])])
 
 # 2) gameplay B-roll: broll=[(masa_global_mula, saat_dalam_gameplay)] sampai hujung + ekor
-marks = [(0.0 if a is None else rt(a), gs) for a, gs in P["broll"]] + [(dur + 3.5, None)]
-pieces = [(gs, (t1 - t0)) for (t0, gs), (t1, _) in zip(marks, marks[1:]) if t1 - t0 > 0.03]
+marks = [(0.0 if e[0] is None else rt(e[0]), e[1], e[2] if len(e) > 2 else 1.0) for e in P["broll"]] + [(dur + 3.5, None, 1.0)]
+pieces = [(gs, (t1 - t0), sp) for (t0, gs, sp), (t1, _, _) in zip(marks, marks[1:]) if t1 - t0 > 0.03]
 GP = os.path.join(MEDIA, "gameplay.mp4")
 cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]; fc = ""
-for i, (gs, d) in enumerate(pieces):
-    cmd += ["-ss", f"{gs:.3f}", "-t", f"{d + 0.1:.3f}", "-i", GP]
-    fc += f"[{i}:v]scale=1920:1080,fps={FPS},setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}];"
+for i, (gs, d, sp) in enumerate(pieces):                     # sp < 1 = slow-mo (cth. 0.3 untuk angka damage)
+    cmd += ["-ss", f"{gs:.3f}", "-t", f"{d * sp + 0.2:.3f}", "-i", GP]
+    fc += f"[{i}:v]scale=1920:1080,setpts=(PTS-STARTPTS)/{sp},fps={FPS},setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}];"
 n = len(pieces)
 fc += "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vo]"
 run(cmd + ["-filter_complex", fc, "-map", "[vo]"] + ENC + ["-crf", "18", "-movflags", "+faststart", os.path.join(out, "game.mp4")])

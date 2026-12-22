@@ -11,7 +11,9 @@ SRC, MODEL, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 W, H = 1080, 1020
 ZOOM = float(os.environ.get("ZOOM", "1"))   # <1 = zoom out (kepala sampai bahu), badan diletak tengah atas latar bilik
 PW = int(round(W * ZOOM / 2)) * 2                 # lebar orang dalam output
-CROP = "crop=2160:2040:0:300" if ZOOM == 1 else f"crop=2160:{int(2040 / ZOOM) // 2 * 2}:0:0"
+CROP_Y = int(os.environ.get("CROP_Y", "0"))      # >0 = ambil sumber lebih bawah -> kepala naik dalam frame
+CROP = "crop=2160:2040:0:300" if ZOOM == 1 else f"crop=2160:{int(2040 / ZOOM) // 2 * 2}:0:{CROP_Y}"
+DESPILL = os.environ.get("DESPILL", "0") == "1"   # buang tumpahan hijau green screen pada tepi badan
 X0 = (W - PW) // 2
 
 def background():
@@ -52,10 +54,16 @@ def comp(fr, ts, prev):
         m = m * ramp[None, :]
         full = np.zeros((H, W), np.float32); full[:, X0:X0 + PW] = m; m = full
         big = np.zeros((H, W, 3), np.uint8); big[:, X0:X0 + PW] = fr; fr = big
-    m = np.clip((m - 0.35) / 0.4, 0, 1)
+    if DESPILL:
+        m = np.clip((m - 0.45) / 0.35, 0, 1)
+        m = cv2.erode(m, np.ones((3, 3), np.uint8))
+    else:
+        m = np.clip((m - 0.35) / 0.4, 0, 1)
     m = cv2.GaussianBlur(m, (0, 0), 2.2)
     if prev is not None: m = m * 0.65 + prev * 0.35                   # kurangkan flicker tepi
     f = fr.astype(np.float32)
+    if DESPILL:                                                       # hijau tak boleh lebih dari max(merah, biru)
+        f[..., 1] = np.minimum(f[..., 1], np.maximum(f[..., 0], f[..., 2]) + 4)
     # rim light oren halus di tepi badan supaya nampak "premium", bukan potong tampal
     edge = np.clip(cv2.GaussianBlur(m, (0, 0), 9) - m, 0, 1)[..., None]
     out = f * m[..., None] + BG * (1 - m[..., None]) + edge * np.array((40, 120, 255), np.float32) * RIM
