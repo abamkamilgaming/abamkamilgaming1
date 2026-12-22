@@ -166,11 +166,12 @@ Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi
 - [ ] 2–3 versi hook dirakam
 
 ### 4.6b Data akaun sendiri (kemas kini setiap video)
-| Video | Hook | Views (~1j) | Purata tonton | Like | Komen | Save | Lari |
-|---|---|---|---|---|---|---|---|
-| Anastasya V1 (showcase) | perayaan "Selepas 6 tahun…" | 175 | 10.0s (21%) | 9.7% | 5 | 0 | 0:01–0:02 |
-| Anastasya V2 (build+team) | POV masalah + pangkah < 1s, post 10 pagi | 143 | 16.2s (36%) | 16% | 11 | 2 | 0:01 |
+| Video | Hook | Views (~1j) | Purata tonton | Like | Komen | Save | Lari | Tahan 0:03 |
+|---|---|---|---|---|---|---|---|---|
+| Anastasya V1 (showcase) | perayaan "Selepas 6 tahun…" | 175 | 10.0s (21%) | 9.7% | 5 | 0 | 0:01–0:02 | – |
+| Anastasya V2 (build+team) | POV masalah + pangkah < 1s, post 10 pagi | 143 | 16.2s (36%) | 16% | 11 | 2 | 0:01 | 60% |
 
+Rujukan lama: video 6 saat = 57% pada 0:03. Sasaran: ≥ 65%.
 Pengajaran setakat ni: hook masalah + cheat sheet naikkan tahan tonton (+62%), komen dan save.
 Saat 0–1 masih titik lemah → buang semua mukadimah suara, visual kejutan pada frame 0.
 
