@@ -258,7 +258,7 @@ for i, (a, b, kind, sp) in enumerate(S.get("scenes", [])):
         x, txt = sp["pill"]
         pill = f'<div class="sc-pill" {at(x, 6)}><span>{esc(txt)}</span></div>'
     streaks = "".join(f'<div class="sc-streak" style="top:{y}px;opacity:{o}"></div>' for y, o in ((150, .7), (330, .45), (610, .6), (780, .4)))
-    cls_ = "clip scene half" if sp.get("half") else "clip scene"
+    cls_ = ("clip scene half" if sp.get("half") else "clip scene") + (" blur" if sp.get("blurbg") else "")
     bstyle = f' style="top:{sp["top"]}px"' if sp.get("top") else ""
     P.append(f'      <div id="sc-{i}" class="{cls_}" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-track-index="16">'
              f'<div class="sc-bg"><div class="sc-beam"></div>{streaks}</div>'
@@ -361,7 +361,7 @@ for k, sc in enumerate(S.get("statcards", [])):
     a, b, lab, val = sc[:4]
     t0 = rt(a); t1 = rt(b[1]) if isinstance(b, tuple) else rt(b)
     pop = rt(sc[4]) if len(sc) > 4 else t0
-    scard_html += (f'      <div id="sc-{k}" class="clip scard" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-pop="{f(pop)}" data-track-index="9">'
+    scard_html += (f'      <div id="scd-{k}" class="clip scard" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-pop="{f(pop)}" data-track-index="9">'
                    f'<div class="sc-in"><span class="sc-lab">{esc(lab)}</span><span class="sc-val">{esc(val)}</span></div></div>\n')
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
 

@@ -178,7 +178,7 @@ PARTS = {
                   (g3(5, 0.0), 2.6, "DPS|ATAU SUPPORT?", "c-gold", "KOMEN BAWAH"),
                   (g3(5, 4.34), 1.8, "LINK|DI BIO", "c-gold", "")],
         scenes=[
-            (g3(4, 2.1), g3(4, 13.9), "list", dict(kicker="Screenshot ni", title="DPS ATAU SUPPORT?", hold=1.0, items=[
+            (g3(4, 2.1), g3(4, 13.9), "list", dict(kicker="Screenshot ni", title="DPS ATAU SUPPORT?", hold=1.0, blurbg=True, items=[
                 (g3(4, 3.8), "ok", "DPS: Tsaritsa on-field", "Hold E · naikkan SKILL dulu"),
                 (g3(4, 7.7), "ok", "SUPPORT: watak lain on-field", "Tap E · naikkan BURST dulu"),
                 (g3(4, 11.7), "ok", "ATK 2000", "full buff Stellar")])),
@@ -200,7 +200,7 @@ PARTS = {
                (g3(2, 7.08), 726.0), (g3(2, 10.7), 729.6), (g3(2, 13.3), 732.85, 0.35),
                (g3(3, 0.0), 156.0), (g3(3, 2.6), 390.0), (g3(3, 5.0), 191.6), (g3(3, 5.7), 195.4), (g3(3, 10.4), 203.0),
                (g3(3, 12.9), 188.0),
-               (g3(4, 0.0), 538.0), (g3(4, 11.7), 547.0),
+               (g3(4, 0.0), 538.0), (g3(4, 2.1), 503.65, 0.35), (g3(4, 7.7), 742.6, 0.45),
                (g3(5, 0.0), 731.0)],
         game=[(None, "cover", 0.5), (g3(1, 8.2), "cover", 0.95), (g3(1, 9.75), "cover", 0.95), (g3(1, 11.45), "cover", 0.9),
               (g3(1, 13.4), "cover", 0.5), (g3(2, 4.0), "cover", 0.5), (g3(2, 6.0), "cover", 0.9), (g3(2, 7.08), "cover", 0.5),
