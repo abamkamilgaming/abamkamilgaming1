@@ -324,6 +324,7 @@ for i, e in enumerate(S.get("hl", [])):
     src, d, sx, sy, r, lab = e[:6]; zm = e[6] if len(e) > 6 else 1.0
     bx = e[7] if len(e) > 7 else None                          # (separuh lebar, separuh tinggi) = petak, bukan bulatan
     t = rt(src); FS = 1920 / 1080 * zm; W, H = 1920 * FS, 1080 * FS
+    if isinstance(d, tuple): d = round(rt(d[1]) - t, 3)      # ("until", src) = habis tepat bila ayat seterusnya mula
     nxt = [rt(a) for a, *_ in S.get("broll", []) if a is not None and rt(a) > t + 0.02]
     if nxt and t + d > min(nxt): d = round(min(nxt) - t, 3)   # highlight habis sebelum footage bertukar
     if r > 0 and d < 1.2: print(f"AMARAN: highlight {i} cuma {d:.2f}s (blink 3 kali perlukan 1.2s)")
