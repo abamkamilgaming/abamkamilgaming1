@@ -17,11 +17,11 @@ Video rujukan TikTok @kazariwithamask (dipilih user sebagai sumber dipercayai). 
 Rekod klip 1 dalam 3 versi (STYLE.md 4.5f). Bridge hook ditanda [BRIDGE].
 
 1. HOOK — rekod 3 versi:
-   - UTAMA (pain + curiosity + shock; text "DAMAGE TSARITSA KECIK / SEBAB TAK GUNA LOKAP";
-     frame 0: burst mod DPS, ikon 3 teammate dikunci, nombor damage melonjak ke 70K dalam < 1s):
-     "Damage Tsaritsa korang kecik? Korang belum guna trick lokap dia."
-     Tahan (4-8s): "Satu mode kunci team sendiri, Crit DMG naik 48 peratus. Satu lagi, dia yang masuk
-     lokap. Yang mana korang patut guna? 30 saat je. Mula dengan support."
+   - UTAMA (tangga hook 4.3b: masalah + hasil spesifik + tempoh; text "DAMAGE TSARITSA KECIK? /
+     CRIT +48% DALAM 30 SAAT"; frame 0: burst mod DPS, 3 teammate dikunci, damage melonjak ke 70K < 1s):
+     "Damage Tsaritsa korang kecik? Guna trick lokap ni, Crit DMG naik 48 peratus. 30 saat je."
+     Tahan (4-8s): "Satu mode, dia kunci team sendiri. Satu lagi, dia yang masuk lokap. Mula dengan support."
+   - UTAMA lama (simpanan): "Damage Tsaritsa korang kecik? Korang belum guna trick lokap dia."
    - A (pain + contrarian, POV "DAMAGE TSARITSA KAU KECIK... SEBAB SALAH MODE"):
      "Damage Tsaritsa korang kecik? Sebab korang main mode salah. Ni cara betul, 30 saat je."
    - B (curiosity + shock, text "TSARITSA KUNCI TEAM SENDIRI"):
