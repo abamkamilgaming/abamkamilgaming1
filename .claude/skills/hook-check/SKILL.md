@@ -19,6 +19,8 @@ Source of truth: `STYLE.md` section 4 (Hook). Read it before you start.
     sure the first second delivers exactly what the text hook promises.
 4c. For the rest of the script, write a bridge hook line at every section change and keep a
     payoff for the end. Flag any talking-head stretch over ~3s without a visual change.
+4e. Run every option up the hook ladder (STYLE.md 4.3b): basic → steps/number → diagnose
+    the mistake → specific desired outcome → timeframe. Keep only layers the video proves.
 4d. Ask the user to record all 2–3 hook variants as separate takes.
 5. Score every option against the 4S check (Subject, Stakes, Simple, Super clear) and the
    STYLE.md 4.6 checklist; recommend one and say why.

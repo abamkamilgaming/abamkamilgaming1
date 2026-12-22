@@ -94,6 +94,24 @@ benda nombor satu yang perlu dibaiki. Peraturan ni dari 12 video masterclass hoo
 | Scenario injection | "Jangan habiskan primogem lagi. Buat ni dulu." |
 | Here's what no one told you | "Benda pasal Tsaritsa yang HoYo tak bagitau" |
 
+### 4.3b Tangga hook (naikkan hook biasa jadi hook kuat)
+Sumber: video @jun_yuh. Mula dari hook biasa, tambah satu lapis demi satu lapis. Contoh
+dia: views naik dari 226 → 1.5K → 10.6K → 631K → 1.8M setiap kali satu lapis ditambah.
+
+| Lapis | Tambah apa | Contoh asal | Contoh Genshin BM |
+|---|---|---|---|
+| 0. Biasa | Topik je | "How to get more views" | "Cara main Tsaritsa" |
+| 1. Langkah | Nombor / langkah, nampak senang diikut | "5 steps to get more views" | "3 langkah build Tsaritsa" |
+| 2. Diagnose masalah | Tukar jadi kesilapan yang penonton sedang buat | "Avoid these 5 mistakes if you want more views" | "Elak 3 silap ni kalau main Tsaritsa" |
+| 3. Hasil diidamkan | Hasil spesifik + nombor | "…your first 10,000 views" | "…kalau nak damage 70K" |
+| 4. Tempoh masa | Bila hasil tu sampai | "…in 10 days" | "…dalam 30 saat" |
+
+Hook penuh contoh: **"Elak 3 silap ni kalau nak damage Tsaritsa 70K dalam 30 saat."**
+- Setiap lapis mesti **benar**. Nombor hasil dan tempoh mesti boleh dibuktikan dalam video.
+  Jangan janji benda yang video tak tunjuk.
+- Tak wajib guna kelima-lima lapis. Tapi hook sekurang-kurangnya ada lapis 2 (masalah)
+  dan lapis 3 (hasil spesifik).
+
 ### 4.4 Driver (kenapa orang terus tengok)
 - **Familiarity:** muka/watak yang orang kenal mesti nampak pada frame 0 (Tsaritsa, ikon watak).
 - **Novelty:** sudut baru, bukan "dia dah keluar" yang ratusan creator dah buat.
@@ -155,6 +173,7 @@ Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi
 ### 4.6 Checklist hook (wajib sebelum preview)
 - [ ] Context disebut dalam 3 perkataan pertama (suara) dan nampak pada frame 0 (visual + text)
 - [ ] Ada stakes (masalah / untung) — bukan sekadar pengumuman
+- [ ] Lalu tangga hook 4.3b: masalah + hasil spesifik (+ nombor / tempoh kalau benar)
 - [ ] Text hook 3–7 perkataan, ≤2 baris, tiada subtitle bersaing
 - [ ] Visual masalah/bukti muncul < 1s
 - [ ] Curiosity gap / payoff promise dalam saat 4–8
