@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA, PART = sys.argv[1], sys.argv[2]
 SPEED, MAXGAP, KEEP, FPS = 1.1, 0.28, 0.12, 60
 sys.path.insert(0, os.path.join(ROOT, "build")); from parts import PARTS, OFFS
-from cut_common import tighten, remap_words
+from cut_common import tighten, remap_words, add_holds, plen
 P = PARTS[PART]
 OFFS = P.get("offs", OFFS)                      # setiap part boleh ada set klip sendiri
 
@@ -36,12 +36,13 @@ for clip, off in OFFS.items():
     for a, b, w in refine(clip, tx[f"th/{clip}.mp4"]):
         words.append([round(off + a, 3), round(off + b, 3), w])
 keep = tighten(words, P["segs"], P.get("drop", []), MAXGAP, KEEP)
-dur = round(sum(b - a for a, b in keep) / SPEED, 3)
+keep = add_holds(keep, P.get("holds", []), SPEED)          # ruang nafas: suara berhenti, gameplay/highlight terus main
+dur = round(sum(plen(k) for k in keep) / SPEED, 3)
 W = remap_words(words, keep, 0.0, SPEED)
 W.sort(key=lambda w: w[1])
 cuts, acc = [], 0.0
-for a, b in keep[:-1]:
-    acc += b - a; cuts.append(round(acc / SPEED, 3))
+for k in keep[:-1]:
+    acc += plen(k); cuts.append(round(acc / SPEED, 3))
 print(PART, "speech", dur, "pieces", len(keep))
 if "--dry" in sys.argv:
     print(" ".join(f"{w[0]}<{w[1]:.1f}>" for w in W)); sys.exit(0)
@@ -59,17 +60,24 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
 
 def rt(src):
     acc, best = 0.0, None
-    for a, b in keep:
-        if a <= src <= b: return (acc + src - a) / SPEED
+    for k in keep:
+        a, b = k[:2]
+        if len(k) == 2 and a <= src <= b: return (acc + src - a) / SPEED
         if a > src and (best is None or a < best[0]): best = (a, acc)
-        acc += b - a
+        acc += plen(k)
     return best[1] / SPEED if best else acc / SPEED
 
 if "--game-only" not in sys.argv:
     # 1) muka (dibuang latar) + suara, potongan ikut keep
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]; fc = ""
-    for i, (a, b) in enumerate(keep):
-        c, la = clip_of(a); d = b - a
+    for i, k in enumerate(keep):
+        a, b = k[:2]; c, la = clip_of(a); d = plen(k)
+        if len(k) > 2:                                     # hold: muka beku (tertutup highlight full screen) + senyap
+            cmd += ["-ss", f"{la:.3f}", "-t", "0.2", "-i", os.path.join(MEDIA, "keyed", f"{c}.mp4"),
+                    "-f", "lavfi", "-t", f"{d + 0.1:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
+            fc += f"[{2 * i}:v]fps={FPS},setsar=1,trim=end_frame=1,tpad=stop_mode=clone:stop_duration={d:.3f},trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}];"
+            fc += f"[{2 * i + 1}:a]atrim=duration={d:.3f},asetpts=PTS-STARTPTS[a{i}];"
+            continue
         cmd += ["-ss", f"{la:.3f}", "-t", f"{d + 0.1:.3f}", "-i", os.path.join(MEDIA, "keyed", f"{c}.mp4"),
                 "-ss", f"{la:.3f}", "-t", f"{d + 0.1:.3f}", "-i", os.path.join(MEDIA, "th", f"{c}.mp4")]
         fc += f"[{2 * i}:v]fps={FPS},setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}];"

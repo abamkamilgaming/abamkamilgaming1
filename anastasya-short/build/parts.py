@@ -156,6 +156,14 @@ PARTS = {
              "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu"},
         hook=("DAMAGE TSARITSA KECIK?", "541K DAMAGE", "GUNA TRICK LOKAP"),
         hook_dur=3.4,
+        # ruang nafas (masa sumber, saat): suara berhenti kejap, gameplay / highlight full screen terus main supaya viewers sempat hadam
+        holds=[(g3(1, 8.5), 1.0),     # lepas "48%": 610,838 slow-mo
+               (g3(1, 11.16), 0.6),   # lepas "satu kunci team": petak 3 sangkar
+               (g3(1, 13.05), 0.6),   # lepas "satu dia masuk lokap": petak sangkar Tsaritsa
+               (g3(2, 2.42), 0.5),    # lepas "dia keluarkan crown"
+               (g3(2, 6.95), 0.6),    # lepas "dia masuk lokap" (support)
+               (g3(2, 14.3), 0.8),    # lepas "terus nuke!": 610,838 slow-mo
+               (g3(3, 6.95), 0.6)],   # lepas "3 teammate masuk lokap" (DPS)
         hook_big=True,
         hk3_at=g3(1, 3.3),                         # "GUNA TRICK LOKAP" masuk tepat bila "Trick lokap" disebut (hook 2 baris pada frame 0)                             # bayang gelap + teks besar (frame 0 burst putih silau)
         badge=("TSARITSA", "DPS / SUPPORT"),
@@ -198,13 +206,13 @@ PARTS = {
               (g3(3, 5.7), "cover", 0.95), (g3(3, 10.4), "cover", 0.5), (g3(4, 0.0), "cover", 0.45)],
         # highlight full screen: (src, durasi, x, y, jejari, label, zoom) dalam piksel gameplay 1920x1080; jejari 0 = full screen je
         hl=[(g3(1, 1.42), 1.3, 840, 260, 0, "", 1.0),                        # hook: full screen gameplay 541207 sampai habis "Damage Tsaritsa kecik?" (suara tetap jalan, muka masuk lepas tu)
-            (g3(1, 8.2), 2.0, 1200, 380, 0, "", 1.0),                       # 610,838 slow-mo full screen
-            (g3(1, 10.0), 2.0, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108)),  # "satu kunci team" (petak 3 sangkar)
-            (g3(1, 11.7), 2.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),      # "satu dia masuk lokap" (petak sangkar Anastasya)
-            (g3(2, 1.95), 1.35, 950, 300, 85, "", 1.0),
-            (g3(2, 6.0), 2.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),
-            (g3(2, 13.5), 2.0, 1200, 380, 0, "", 1.0),                       # nuke 610,838 slow-mo full screen
-            (g3(3, 6.3), 1.45, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108))],
+            (g3(1, 8.2), 3.0, 1200, 380, 0, "", 1.0),                       # 610,838 slow-mo full screen
+            (g3(1, 10.0), 3.0, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108)),  # "satu kunci team" (petak 3 sangkar)
+            (g3(1, 11.7), 3.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),      # "satu dia masuk lokap" (petak sangkar Anastasya)
+            (g3(2, 1.95), 3.0, 950, 300, 85, "", 1.0),
+            (g3(2, 6.0), 3.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),
+            (g3(2, 13.5), 3.0, 1200, 380, 0, "", 1.0),                       # nuke 610,838 slow-mo full screen
+            (g3(3, 6.3), 2.1, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108))],
         g_game={"preset": "deep-contrast", "intensity": 0.22,
                 "adjust": {"exposure": -0.06, "contrast": 0.06, "highlights": -0.45, "whites": -0.3, "shadows": 0.06,
                            "vibrance": -0.05, "saturation": -0.16}},

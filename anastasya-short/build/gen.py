@@ -23,10 +23,11 @@ def rt(src):
             acc += b - a
         return round(DUR, 3)
     acc, best = 0.0, None
-    for a, b in KEEP:
-        if a <= src <= b: return round((acc + src - a) / SPEED, 3)
+    for k in KEEP:
+        a, b = k[:2]; L = k[2] if len(k) > 2 else b - a
+        if len(k) == 2 and a <= src <= b: return round((acc + src - a) / SPEED, 3)
         if a > src and (best is None or a < best[0]): best = (a, acc)
-        acc += b - a
+        acc += L
     return round((best[1] if best else acc) / SPEED, 3)
 
 CTA = rt(S["cta_card_at"])                 # kad FOLLOW muncul bila sebut "Part 2..."

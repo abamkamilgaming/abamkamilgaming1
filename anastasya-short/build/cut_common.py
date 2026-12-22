@@ -24,17 +24,32 @@ def tighten(words, segs, drops, maxgap=0.28, keepgap=0.12):
         keep = out
     return [[round(a, 3), round(b, 3)] for a, b in keep if b - a > 0.06]
 
+def plen(k):
+    """panjang satu potongan keep dalam saat sumber; [t, t, L] = hold (senyap) sepanjang L"""
+    return k[2] if len(k) > 2 else k[1] - k[0]
+
+def add_holds(keep, holds, speed=1.1):
+    """holds=[(masa_sumber, saat_output)] -> sisip potongan senyap dalam keep"""
+    for t, d in sorted(holds):
+        for i, k in enumerate(keep):
+            if len(k) == 2 and k[0] <= t <= k[1]:
+                keep[i:i + 1] = [x for x in ([k[0], t], [t, t, round(d * speed, 3)], [t, k[1]]) if len(x) > 2 or x[1] - x[0] > 0.001]
+                break
+        else: print("AMARAN: hold", t, "bukan dalam mana-mana potongan")
+    return keep
+
 def remap_words(words, keep, offset, speed=1.1):
     def remap(t):
         acc = 0.0
-        for a, b in keep:
-            if a <= t <= b: return offset + (acc + t - a) / speed
-            acc += b - a
+        for k in keep:
+            a, b = k[:2]
+            if len(k) == 2 and a <= t <= b: return offset + (acc + t - a) / speed
+            acc += plen(k)
         return None
     W = []
     for w0, w1, txt in words:
         m = (w0 + w1) / 2
-        seg = next(((a, b) for a, b in keep if a <= m <= b), None)
+        seg = next(((k[0], k[1]) for k in keep if len(k) == 2 and k[0] <= m <= k[1]), None)
         if not seg: continue
         W.append([txt, round(remap(max(w0, seg[0])), 3), round(remap(min(w1, seg[1])), 3), round(w0, 2)])
     return W
