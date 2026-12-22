@@ -172,6 +172,7 @@ Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi
 | Anastasya V2 (build+team) | POV masalah + pangkah < 1s, post 10 pagi | 143 | 16.2s (36%) | 16% | 11 | 2 | 0:01 | 60% |
 
 V2 pada ~2j: 180 views, purata 19.7s (44%), tonton habis 6.48%, 15 komen, 4 save, 6% trafik dari profile + 4.2% DM.
+V2 pada ~4j: 390 views (gelombang push KEDUA pada jam ke-4; V1 cuma satu gelombang), 42% purata, tonton habis 7.97%, 25 komen, 6 save.
 Rujukan lama: video 6 saat = 57% pada 0:03. Sasaran: ≥ 65%.
 Pengajaran setakat ni: hook masalah + cheat sheet naikkan tahan tonton (+62%), komen dan save.
 Saat 0–1 masih titik lemah → buang semua mukadimah suara, visual kejutan pada frame 0.
