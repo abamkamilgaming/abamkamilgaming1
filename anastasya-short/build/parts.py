@@ -171,7 +171,7 @@ PARTS = {
         cta_sub="<b>Siri Tsaritsa</b><br />Part 1–3 di profile",
         tags=[(g3(2, 0.0), 2.2, "SUPPORT", "TAP E"), (g3(3, 2.6), 2.2, "DPS", "HOLD E")],
         bubbles=[],
-        statcards=[(g3(1, 5.75), ("until", g3(1, 8.2)), "CRIT DMG", "+48%", g3(1, 6.82))],   # "crit" -> sebelum 610838
+        statcards=[(g3(1, 5.8), ("until", g3(1, 8.2)), "CRIT DMG", "+48%", g3(1, 6.82))],   # "crit" -> sebelum 610838
         stickers=[
                   (g3(2, 9.5), 1.7, "+16%|CRIT DMG", "c-gold", "SEMUA TEAMMATE"),
                   (g3(3, 9.1), 1.7, "+48%|CRIT DMG", "c-pink", ""),

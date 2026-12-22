@@ -399,8 +399,9 @@
       document.querySelectorAll(".scard").forEach((el) => {
         const s = +el.dataset.start, d = +el.dataset.duration, p = +el.dataset.pop, inner = el.querySelector(".sc-in"), val = el.querySelector(".sc-val");
         tl.fromTo(inner, { y: 60, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, s);
-        tl.fromTo(val, { scale: 1 }, { scale: 1.35, duration: 0.1, ease: "power2.out" }, p);
-        tl.to(val, { scale: 1, duration: 0.25, ease: "back.out(2)" }, p + 0.1);
+        tl.set(val, { opacity: 0, scale: 0.4 }, s);                     // nombor tunggu sampai "48%" disebut
+        tl.to(val, { opacity: 1, scale: 1.3, duration: 0.12, ease: "power2.out" }, p);
+        tl.to(val, { scale: 1, duration: 0.25, ease: "back.out(2)" }, p + 0.12);
         tl.to(inner, { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, s + d - 0.16);
       });
       // stickers
