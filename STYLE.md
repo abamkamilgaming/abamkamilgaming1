@@ -36,7 +36,7 @@ Rujukan: video tutorial gaya gelap-bercahaya (latar gelap + cahaya oren/merah ja
 - **Pil bawah (kesimpulan):** pil merah jambu (#ff2d6f) bercahaya, ayat pendek santai
   (cth. "Empat-empat kau kena kenal").
 - **Hook (0–2.4s):** baris 1 putih bercahaya, baris 2 besar gradient emas → oren dengan glow,
-  baris 3 pil merah jambu. Duduk dalam panel bawah, bukan atas muka.
+  baris 3 pil merah jambu. Duduk dalam panel bawah, bukan atas muka. Peraturan isi hook: lihat bahagian 4.
 
 ### Jenis kad penerangan (scene)
 Bila bercakap tentang sesuatu konsep, panel gameplay bertukar jadi kad. Isi muncul satu-satu
@@ -53,7 +53,79 @@ Bila bercakap tentang sesuatu konsep, panel gameplay bertukar jadi kad. Isi munc
   Ikon tersimpan dalam `tips-series/assets/img/` (resin/, items/: mora, heros-wit, primogem, intertwined).
 - **Fakta mesti betul.** Semak nilai item (cth. Original=1, Fragile=60, Condensed=40, Transient=60).
 
-## 4. Unsur lawak (kekal — ini identiti channel)
+## 4. Hook — 3 saat pertama (WAJIB, paling penting)
+
+Data akaun sendiri: viewers lari pada **0:01–0:02** (video 6 saat, Anastasya Video 1). Hook ialah
+benda nombor satu yang perlu dibaiki. Peraturan ni dari 12 video masterclass hook (Kallaway,
+"Hook Masterclass", "10 hooks that actually work", creator BM & Indonesia) + data kita sendiri.
+
+### 4.1 Dua tugas hook
+- **0–3s: tangkap perhatian** (orang berhenti scroll).
+- **4–8s: tahan perhatian** (orang nak tahu lagi → curiosity gap).
+
+### 4.2 Formula ayat pertama (suara)
+1. **Context dulu, terus.** Ayat pertama mesti beritahu video ni pasal apa (watak / masalah).
+   Lambat sebut context walaupun separuh ayat = skip naik mendadak. **Tiada mukadimah**:
+   jangan mula dengan "korang", "guys", "selepas 6 tahun…", "hari ni aku nak…".
+2. **Say what matters first.** ✗ "Ni 3 team untuk Tsaritsa kalau takde Mitya" →
+   ✓ "Takde Mitya? Ni ganti dia."
+3. **Lean (buat dia condong ke depan):** pain point, benda yang dia nak, bukti/angka, atau benda
+   mengejutkan.
+4. **Contrarian snapback (pilihan, paling power):** tarik ke arah lain dari jangkaan
+   ("Semua orang main dia DPS… salah.").
+5. **Curiosity gap + payoff promise** dalam saat 4–8: "…dan satu benda yang buat damage dia
+   naik dua kali ganda." Janji jawapan cepat & senang ("dalam 10 saat", "satu setting je").
+
+**Semak 4S sebelum rekod:** **Subject** jelas · **Stakes** ada (sakit/untung) · **Simple**
+(bahasa budak darjah 3) · **Super clear** (ayat pendek, aktif, padat).
+
+### 4.3 Jenis hook (contoh Genshin BM)
+| Jenis | Contoh |
+|---|---|
+| Masalah / POV (pain point) | "POV: dah pull Tsaritsa… tapi takde team sultan dia" |
+| Amaran / negative / stop | "Stop pull Tsaritsa kalau korang takde benda ni" |
+| Watch this before you X | "Tengok ni dulu sebelum korang pull Tsaritsa" |
+| Rahsia / secret | "Rahsia team F2P Tsaritsa yang orang tak cerita" |
+| Contradiction / contrarian | "Tsaritsa sebenarnya support paling teruk… kalau main macam ni" |
+| You are doing this wrong | "Korang main Tsaritsa salah mode" |
+| Mirroring (suara audience) | "Bang, takde Mitya boleh main Tsaritsa tak?" (tiru ayat komen sebenar) |
+| Soalan terus ke masalah | "Pernah tak burst Tsaritsa korang damage kecik je?" |
+| List / nombor spesifik | "3 ganti Danica kalau korang F2P" |
+| Scenario injection | "Jangan habiskan primogem lagi. Buat ni dulu." |
+| Here's what no one told you | "Benda pasal Tsaritsa yang HoYo tak bagitau" |
+
+### 4.4 Driver (kenapa orang terus tengok)
+- **Familiarity:** muka/watak yang orang kenal mesti nampak pada frame 0 (Tsaritsa, ikon watak).
+- **Novelty:** sudut baru, bukan "dia dah keluar" yang ratusan creator dah buat.
+- **Contrast:** jurang antara jangkaan dan apa kau cakap.
+- **Authority:** bukti visual — nombor damage besar, skrin build, setup bersih.
+
+### 4.5 Text hook (tulisan atas skrin)
+- Ada pada **frame 0** — jangan animasi masuk perlahan; orang baca lebih cepat dari dengar.
+- **3–7 perkataan, maksimum 2 baris.** Pecah baris ikut frasa (jangan pisah perkataan yang dibaca
+  bersama).
+- **Spesifik:** "70K damage" > "damage besar", "3 watak" > "beberapa watak".
+- **Power word** 1–3 perkataan (TAKDE, SALAH, STOP, RAHSIA, F2P, SULTAN, JANGAN).
+- **Tiada koma/noktah** (kecuali tanda petik / kurungan dan "…" untuk suspens). Tiada perkataan
+  sambung (dan, tapi, oleh itu) melainkan perlu untuk makna.
+- Font sangat senang baca. Jangan tutup mata atau mulut.
+- Letak **imej yang mewakili topik** bersama text (ikon watak, pangkah merah, nombor damage).
+- **Satu sumber bacaan sahaja masa hook:** tiada subtitle semasa text hook (subtitle mula selepas
+  hook habis). Visual masalah (cth. pangkah merah) mesti muncul **bawah 1 saat**.
+
+### 4.6 Checklist hook (wajib sebelum preview)
+- [ ] Context disebut dalam 3 perkataan pertama (suara) dan nampak pada frame 0 (visual + text)
+- [ ] Ada stakes (masalah / untung) — bukan sekadar pengumuman
+- [ ] Text hook 3–7 perkataan, ≤2 baris, tiada subtitle bersaing
+- [ ] Visual masalah/bukti muncul < 1s
+- [ ] Curiosity gap / payoff promise dalam saat 4–8
+- [ ] Sudut baru (bukan hook "perayaan" yang semua orang guna)
+
+### 4.7 CTA komen kata kunci (pilihan)
+"Komen TEAM, aku DM cheat sheet" — komen pendek senang ditulis, naikkan engagement. Hanya guna
+kalau betul-betul akan balas/DM.
+
+## 5. Unsur lawak (kekal — ini identiti channel)
 
 Gaya rujukan: Doro44 / Thejonathon (lawak) + SultanRiq (gaming explainer).
 
@@ -63,13 +135,13 @@ Gaya rujukan: Doro44 / Thejonathon (lawak) + SultanRiq (gaming explainer).
 - **SFX:** vine boom, ping, whoosh untuk badge, illuminati, sad violin, dll. dari folder "Sound Effects".
 - **Lagu latar** perlahan (vol ~0.06) dari koleksi rujukan.
 
-## 5. Interaksi penonton
+## 6. Interaksi penonton
 
 - Soalan penonton naik sebagai **bubble chat** gaya TikTok (kad putih, avatar, nama merah, chip "TANYA").
 - Soalan utama siri (cth. naufal ed: "Bang, saya baru main Genshin…") keluar sejurus lepas hook.
 - Soalan live chat lain → nama "live chat".
 
-## 6. Suntingan audio & visual
+## 7. Suntingan audio & visual
 
 - Transcribe dulu (Whisper, word timestamps) sebelum letak apa-apa grafik.
 - Buang awkward pause (jurang > 0.28s dipendekkan ke 0.12s) dan ayat berulang.
@@ -77,13 +149,15 @@ Gaya rujukan: Doro44 / Thejonathon (lawak) + SultanRiq (gaming explainer).
 - Colour grade: kontras dalam, highlight ditekan, warna lebih hidup; gameplay sikit bloom.
 - Kurangkan pantulan skrin pada spek mata **tanpa ubah muka, ekspresi, tekstur kulit atau badan**.
 
-## 7. Penutup (CTA) — 2.8 saat terakhir
+## 8. Penutup (CTA) — 2.8 saat terakhir
 
 Kad gelap dalam panel bawah: avatar, **"AbamKamil Gaming"**, "for more tips & trick Genshin Impact",
 butang merah **+ FOLLOW** → bertukar **✓ FOLLOWING**, dengan tangan menunjuk.
 
-## 8. Proses kerja
+## 9. Proses kerja
 
-1. Transcribe → pecah ikut topik → tetapkan hook paling kuat setiap part.
+1. Transcribe → pecah ikut topik → tetapkan hook paling kuat setiap part (lulus checklist 4.6).
 2. Tunjuk **preview dulu** (storyboard / draf) — jangan render final tanpa kebenaran.
 3. Render final hanya selepas diluluskan.
+4. Lepas post: semak retention 0:03, save dan share (bukan views je). Kalau lari pada 0:01–0:02,
+   hook yang perlu dibaiki dulu sebelum video seterusnya.

@@ -1,6 +1,6 @@
 # AbamKamil Gaming — video editing repo
 
-- **Editing style:** always follow `STYLE.md` for any new video edit (layout, premium motion
+- **Editing style:** always follow `STYLE.md` (section 4 = hook rules; use the `hook-check` skill for every script/hook) for any new video edit (layout, premium motion
   graphics, humour elements, CTA, workflow). The user writes in casual Malay; reply in casual Malay.
 - **Reference implementation:** `tips-series/` (HyperFrames 0.9.46 pipeline).
   - `build/cut.py` — cut, tighten pauses, de-glare glasses, B-roll → `assets/pN/`

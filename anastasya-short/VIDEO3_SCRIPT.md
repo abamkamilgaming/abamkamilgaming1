@@ -15,7 +15,8 @@ Video rujukan TikTok @kazariwithamask (dipilih user sebagai sumber dipercayai). 
 
 ## Skrip talking head (casual, ~45s lepas speed 1.1x)
 1. HOOK (POV: "DAMAGE TSARITSA KAU KECIK... SEBAB SALAH MODE")
-   "Damage Tsaritsa korang kecik? Mungkin korang main mode salah."
+   "Damage Tsaritsa korang kecik? Sebab korang main mode salah. Ni cara betul, 30 saat je."
+   (STYLE.md 4: context dulu, stakes, contrarian, payoff promise; "mungkin" dibuang sebab lemahkan hook)
 2. "Tsaritsa ni ada dua mode. Tap E, support. Hold E, DPS. Dua-dua ada lokap."
 3. SUPPORT: "Tap E, dia keluarkan crown, ikut siapa on-field. Lepas burst, swap dia keluar, dia masuk lokap,
    tapi semua teammate dapat Crit DMG sampai 16 peratus. Bila dia bebas, swap balik, terus nuke."
