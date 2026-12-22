@@ -60,6 +60,15 @@
         background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(10,6,8,0.55), rgba(0,0,0,0) 75%); }
       #hk1 { font-family: var(--font-cap); font-weight: 900; font-size: 38px; color: #fff; -webkit-text-stroke: 0;
         text-shadow: 0 0 26px rgba(255,255,255,0.55), 0 6px 18px rgba(0,0,0,0.7); letter-spacing: -0.01em; }
+      /* hook besar: bayang gelap penuh lebar atas gameplay supaya teks timbul walaupun burst putih silau */
+      #hook.big { top: 1440px; height: 420px; }
+      #hook.big::before { left: -40px; right: -40px; top: -120px; bottom: auto; height: 600px;
+        background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.74) 60%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0) 100%); }
+      #hook.big #hook-in { gap: 4px; }
+      #hook.big .hk-row { flex-direction: column; gap: 10px; }
+      #hook.big #hk1 { font-size: 64px; text-shadow: 0 4px 0 #000, 0 0 24px rgba(0,0,0,0.9); }
+      #hook.big #hk2 { font-size: 150px; line-height: 0.95; }
+      #hook.big #hk3 { font-size: 50px; }
       .hk-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
       #hk2 { font-family: var(--font-cap); font-weight: 900; font-size: 72px; margin-top: 0; -webkit-text-stroke: 0; letter-spacing: -0.02em;
         background: linear-gradient(180deg, #fff3c4 0%, #ffc24a 45%, #ff7a1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -247,7 +256,7 @@
 {{HL}}
       <div id="badge"><div id="badge-in"><span class="pt">{{BADGE_PT}}</span><span class="lb">{{BADGE_LB}}</span></div></div>
 
-      <div id="hook" class="clip" data-start="0" data-duration="{{HOOK_DUR}}" data-track-index="4">
+      <div id="hook" class="clip{{HOOK_CLS}}" data-start="0" data-duration="{{HOOK_DUR}}" data-track-index="4">
         <div id="hook-in">
           <span class="hk" id="hk1">{{HK1}}</span>
           <div class="hk-row"><span class="hk" id="hk2">{{HK2}}</span><span class="hk" id="hk3">{{HK3}}</span></div>
