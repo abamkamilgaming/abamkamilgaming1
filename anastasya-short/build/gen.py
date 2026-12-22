@@ -343,7 +343,8 @@ for i, e in enumerate(S.get("hl", [])):
             print(f"AMARAN: potongan B-roll {rt(a):.2f}s masuk dalam highlight {i} ({t:.2f}-{t + d:.2f}s)")
     inner = "" if r <= 0 else (
         shape +
-        f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>'
+        (f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy - rr - 136:.0f}px">&#11015;</div>' if not lab else   # tiada label: anak panah dari atas (tak tutup muka watak)
+         f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>') +
         f'<div class="hl-lab" style="top:{min(1480, max(1140, cy + rr + 150)):.0f}px">{esc(lab)}</div>')
     P.append(f'      <div id="hl-{i}" class="clip hl" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="17">{inner}</div>')
 hl_html = "\n".join(P)
