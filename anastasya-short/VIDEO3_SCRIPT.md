@@ -21,14 +21,15 @@ Rekod klip 1 dalam 3 versi (STYLE.md 4.5f). Bridge hook ditanda [BRIDGE].
      frame 0: burst mod DPS, ikon 3 teammate dikunci, nombor damage melonjak ke 70K dalam < 1s):
      "Damage Tsaritsa korang kecik? Korang belum guna trick lokap dia."
      Tahan (4-8s): "Satu mode kunci team sendiri, Crit DMG naik 48 peratus. Satu lagi, dia yang masuk
-     lokap. Yang mana korang patut guna? 30 saat je."
+     lokap. Yang mana korang patut guna? 30 saat je. Mula dengan support."
    - A (pain + contrarian, POV "DAMAGE TSARITSA KAU KECIK... SEBAB SALAH MODE"):
      "Damage Tsaritsa korang kecik? Sebab korang main mode salah. Ni cara betul, 30 saat je."
    - B (curiosity + shock, text "TSARITSA KUNCI TEAM SENDIRI"):
      "Tsaritsa boleh masukkan team sendiri dalam lokap. Dan sebab tu damage dia gila."
    - C (contrarian, text "BUKAN DPS BUKAN SUPPORT"):
      "Tsaritsa ni bukan DPS. Bukan support. Dia dua-dua, kalau korang tahu cara ni."
-2. "Tsaritsa ni ada dua mode. Tap E, support. Hold E, DPS. Dua-dua ada lokap. Mula dengan support."
+2. (Hanya kalau guna hook A/B/C) "Tsaritsa ni ada dua mode. Tap E, support. Hold E, DPS. Dua-dua ada lokap."
+   Dengan hook UTAMA, klip 2 tak perlu (ayat "tahan" dah terangkan dua mode). Akhiri klip 1 dengan "Mula dengan support."
 3. SUPPORT: "Tap E, dia keluarkan crown, ikut siapa on-field. Lepas burst, swap dia keluar, dia masuk lokap,
    tapi semua teammate dapat Crit DMG sampai 16 peratus. Bila dia bebas, swap balik, terus nuke."
 4. DPS: [BRIDGE] "Tapi mode DPS dia lagi gila." "Hold E, dia jalan atas air. Burst dia, tiga-tiga teammate
