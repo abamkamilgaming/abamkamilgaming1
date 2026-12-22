@@ -145,7 +145,7 @@ PARTS = {
         num=3,
         offs=OFFS3,
         smooth=0.75,                               # skin smoothing lembut (build/smooth.py)
-        segs=[[g3(1, 0.8), g3(1, 14.4)],                    # damage kecik? trick lokap, crit 48%, dua mode, mula support
+        segs=[[g3(1, 1.42), g3(1, 14.4)],                    # mula tepat sebelum "Damage" (buang bunyi telan air liur 1.02-1.35s)
               [g3(2, 0.0), g3(2, 14.6)],                    # support: tap E crown ... terus nuke
               [g3(3, 0.0), g3(3, 14.8)],                    # DPS: hold E, burst, lokap 3 teammate, 48%, 5 NA + skill 3x
               [g3(4, 0.0), g3(4, 13.9)],                    # cheat sheet (habis tepat lepas "2000", buang "minimum")
@@ -179,7 +179,7 @@ PARTS = {
         memes=[(g3(1, 8.45), "flash", 0.15), (g3(2, 13.58), "flash", 0.25), (g3(2, 13.58), "zoom", 1.1),
                (g3(3, 5.7), "flash", 0.2), (g3(3, 9.1), "zoom", 0.9)],
         vfx=[],
-        sfx=[(g3(1, 0.8), "impact-bass-1", 0.3), (g3(1, 7.7), "pop", 0.4), (g3(1, 8.45), "vine-boom-meme", 0.6), (g3(1, 9.75), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
+        sfx=[(g3(1, 7.7), "pop", 0.4), (g3(1, 8.45), "vine-boom-meme", 0.6), (g3(1, 9.75), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
              (g3(2, 9.5), "pop", 0.4), (g3(2, 13.58), "impact-bass-1", 0.45), (g3(2, 13.58), "vine-boom-meme", 0.6), (g3(3, 5.7), "glitch-1", 0.4),
              (g3(3, 9.1), "vine-boom-meme", 0.45), (g3(4, 2.1), "sparkle", 0.35), (g3(4, 12.2), "ping", 0.4)],
         # gameplay B-roll (gp.mp4 PS5): 745 = burst DPS, 541K + 3 teammate dalam sangkar; 733 = nuke 610K; 687 = burst Tsaritsa
@@ -197,7 +197,7 @@ PARTS = {
               (g3(1, 13.4), "cover", 0.5), (g3(2, 4.0), "cover", 0.5), (g3(2, 6.0), "cover", 0.9), (g3(2, 7.55), "cover", 0.5),
               (g3(3, 5.7), "cover", 0.95), (g3(3, 10.4), "cover", 0.5), (g3(4, 0.0), "cover", 0.45)],
         # highlight full screen: (src, durasi, x, y, jejari, label, zoom) dalam piksel gameplay 1920x1080; jejari 0 = full screen je
-        hl=[(g3(1, 0.8), 1.62, 840, 260, 0, "", 1.0),                        # hook: full screen gameplay 541207 sampai habis "Damage Tsaritsa kecik?" (suara tetap jalan, muka masuk lepas tu)
+        hl=[(g3(1, 1.42), 1.3, 840, 260, 0, "", 1.0),                        # hook: full screen gameplay 541207 sampai habis "Damage Tsaritsa kecik?" (suara tetap jalan, muka masuk lepas tu)
             (g3(1, 8.2), 2.0, 1200, 380, 0, "", 1.0),                       # 610,838 slow-mo full screen
             (g3(1, 10.0), 2.0, 1670, 475, 105, "3 TEAMMATE DALAM LOKAP", 1.6, (175, 108)),  # "satu kunci team" (petak 3 sangkar)
             (g3(1, 11.7), 2.0, 1635, 330, 45, "TSARITSA DALAM LOKAP", 1.9, (145, 45)),      # "satu dia masuk lokap" (petak sangkar Anastasya)

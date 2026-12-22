@@ -6,7 +6,8 @@ def tighten(words, segs, drops, maxgap=0.28, keepgap=0.12):
         a, b = seg[:2]
         if len(seg) > 2 and seg[2] == "raw":
             keep.append([a, b]); continue
-        ws = [w for w in words if w[0] >= a - 0.05 and (w[0] + w[1]) / 2 <= b]
+        # perkataan yang bermula sebelum seg (cth. whisper campur bunyi mulut) tapi habis dalam seg: kekalkan, potong pada a
+        ws = [[max(w[0], a), w[1], w[2]] for w in words if w[1] > a + 0.15 and (max(w[0], a) + w[1]) / 2 <= b]
         if not ws: continue
         a = max(a, ws[0][0] - 0.06); b = min(b, ws[-1][1] + 0.12)
         cur = a
