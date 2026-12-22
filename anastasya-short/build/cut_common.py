@@ -33,6 +33,7 @@ def add_holds(keep, holds, speed=1.1):
     for t, d in sorted(holds):
         for i, k in enumerate(keep):
             if len(k) == 2 and k[0] <= t <= k[1]:
+                if k[1] - t < 0.4: t = k[1]               # jangan tinggal serpihan pendek lepas hold (nampak macam glitch)
                 keep[i:i + 1] = [x for x in ([k[0], t], [t, t, round(d * speed, 3)], [t, k[1]]) if len(x) > 2 or x[1] - x[0] > 0.001]
                 break
         else: print("AMARAN: hold", t, "bukan dalam mana-mana potongan")

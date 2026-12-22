@@ -155,7 +155,7 @@ PARTS = {
              "antara": "atas", "saya,": "air,", "daugang,": "dorang,", "kau": "korang", "orang": "", "-fill,": "-field,",
              "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu"},
         hook=("DAMAGE TSARITSA KECIK?", "541K DAMAGE", "GUNA TRICK LOKAP"),
-        hook_dur=3.4,
+        hook_dur=2.6,
         # ruang nafas (masa sumber, saat): suara berhenti kejap, gameplay / highlight full screen terus main supaya viewers sempat hadam
         holds=[(g3(1, 8.5), 1.0),     # lepas "48%": 610,838 slow-mo
                (g3(1, 11.16), 0.6),   # lepas "satu kunci team": petak 3 sangkar
@@ -171,7 +171,8 @@ PARTS = {
         cta_sub="<b>Siri Tsaritsa</b><br />Part 1–3 di profile",
         tags=[(g3(2, 0.0), 2.2, "SUPPORT", "TAP E"), (g3(3, 2.6), 2.2, "DPS", "HOLD E")],
         bubbles=[],
-        stickers=[(g3(1, 7.7), 0.5, "+48%|CRIT DMG", "c-pink", ""),
+        statcards=[(g3(1, 5.75), ("until", g3(1, 8.2)), "CRIT DMG", "+48%", g3(1, 6.82))],   # "crit" -> sebelum 610838
+        stickers=[
                   (g3(2, 9.5), 1.7, "+16%|CRIT DMG", "c-gold", "SEMUA TEAMMATE"),
                   (g3(3, 9.1), 1.7, "+48%|CRIT DMG", "c-pink", ""),
                   (g3(5, 0.0), 2.6, "DPS|ATAU SUPPORT?", "c-gold", "KOMEN BAWAH"),
@@ -187,7 +188,7 @@ PARTS = {
         memes=[(g3(1, 8.45), "flash", 0.15), (g3(2, 13.58), "flash", 0.25), (g3(2, 13.58), "zoom", 1.1),
                (g3(3, 5.7), "flash", 0.2), (g3(3, 9.1), "zoom", 0.9)],
         vfx=[],
-        sfx=[(g3(1, 7.7), "pop", 0.4), (g3(1, 8.45), "vine-boom-meme", 0.6), (g3(1, 9.75), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
+        sfx=[(g3(1, 5.75), "whoosh-short", 0.35), (g3(1, 6.82), "pop", 0.45), (g3(1, 8.45), "vine-boom-meme", 0.6), (g3(1, 9.75), "whoosh-short", 0.4), (g3(1, 11.4), "glitch-1", 0.35), (g3(2, 6.2), "glitch-1", 0.35),
              (g3(2, 9.5), "pop", 0.4), (g3(2, 13.58), "impact-bass-1", 0.45), (g3(2, 13.58), "vine-boom-meme", 0.6), (g3(3, 5.7), "glitch-1", 0.4),
              (g3(3, 9.1), "vine-boom-meme", 0.45), (g3(4, 2.1), "sparkle", 0.35), (g3(4, 12.2), "ping", 0.4)],
         # gameplay B-roll (gp.mp4 PS5): 745 = burst DPS, 541K + 3 teammate dalam sangkar; 733 = nuke 610K; 687 = burst Tsaritsa

@@ -355,8 +355,18 @@ T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "
 hk = S["hook"]
 T["cta_face"] = WJ["dur_main"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
+# stat card: duduk atas dada (bawah dagu) dalam panel muka, tak tutup muka & tak tutup gameplay
+scard_html = ""
+for k, sc in enumerate(S.get("statcards", [])):
+    a, b, lab, val = sc[:4]
+    t0 = rt(a); t1 = rt(b[1]) if isinstance(b, tuple) else rt(b)
+    pop = rt(sc[4]) if len(sc) > 4 else t0
+    scard_html += (f'      <div id="sc-{k}" class="clip scard" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-pop="{f(pop)}" data-track-index="9">'
+                   f'<div class="sc-in"><span class="sc-lab">{esc(lab)}</span><span class="sc-val">{esc(val)}</span></div></div>\n')
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
+
              "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": vfx_html, "{{HOOK_DUR}}": f(HOOK), "{{HOOK_CLS}}": " big" if S.get("hook_big") else "",
+             "{{SCARD}}": scard_html,
              "{{HK1}}": esc(hk[0]), "{{HK2}}": esc(hk[1]), "{{HK3}}": esc(hk[2]), "{{TAGS}}": tag_html, "{{HL}}": hl_html, "{{AVATAR}}": S.get("avatar", "abamkamil"), "{{SCENES}}": scene_html, "{{BUBBLES}}": bub_html,
              "{{STICKERS}}": stk_html, "{{CAPTIONS}}": cap_html, "{{CTA_START}}": f(CTA), "{{CTA_DUR}}": f(TOTAL - CTA),
              "{{MUSIC}}": S["music"][0], "{{MUSIC_OFF}}": f(S["music"][1]), "{{MUSIC_VOL}}": str(S["music"][2]),

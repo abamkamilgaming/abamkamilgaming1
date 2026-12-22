@@ -208,6 +208,15 @@
       .w.p { color: var(--cyan); }
       .w + .w { margin-left: 0.26em; }
 
+      /* ---- stat card (atas dada, panel muka) ---- */
+      .scard { position: absolute; left: 0; right: 0; top: 600px; height: 160px; z-index: 62; text-align: center; }
+      .sc-in { display: inline-flex; align-items: center; gap: 22px; padding: 14px 34px 16px 18px; border-radius: 26px;
+        background: linear-gradient(180deg, rgba(20,14,40,0.92), rgba(8,6,20,0.92)); border: 4px solid var(--pink);
+        box-shadow: 0 0 34px rgba(255,80,170,0.55), 0 10px 0 rgba(0,0,0,0.55); transform-origin: 50% 50%; }
+      .sc-lab { font-family: var(--font-cap); font-weight: 900; font-size: 46px; color: #fff; background: var(--pink);
+        border-radius: 16px; padding: 6px 18px 8px; }
+      .sc-val { font-family: var(--font-display); font-size: 104px; line-height: 1; color: var(--gold);
+        -webkit-text-stroke: 5px #000; paint-order: stroke fill; text-shadow: 0 6px 0 #000; }
       /* ---- stickers ---- */
       .stk { position: absolute; left: 0; right: 0; height: 330px; z-index: 78; text-align: center; }
       .stk-in { position: absolute; left: 60px; right: 140px; top: 0; transform-origin: 50% 50%; }
@@ -256,6 +265,7 @@
 {{VFX}}
 {{SCENES}}
 {{HL}}
+{{SCARD}}
       <div id="badge"><div id="badge-in"><span class="pt">{{BADGE_PT}}</span><span class="lb">{{BADGE_LB}}</span></div></div>
 
       <div id="hook" class="clip{{HOOK_CLS}}" data-start="0" data-duration="{{HOOK_DUR}}" data-track-index="4">
@@ -384,6 +394,14 @@
         tl.fromTo(inner, { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, s);
         tl.to(inner, { y: -8, duration: Math.max(0.2, d - 0.5), ease: "sine.inOut" }, s + 0.32);
         tl.to(inner, { opacity: 0, scale: 0.85, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+      // stat card: masuk bila "crit" disebut, nombor pop bila "48%" disebut
+      document.querySelectorAll(".scard").forEach((el) => {
+        const s = +el.dataset.start, d = +el.dataset.duration, p = +el.dataset.pop, inner = el.querySelector(".sc-in"), val = el.querySelector(".sc-val");
+        tl.fromTo(inner, { y: 60, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, s);
+        tl.fromTo(val, { scale: 1 }, { scale: 1.35, duration: 0.1, ease: "power2.out" }, p);
+        tl.to(val, { scale: 1, duration: 0.25, ease: "back.out(2)" }, p + 0.1);
+        tl.to(inner, { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, s + d - 0.16);
       });
       // stickers
       document.querySelectorAll(".stk").forEach((el, i) => {
