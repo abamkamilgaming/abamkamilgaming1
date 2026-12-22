@@ -61,13 +61,14 @@
       #hk1 { font-family: var(--font-cap); font-weight: 900; font-size: 38px; color: #fff; -webkit-text-stroke: 0;
         text-shadow: 0 0 26px rgba(255,255,255,0.55), 0 6px 18px rgba(0,0,0,0.7); letter-spacing: -0.01em; }
       /* hook besar: bayang gelap penuh lebar atas gameplay supaya teks timbul walaupun burst putih silau */
-      #hook.big { top: 1440px; height: 420px; }
-      #hook.big::before { left: -40px; right: -40px; top: -120px; bottom: auto; height: 600px;
-        background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.74) 60%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0) 100%); }
+      /* paras mata: terus bawah muka, dalam zon selamat TikTok (bukan bahagian bawah yang ditutup caption/butang) */
+      #hook.big { top: 806px; height: 330px; }
+      #hook.big::before { left: -40px; right: -40px; top: -26px; bottom: auto; height: 420px;
+        background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 62%, rgba(0,0,0,0.35) 84%, rgba(0,0,0,0) 100%); }
       #hook.big #hook-in { gap: 4px; }
       #hook.big .hk-row { flex-direction: column; gap: 10px; }
       #hook.big #hk1 { font-size: 64px; text-shadow: 0 4px 0 #000, 0 0 24px rgba(0,0,0,0.9); }
-      #hook.big #hk2 { font-size: 150px; line-height: 0.95; }
+      #hook.big #hk2 { font-size: 128px; line-height: 0.95; white-space: nowrap; }
       #hook.big #hk3 { font-size: 50px; }
       .hk-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
       #hk2 { font-family: var(--font-cap); font-weight: 900; font-size: 72px; margin-top: 0; -webkit-text-stroke: 0; letter-spacing: -0.02em;
@@ -298,6 +299,7 @@
       // gameplay framing: cover (focus 0..1) or fit
       T.game.forEach((g) => {
         if (g.mode === "fit") tl.set("#game", { left: 0, top: 266, width: 1080, height: 608 }, g.t);
+        else if (g.mode === "down") tl.set("#game", { left: -947 * g.focus, top: 330, width: 2027, height: 1140 }, g.t);  // ruang untuk hook di atas
         else tl.set("#game", { left: -947 * g.focus, top: 0, width: 2027, height: 1140 }, g.t);
       });
       tl.fromTo("#gamewrap", { scale: 1.0 }, { scale: 1.06, duration: T.dur, ease: "none" }, 0);
@@ -306,10 +308,10 @@
       (T.hl || []).forEach((h, i) => {
         const el = "#hl-" + i;
         tl.set("#gamebox", { top: 0, height: 1920 }, h.t);
-        tl.set("#game", { left: h.left, top: 0, width: 3413, height: 1920 }, h.t);
+        tl.set("#game", h.box, h.t);
         tl.set(["#facebox", "#seam", "#badge"], { opacity: 0 }, h.t);
         tl.set(el, { opacity: 0 }, h.t);
-        [0, 1, 2].forEach((k) => {
+        if (h.ring) [0, 1, 2].forEach((k) => {
           tl.set(el, { opacity: 1 }, h.t + 0.08 + 0.4 * k);
           if (k < 2) tl.set(el, { opacity: 0 }, h.t + 0.08 + 0.4 * k + 0.26);
         });

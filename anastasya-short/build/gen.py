@@ -287,8 +287,9 @@ sfx = [(0.0, "impact-bass-1", 0.5), (0.0, "whoosh", 0.35)]
 for a, b in TAGWIN: sfx.append((a - 0.05, "whoosh-short", 0.4))
 for b in S.get("bubbles", []): sfx.append((0.0 if b[0] is None else rt(b[0]), "pop", 0.5))
 for src, name, vol in S.get("sfx", []): sfx.append((rt(src), name, vol))
-for src, d, *_ in S.get("hl", []):
-    for k in range(3): sfx.append((rt(src) + 0.08 + 0.4 * k, "blink", 0.55))
+for src, d, sx, sy, r, *_ in S.get("hl", []):
+    if r > 0:
+        for k in range(3): sfx.append((rt(src) + 0.08 + 0.4 * k, "blink", 0.55))
 sfx.append((CTA, "whoosh", 0.4)); sfx.append((CTA + 1.5, "notification", 0.45))
 P = []
 for i, (t, n, v) in enumerate(sorted(sfx)):
@@ -317,17 +318,20 @@ def game_at(t):
     return ({"left": 0, "top": 266, "width": 1080, "height": 608} if cur[1] == "fit"
             else {"left": round(-947 * cur[2], 1), "top": 0, "width": 2027, "height": 1140})
 HLS, P = [], []
-FS = 1920 / 1080
-for i, (src, d, sx, sy, r, lab) in enumerate(S.get("hl", [])):
-    t = rt(src)
-    left = min(0.0, max(1080 - 1920 * FS, 540 - sx * FS))
+# hl=[(src, durasi, x, y, jejari, label[, zoom])]: jejari 0 = full screen sahaja (tiada bulatan / blink)
+for i, e in enumerate(S.get("hl", [])):
+    src, d, sx, sy, r, lab = e[:6]; zm = e[6] if len(e) > 6 else 1.0
+    t = rt(src); FS = 1920 / 1080 * zm; W, H = 1920 * FS, 1080 * FS
+    left = min(0.0, max(1080 - W, 540 - sx * FS)); top = min(0.0, max(1920 - H, 960 - sy * FS))
     sc = 1 + 0.06 * t / DUR                                   # #gamewrap zoom perlahan (origin tengah)
-    cx = 540 + (left + sx * FS - 540) * sc; cy = 960 + (sy * FS - 960) * sc; rr = r * FS * sc
-    HLS.append({"t": t, "d": d, "left": round(left, 1), "rest": game_at(t + d)})
-    P.append(f'      <div id="hl-{i}" class="clip hl" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="17">'
-             f'<div class="hl-ring" style="left:{cx - rr:.0f}px;top:{cy - rr:.0f}px;width:{2 * rr:.0f}px;height:{2 * rr:.0f}px"></div>'
-             f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>'
-             f'<div class="hl-lab" style="top:{max(1480, cy + rr + 150):.0f}px">{esc(lab)}</div></div>')
+    cx = 540 + (left + sx * FS - 540) * sc; cy = 960 + (top + sy * FS - 960) * sc; rr = r * FS * sc
+    HLS.append({"t": t, "d": d, "box": {"left": round(left, 1), "top": round(top, 1), "width": round(W, 1), "height": round(H, 1)},
+                "rest": game_at(t + d), "ring": r > 0})
+    inner = "" if r <= 0 else (
+        f'<div class="hl-ring" style="left:{cx - rr:.0f}px;top:{cy - rr:.0f}px;width:{2 * rr:.0f}px;height:{2 * rr:.0f}px"></div>'
+        f'<div class="hl-arrow" style="left:{cx - 60:.0f}px;top:{cy + rr + 6:.0f}px">&#11014;</div>'
+        f'<div class="hl-lab" style="top:{min(1480, max(1140, cy + rr + 150)):.0f}px">{esc(lab)}</div>')
+    P.append(f'      <div id="hl-{i}" class="clip hl" data-start="{f(t)}" data-duration="{f(d)}" data-track-index="17">{inner}</div>')
 hl_html = "\n".join(P)
 memes = [{"t": rt(src), "kind": k, "d": d} for src, k, d in S.get("memes", [])]
 game = [{"t": 0 if src is None else rt(src), "mode": m, "focus": fo} for src, m, fo in S.get("game", [(None, "cover", 0.5)])]
