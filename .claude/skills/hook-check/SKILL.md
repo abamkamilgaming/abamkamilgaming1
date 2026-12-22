@@ -15,6 +15,11 @@ Source of truth: `STYLE.md` section 4 (Hook). Read it before you start.
    (3–7 words, ≤2 lines, no commas), and the frame-0 visual (familiar character + proof/problem
    visual that lands < 1s).
 4. Add the hold line for seconds 4–8 (curiosity gap + payoff promise).
+4b. Tag each option with its psychological hook (curiosity / shock / pain / contrarian) and make
+    sure the first second delivers exactly what the text hook promises.
+4c. For the rest of the script, write a bridge hook line at every section change and keep a
+    payoff for the end. Flag any talking-head stretch over ~3s without a visual change.
+4d. Ask the user to record all 2–3 hook variants as separate takes.
 5. Score every option against the 4S check (Subject, Stakes, Simple, Super clear) and the
    STYLE.md 4.6 checklist; recommend one and say why.
 

@@ -14,17 +14,27 @@ Video rujukan TikTok @kazariwithamask (dipilih user sebagai sumber dipercayai). 
 - Talent: normal attack boleh kekal level 1; naikkan skill dulu untuk DPS, burst dulu untuk support.
 
 ## Skrip talking head (casual, ~45s lepas speed 1.1x)
-1. HOOK (POV: "DAMAGE TSARITSA KAU KECIK... SEBAB SALAH MODE")
-   "Damage Tsaritsa korang kecik? Sebab korang main mode salah. Ni cara betul, 30 saat je."
-   (STYLE.md 4: context dulu, stakes, contrarian, payoff promise; "mungkin" dibuang sebab lemahkan hook)
-2. "Tsaritsa ni ada dua mode. Tap E, support. Hold E, DPS. Dua-dua ada lokap."
+Rekod klip 1 dalam 3 versi (STYLE.md 4.5f). Bridge hook ditanda [BRIDGE].
+
+1. HOOK — rekod 3 versi:
+   - A (pain + contrarian, POV "DAMAGE TSARITSA KAU KECIK... SEBAB SALAH MODE"):
+     "Damage Tsaritsa korang kecik? Sebab korang main mode salah. Ni cara betul, 30 saat je."
+   - B (curiosity + shock, text "TSARITSA KUNCI TEAM SENDIRI"):
+     "Tsaritsa boleh masukkan team sendiri dalam lokap. Dan sebab tu damage dia gila."
+   - C (contrarian, text "BUKAN DPS BUKAN SUPPORT"):
+     "Tsaritsa ni bukan DPS. Bukan support. Dia dua-dua, kalau korang tahu cara ni."
+2. "Tsaritsa ni ada dua mode. Tap E, support. Hold E, DPS. Dua-dua ada lokap. Mula dengan support."
 3. SUPPORT: "Tap E, dia keluarkan crown, ikut siapa on-field. Lepas burst, swap dia keluar, dia masuk lokap,
    tapi semua teammate dapat Crit DMG sampai 16 peratus. Bila dia bebas, swap balik, terus nuke."
-4. DPS: "Hold E, dia jalan atas air. Burst dia, tiga-tiga teammate masuk lokap, dia curi buff dorang,
-   Crit DMG naik 48 peratus. Lima normal attack lepaskan dorang, lepas tu special skill tiga kali."
-5. CHEAT SHEET: "Screenshot ni. Nak dia on-field, main DPS, naikkan skill dulu. Nak watak lain on-field,
-   main support, naikkan burst dulu. Attack kena 2000."
+4. DPS: [BRIDGE] "Tapi mode DPS dia lagi gila." "Hold E, dia jalan atas air. Burst dia, tiga-tiga teammate
+   masuk lokap, dia curi buff dorang, Crit DMG naik 48 peratus. Lima normal attack lepaskan dorang,
+   lepas tu special skill tiga kali."
+5. CHEAT SHEET: [BRIDGE] "So korang patut main yang mana? Senang je. Screenshot ni." "Nak dia on-field,
+   main DPS, naikkan skill dulu. Nak watak lain on-field, main support, naikkan burst dulu. Attack kena 2000."
 6. CTA: "Korang main dia DPS ke support? Komen bawah. Link download dekat bio. Follow!"
+
+Visual: tiada talking head > 3s tanpa perubahan (kad, gameplay, nombor). Frame 0 = nombor damage kecik
+vs besar (shock). Payoff = cheat sheet di hujung.
 
 ## Footage gameplay (trial)
 - Tap E: crown ikut watak on-field + serangan crown

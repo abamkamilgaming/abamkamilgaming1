@@ -100,6 +100,14 @@ benda nombor satu yang perlu dibaiki. Peraturan ni dari 12 video masterclass hoo
 - **Contrast:** jurang antara jangkaan dan apa kau cakap.
 - **Authority:** bukti visual — nombor damage besar, skrin build, setup bersih.
 
+### 4.4b Empat hook psikologi (setiap hook mesti guna sekurang-kurangnya satu)
+| Hook | Maksud | Contoh |
+|---|---|---|
+| **Curiosity** | buat dia *perlu* tahu lagi | "Satu benda pasal burst Tsaritsa yang orang tak perasan" |
+| **Shock** | benda tak dijangka (visual atau ayat) | nombor damage 70K keluar frame 0 |
+| **Pain** | sebut masalah yang dia rasa | "Takde Mitya? Team korang lemah" |
+| **Contrarian** | cabar apa yang dia percaya | "Tsaritsa bukan DPS terbaik… kalau main macam ni" |
+
 ### 4.5 Text hook (tulisan atas skrin)
 - Ada pada **frame 0** — jangan animasi masuk perlahan; orang baca lebih cepat dari dengar.
 - **3–7 perkataan, maksimum 2 baris.** Pecah baris ikut frasa (jangan pisah perkataan yang dibaca
@@ -113,6 +121,37 @@ benda nombor satu yang perlu dibaiki. Peraturan ni dari 12 video masterclass hoo
 - **Satu sumber bacaan sahaja masa hook:** tiada subtitle semasa text hook (subtitle mula selepas
   hook habis). Visual masalah (cth. pangkah merah) mesti muncul **bawah 1 saat**.
 
+### 4.5b Padankan jangkaan dulu, lepas tu bagi lebih
+Apa yang dijanji oleh text hook / cover / caption mesti **terus** disampaikan dalam saat pertama
+(MrBeast: "assure them that what they clicked on is what they're getting"). Jangan mula cerita
+benda lain. Lepas jangkaan dipenuhi, beri bonus ("…dan ada satu lagi trick").
+
+### 4.5c Visual hook & kejutan (tanpa perlu faham bahasa)
+Frame pertama sebaiknya ada **gerakan atau benda yang membesar/berubah** (MrBeast: coklat makin
+besar). Untuk Genshin: nombor damage naik, burst meletup, pangkah merah, ikon bertukar. Visual
+yang faham tanpa suara = audience lebih luas.
+
+### 4.5d Bridge hook (hook mini di tengah video)
+Setiap peralihan bahagian perlu satu ayat yang buka rasa ingin tahu untuk bahagian seterusnya,
+supaya retention tak jatuh di tengah. Contoh:
+- "Tapi mode DPS dia lagi gila."
+- "Masalahnya, ramai orang terlepas satu benda ni."
+- "Siapa rasa dapat damage lebih besar? Tengok."
+- Soalan perbandingan: "Team A ke team B yang menang?" (jawapan selepas itu)
+
+### 4.5e Ritma visual
+Jangan biar muka bercakap lebih ~3 saat tanpa perubahan visual (cut, punch-in, kad, B-roll,
+nombor). 10 saat talking head tanpa cut = orang bosan. Simpan **payoff di hujung** (cheat
+sheet, jawapan perbandingan) supaya orang tengok sampai habis.
+
+### 4.5f Uji hook (hook menentukan segalanya)
+Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi (0:1) ke 9:1.
+- Setiap video: **rekod 2–3 versi ayat hook** (klip 1 sahaja), pilih yang paling lulus checklist.
+- Sebelum post: tunjuk 10 saat pertama kepada beberapa orang (atau minta Claude audit dengan skill
+  `hook-check`) dan biar mereka "roast" — betulkan apa-apa yang buat mereka bosan.
+- Video yang flop sebab hook boleh dipotong semula dengan hook lain untuk post seterusnya
+  (bukan untuk deliverable campaign yang dah diluluskan tanpa kebenaran developer).
+
 ### 4.6 Checklist hook (wajib sebelum preview)
 - [ ] Context disebut dalam 3 perkataan pertama (suara) dan nampak pada frame 0 (visual + text)
 - [ ] Ada stakes (masalah / untung) — bukan sekadar pengumuman
@@ -120,6 +159,11 @@ benda nombor satu yang perlu dibaiki. Peraturan ni dari 12 video masterclass hoo
 - [ ] Visual masalah/bukti muncul < 1s
 - [ ] Curiosity gap / payoff promise dalam saat 4–8
 - [ ] Sudut baru (bukan hook "perayaan" yang semua orang guna)
+- [ ] Guna sekurang-kurangnya satu hook psikologi (curiosity / shock / pain / contrarian)
+- [ ] Saat pertama terus penuhi janji text hook / cover
+- [ ] Ada bridge hook pada setiap peralihan bahagian, payoff di hujung
+- [ ] Tiada talking head > 3 saat tanpa perubahan visual
+- [ ] 2–3 versi hook dirakam
 
 ### 4.7 CTA komen kata kunci (pilihan)
 "Komen TEAM, aku DM cheat sheet" — komen pendek senang ditulis, naikkan engagement. Hanya guna
