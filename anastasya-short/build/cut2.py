@@ -10,6 +10,7 @@ SPEED, MAXGAP, KEEP, FPS = 1.1, 0.28, 0.12, 60
 sys.path.insert(0, os.path.join(ROOT, "build")); from parts import PARTS, OFFS
 from cut_common import tighten, remap_words
 P = PARTS[PART]
+OFFS = P.get("offs", OFFS)                      # setiap part boleh ada set klip sendiri
 
 tx = json.load(open(os.path.join(MEDIA, "th_tx.json")))
 import numpy as np
@@ -80,6 +81,9 @@ if "--game-only" not in sys.argv:
     fc += "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=9[ao]"
     run(cmd + ["-filter_complex", fc, "-map", "[vo]"] + ENC + ["-crf", "16", "-movflags", "+faststart", os.path.join(out, "face.mp4"),
                "-map", "[ao]", "-c:a", "aac", "-b:a", "192k", os.path.join(out, "voice.m4a")])
+    if P.get("smooth"):                                    # skin smoothing lembut atas muka
+        raw_face = os.path.join(out, "face_raw.mp4"); os.replace(os.path.join(out, "face.mp4"), raw_face)
+        run(["python3", os.path.join(ROOT, "build", "smooth.py"), raw_face, os.path.join(out, "face.mp4"), str(P["smooth"])])
 
 # 2) gameplay B-roll: broll=[(masa_global_mula, saat_dalam_gameplay)] sampai hujung + ekor
 marks = [(0.0 if a is None else rt(a), gs) for a, gs in P["broll"]] + [(dur + 3.5, None)]
