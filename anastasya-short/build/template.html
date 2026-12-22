@@ -325,7 +325,8 @@
       tl.fromTo("#badge", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.hook);
       tl.fromTo("#hk2", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 0);
       tl.fromTo("#hk1", { y: -30 }, { y: 0, duration: 0.25, ease: "power3.out" }, 0);
-      tl.fromTo("#hk3", { scale: 0.85, rotation: -4 }, { scale: 1, rotation: -2, duration: 0.3, ease: "back.out(3)" }, 0.2);
+      if (T.hk3_at) tl.set("#hk3", { opacity: 0 }, 0);           // pil masuk bila perkataan itu disebut
+      tl.fromTo("#hk3", { scale: 0.85, rotation: -4, opacity: 1 }, { scale: 1, rotation: -2, duration: 0.3, ease: "back.out(3)" }, T.hk3_at || 0.2);
       tl.to("#hk2", { scale: 1.04, duration: Math.max(0.2, T.hook - 0.5), ease: "none" }, 0.3);
       tl.to("#hook-in", { opacity: 0, scale: 1.12, duration: 0.14, ease: "power2.in" }, T.hook - 0.15);
 

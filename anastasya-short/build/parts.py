@@ -156,7 +156,8 @@ PARTS = {
              "DPSK": "DPS ke", "16": "16%", "%": "", "3": "tiga", "-3": "-tiga", "Comment": "Komen", "2": "Dua", "1": "Satu"},
         hook=("DAMAGE TSARITSA KECIK?", "541K DAMAGE", "GUNA TRICK LOKAP"),
         hook_dur=3.4,
-        hook_big=True,                             # bayang gelap + teks besar (frame 0 burst putih silau)
+        hook_big=True,
+        hk3_at=g3(1, 3.3),                         # "GUNA TRICK LOKAP" masuk tepat bila "Trick lokap" disebut (hook 2 baris pada frame 0)                             # bayang gelap + teks besar (frame 0 burst putih silau)
         badge=("TSARITSA", "DPS / SUPPORT"),
         nocap=[(g3(1, 0.0), g3(1, 8.5))],              # hook: text + nombor damage je, subtitle masuk pada "Dua mode"
         cta_sub="<b>Siri Tsaritsa</b><br />Part 1–3 di profile",

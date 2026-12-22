@@ -335,7 +335,7 @@ for i, e in enumerate(S.get("hl", [])):
 hl_html = "\n".join(P)
 memes = [{"t": rt(src), "kind": k, "d": d} for src, k, d in S.get("memes", [])]
 game = [{"t": 0 if src is None else rt(src), "mode": m, "focus": fo} for src, m, fo in S.get("game", [(None, "cover", 0.5)])]
-T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game, "hl": HLS}
+T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "memes": memes, "game": game, "hl": HLS, "hk3_at": rt(S["hk3_at"]) if S.get("hk3_at") is not None else None}
 hk = S["hook"]
 T["cta_face"] = WJ["dur_main"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
