@@ -51,6 +51,6 @@ st += [tb, Paragraph("Caption cadangan / Suggested post caption", H2),
        Paragraph("Nota / Notes", H2),
        Paragraph("- Primogem code (LRZB39F4U84F) dalam caption. Dedicated hoyo.link baru untuk video ini diletakkan dalam bio TikTok.<br/>"
                  "- Fakta kit (disahkan dari skrin talent dalam game): Storm Anchor kurangkan Electro RES 15%; Stellar-Conduct tambah 15% Electro RES dan kurangkan Cryo RES 30%. Portrait menyala selepas 2 smack: swap masuk untuk shield + skill refresh. ER 180% (2 Electro) / 250% (Danica satu-satunya Electro).<br/>"
-                 "- Content Angle 3 (Danica): Video 1 cara main (ini), Video 2 build + idle showcase. Caption dibuka dengan frasa \\"Genshin Impact Danica guide\\". Hashtag #Danica #DanicaGuide mengikut carian yang masih naik dalam TikTok Search: genshin impact danica 301K, genshin danica 290K, genshin impact danica guide 52.4K.", B)]
+                 "- Content Angle 3 (Danica): Video 1 cara main (ini), Video 2 build + idle showcase. Caption dibuka dengan frasa \"Genshin Impact Danica guide\". Hashtag #Danica #DanicaGuide mengikut carian yang masih naik dalam TikTok Search: genshin impact danica 301K, genshin danica 290K, genshin impact danica guide 52.4K.", B)]
 doc.build(st)
 print(OUT)
