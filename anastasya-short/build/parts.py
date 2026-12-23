@@ -255,13 +255,13 @@ PARTS = {
                (gd(5, 13.4), 0.6),    # lepas "smack dari luar"
                (gd(7, 11.2), 1.0)],   # lepas "BOOF": nuke slow-mo
         badge=("DANICA", "GAMEPLAY GUIDE"),
-        nocap=[(gd(1, 0.0), gd(1, 8.0))],           # hook je; "SEKALI JE" keluar serentak dengan suara
-        scard_top=880,                             # kad RES SHRED di panel gameplay, bawah badge (tak tindih subtitle)
+        nocap=[(gd(1, 0.0), gd(1, 8.0)), (gd(1, 9.2), gd(1, 11.4))],   # hook; "SEKALI JE" ikut suara; lepas tu kad ganti subtitle
+        scard_top=650,                             # kad RES SHRED duduk tempat subtitle
         cta_sub="<b>Part 2</b>: build Danica<br />follow supaya tak terlepas",
         tags=[(gd(4, 0.0), 2.0, "STEP 1", "TAP E SEKALI"), (gd(5, 0.0), 2.0, "STEP 2", "SWAP KELUAR"),
               (gd(6, 0.0), 2.0, "STEP 3", "SWAP RAHSIA"), (gd(7, 0.0), 2.0, "STEP 4", "BURST")],
         bubbles=[],
-        statcards=[(gd(1, 8.14), ("until", gd(1, 11.4)), "RES SHRED", "-30%", gd(1, 10.6))],   # masuk tepat "Sekali je"
+        statcards=[(gd(1, 9.2), ("until", gd(1, 11.4)), "RES SHRED", "-30%", gd(1, 10.6))],    # ganti "resist musuh turun 30%"
         stickers=[(gd(7, 5.6), 1.8, "ATK NAIK|SATU TEAM", "c-gold", ""),
                   (gd(9, 0.0), 2.6, "PULL|ATAU SIMPAN?", "c-gold", "KOMEN BAWAH"),
                   (gd(9, 12.6), 1.8, "LINK|DI BIO", "c-gold", "")],
