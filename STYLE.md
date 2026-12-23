@@ -194,6 +194,7 @@ V2 pada ~2j: 180 views, purata 19.7s (44%), tonton habis 6.48%, 15 komen, 4 save
 V2 pada ~4j: 390 views (gelombang push KEDUA pada jam ke-4; V1 cuma satu gelombang), 42% purata, tonton habis 7.97%, 25 komen, 6 save.
 V2 pada ~26j: 1,027 views (86.8% For You, 4.2% Search, 4.2% profile), purata 17.4s (39%), tonton habis 7.13%, 87 like (8.5%), 35 komen (3.4% views — CTA "teammate mana takde? komen" sangat berkesan), 3 share, 15 save (1.5%), cuma 2 follower baru (0.2%). Tahan 0:20 = 23%. Lari paling ramai masih 0:01. Purata turun 44%→42%→39% bila FYP tolak ke audiens sejuk; graf jam: puncak ~130/j (jam 1) dan ~150/j (jam 3–4), ~40/j jam 11, ~25/j jam 26.
 Pengajaran V2: komen + save kuat (cheat sheet + CTA soalan) tapi tukar ke follow lemah → kad follow mesti ada sebab nak follow (siri/part seterusnya). Masalah 0:01 kekal → V3 buka terus dengan gameplay + nombor damage, tanpa muka/mukadimah.
+Masa aktif penonton (TikTok Studio → Viewers → Most active times, masa tempatan MYT, data 21 Dis 2026): paling rendah 4–6 pagi, naik dari 8 pagi, tinggi 12 tengah hari–11 malam, PUNCAK 7–8 malam (510). Post 1–2 jam sebelum puncak → 5:30–6 petang.
 Rujukan lama: video 6 saat = 57% pada 0:03. Sasaran: ≥ 65%.
 Pengajaran setakat ni: hook masalah + cheat sheet naikkan tahan tonton (+62%), komen dan save.
 Saat 0–1 masih titik lemah → buang semua mukadimah suara, visual kejutan pada frame 0.
