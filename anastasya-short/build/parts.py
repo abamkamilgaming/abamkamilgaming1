@@ -283,7 +283,7 @@ PARTS = {
              (gd(7, 10.9), "impact-bass-1", 0.45), (gd(7, 10.9), "vine-boom-meme", 0.6), (gd(8, 0.0), "sparkle", 0.35),
              (gd(8, 10.38), "ping", 0.4)],
         # broll: (masa sumber, saat dalam gameplay.mp4[, kelajuan])
-        broll=[(None, 403.0),                                   # mode DPS (E 2 kali): nombor Electro kecik
+        broll=[(None, 399.55),                                  # frame 0: close-up muka Danica (burst), terus masuk mode DPS + nombor
                (gd(1, 8.0), 6.2),                               # "sekali je": anchor jatuh
                (gd(1, 11.4), 128.9),                            # "swap rahsia": close-up muka Danica (burst)
                (gd(4, 0.0), 119.6),                             # step 1: anchor jatuh (pusingan 3)
