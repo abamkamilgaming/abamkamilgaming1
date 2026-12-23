@@ -16,18 +16,23 @@ Sasaran: ~45s (dengan ruang nafas). Post: esok 5:30 petang (puncak penonton 7–
 Senyap 1 saat sebelum mula cakap (elak bunyi mulut terbuka). Muka TAK keluar masa hook:
 suara atas gameplay full screen, muka masuk lepas ayat hook habis (macam V3).
 
-UTAMA — amaran + hasil + curiosity
-- Suara: "Danica. Jangan tekan skill dia dua kali. Sekali je, resist musuh terus turun 30 peratus."
-- Text (frame 0): DANICA GAMEPLAY / JANGAN TEKAN SKILL 2 KALI
+UTAMA — "skill issue" (silap spesifik + punchline + hasil + curiosity)
+- Suara: "Danica. Tekan skill dua kali?" [jeda + meme sound] "Skill issue."
+  "Sekali je, resist musuh turun 30 peratus."
+- Text (frame 0): DANICA: TEKAN 2 KALI? / SKILL ISSUE
 - Frame 0: mode DPS (E ditekan 2 kali), ikon [E][E] + pangkah merah, nombor kecil.
-  ~1.2s: ikon [E] ✓ + anchor jatuh + petak merah "RES -30%".
+  Pada "skill issue": sticker/meme sound. Lepas tu ikon [E] ✓ + anchor jatuh + petak merah "RES -30%".
 - Hold (ayat sambung): "Lepas tu… ada satu swap rahsia yang ramai tak tahu. Empat langkah je."
 
-VERSI A — pain + siri Tsaritsa
+VERSI A — amaran
+- Suara: "Danica. Jangan tekan skill dia dua kali. Sekali je, resist musuh terus turun 30 peratus."
+- Text: DANICA GAMEPLAY / JANGAN TEKAN SKILL 2 KALI
+
+VERSI C — pain + siri Tsaritsa
 - Suara: "Tsaritsa korang lemah? Sebab Danica korang tekan skill dua kali."
 - Text: TSARITSA LEMAH? / SALAH MAIN DANICA
 
-VERSI B — nombor + keyword carian
+VERSI B (simpanan) — nombor + keyword carian
 - Suara: "Danica gameplay, empat langkah je. Langkah tiga paling ramai terlepas."
 - Text: DANICA GAMEPLAY / 4 LANGKAH JE
 
@@ -36,7 +41,7 @@ VERSI B — nombor + keyword carian
 [jeda 1s — anchor jatuh]
 "Dalam team Tsaritsa, resist Cryo dengan Electro musuh turun sampai 30 peratus."
 [NAFAS ~1s — petak merah RES -30%]
-"Tekan dua kali?" [jeda] "…dia masuk mode DPS. Rugi." [meme sound]
+"Tekan dua kali? Dia masuk mode DPS." [jeda] "Skill issue tadi." [meme sound]
 
 ## Klip 3 — STEP 2
 "Step dua. Terus swap keluar."
@@ -71,7 +76,7 @@ VERSI B — nombor + keyword carian
 - Cakap santai, tak laju. Jeda 1 saat lepas setiap ayat bertanda [jeda]: ruang nafas dibuat masa edit,
   tapi jeda semula jadi buat cut lagi kemas.
 - Mata ke kamera; setiap klip mula dan habis dengan muka diam ~1s.
-- Rekod 3 versi hook sebagai klip berasingan (1, 8, 9).
+- Rekod hook UTAMA, A dan C sebagai klip berasingan (1, 8, 9). B simpanan.
 
 ## Caption
 Danica gameplay guide: tekan skill SEKALI je! 4 langkah main Danica dalam team Tsaritsa (Stellar Conduct).
