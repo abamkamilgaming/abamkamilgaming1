@@ -10,6 +10,7 @@ SPEED, MAXGAP, KEEP, FPS = 1.1, 0.28, 0.12, 60
 sys.path.insert(0, os.path.join(ROOT, "build")); from parts import PARTS, OFFS
 from cut_common import tighten, remap_words, add_holds, plen
 P = PARTS[PART]
+SPEED = P.get("speed", SPEED)
 OFFS = P.get("offs", OFFS)                      # setiap part boleh ada set klip sendiri
 
 tx = json.load(open(os.path.join(MEDIA, "th_tx.json")))
@@ -21,7 +22,7 @@ def refine(clip, ws):
     x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     hop = 160                                                    # 10 ms
     rms = np.sqrt(np.convolve(x ** 2, np.ones(400) / 400, mode="same")[::hop] + 1e-12)
-    db = 20 * np.log10(rms); thr = np.percentile(db, 97) - 32
+    db = 20 * np.log10(rms); thr = np.percentile(db, 97) - P.get("vad_db", 32)
     voiced = db > thr
     out = []
     for a, b, w in ws:

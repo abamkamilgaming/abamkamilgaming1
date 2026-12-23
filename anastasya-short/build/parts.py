@@ -7,6 +7,8 @@ OFFS = {c: c * 100.0 for c in (1, 3, 4, 5, 6, 7, 8, 9, 10, 11)}   # Video 2: mas
 def g(c, t): return round(OFFS[c] + t, 3)
 OFFS3 = {c: c * 100.0 for c in (1, 2, 3, 4, 5)}   # Video 3: 1 hook, 2 support, 3 DPS, 4 cheat sheet, 5 CTA
 def g3(c, t): return round(OFFS3[c] + t, 3)
+OFFSD = {c: c * 100.0 for c in (1, 4, 5, 6, 7, 8, 9)}   # Danica V1
+def gd(c, t): return round(OFFSD[c] + t, 3)
 
 PARTS = {
     "v1": dict(
@@ -221,5 +223,96 @@ PARTS = {
         music=("tsaritsa", 0, 0.07),
         gold=["tsaritsa", "lokap", "lokap.", "48%", "16%", "crit", "dps", "support", "support.", "crown", "nuke", "burst", "skill",
               "2000", "screenshot", "bio", "air", "teammate", "komen"],
+    ),
+    # ---------------- Danica Video 1: How to Play (media: /home/user/media/danica_v1) ----------------
+    # klip: 1 hook "skill issue", 4 step 1, 5 step 2, 6 step 3, 7 step 4, 8 cheat sheet ER, 9 CTA (2, 3 = hook simpanan)
+    # gameplay.mp4 = support.mp4 (0) + dps.mp4 (+340) + openworld.mp4 (+510)
+    "d1": dict(
+        num=1,
+        offs=OFFSD,
+        speed=1.2,                                 # cakap dalam rakaman agak perlahan: 1.2x supaya tak meleret
+        smooth=0.75,
+        segs=[[gd(1, 2.8), gd(1, 18.0)],                    # hook: "Danica. Tekan skill dua kali? Skill issue. Sekali je..." -> "Empat step je"
+              [gd(4, 0.0), gd(4, 21.7)],                    # step 1
+              [gd(5, 0.0), gd(5, 13.7)],                    # step 2
+              [gd(6, 0.0), gd(6, 18.0)],                    # step 3 (swap rahsia)
+              [gd(7, 1.4), gd(7, 14.9)],                    # step 4 (buang "And")
+              [gd(8, 0.0), gd(8, 11.85)],                   # cheat sheet ER (buang "sekarang")
+              [gd(9, 1.45), gd(9, 15.5)]],                  # CTA (buang "So,")
+        drop=[[gd(4, 4.84), gd(4, 5.0)], [gd(4, 11.48), gd(4, 12.08)], [gd(4, 15.94), gd(4, 16.26)],   # akan / sebanyak / akan
+              [gd(5, 11.14), gd(5, 11.76)], [gd(6, 16.86), gd(6, 17.48)], [gd(9, 13.84), gd(9, 14.06)]],  # akan / akan / ada
+        fix={"Danika": "Danica", "Danika,": "Danica,", "Resisten": "resist", "itu": "tu", "swipe": "swap", "Swipe": "Swap",
+             "berhasil": "rahsia", "tim": "team", "Sariksa,": "Tsaritsa,", "Sariksa": "Tsaritsa", "resistant": "resist",
+             "cryo": "Cryo", "elektro": "Electro", "timid": "teammate", "potret": "portrait", "BOOF,": "BOOF!", "eletro,": "Electro,",
+             "eletro": "Electro", "180": "180%", "250": "250%", "%": "", "2": "dua", "dan": "", "nikah": "Danica", "Primo?": "primo?",
+             "1.": "satu.", "2,": "dua,", "Haaa": "Haa"},
+        hook=("DANICA: TEKAN SKILL", "2 KALI?", "SKILL ISSUE"),
+        hook_big=True,
+        hk3_at=gd(1, 6.58),                        # pil "SKILL ISSUE" masuk tepat bila disebut
+        hook_dur=3.2,
+        holds=[(gd(1, 4.9), 0.5),     # jeda punchline sebelum "Skill issue"
+               (gd(4, 6.2), 0.6),     # lepas "keluarkan anchor": anchor jatuh
+               (gd(4, 12.5), 0.8),    # lepas "30%": petak teks talent
+               (gd(4, 18.0), 0.4),    # sebelum "Haa, skill issue kan?"
+               (gd(5, 13.4), 0.6),    # lepas "smack dari luar"
+               (gd(6, 10.3), 0.8),    # lepas "portrait dia menyala": petak portrait
+               (gd(7, 11.2), 1.0)],   # lepas "BOOF": nuke slow-mo
+        badge=("DANICA", "GAMEPLAY GUIDE"),
+        nocap=[(gd(1, 0.0), gd(1, 11.4))],          # hook + kad RESIST -30% (subtitle tak bertindih)
+        cta_sub="<b>Part 2</b>: build Danica<br />follow supaya tak terlepas",
+        tags=[(gd(4, 0.0), 2.0, "STEP 1", "TAP E SEKALI"), (gd(5, 0.0), 2.0, "STEP 2", "SWAP KELUAR"),
+              (gd(6, 0.0), 2.0, "STEP 3", "SWAP RAHSIA"), (gd(7, 0.0), 2.0, "STEP 4", "BURST")],
+        bubbles=[],
+        statcards=[(gd(1, 9.0), ("until", gd(1, 11.4)), "RESIST MUSUH", "-30%", gd(1, 10.6))],
+        stickers=[(gd(7, 5.6), 1.8, "ATK NAIK|SATU TEAM", "c-gold", ""),
+                  (gd(9, 0.0), 2.6, "PULL|ATAU SIMPAN?", "c-gold", "KOMEN BAWAH"),
+                  (gd(9, 12.6), 1.8, "LINK|DI BIO", "c-gold", "")],
+        scenes=[
+            (gd(8, 0.0), gd(8, 12.3), "list", dict(kicker="Screenshot ni · Danica support", hold=1.2, blurbg=True, stagger=0.35, items=[
+                (None, "ok", "1. Tap E SEKALI", "resist musuh -30%"),
+                (None, "ok", "2. Swap keluar", "Danica smack dari luar"),
+                (None, "ok", "3. Portrait menyala", "swap masuk: shield + skill refresh"),
+                (None, "ok", "4. Burst - swap Tsaritsa", "ATK team naik - nuke"),
+                (gd(8, 0.0), "ok", "ER 180% / 250%", "2 Electro / Danica sorang Electro")])),
+        ],
+        cta_card_at=gd(9, 14.88),
+        tail=1.4,
+        memes=[(gd(1, 6.58), "zoom", 0.9), (gd(4, 19.7), "zoom", 0.8), (gd(7, 10.9), "flash", 0.25), (gd(7, 10.9), "zoom", 1.1)],
+        vfx=[],
+        sfx=[(gd(1, 6.58), "vine-boom-meme", 0.6), (gd(1, 8.14), "whoosh-short", 0.35), (gd(1, 10.6), "pop", 0.45),
+             (gd(1, 11.44), "glitch-1", 0.35), (gd(4, 5.9), "impact-bass-2", 0.4), (gd(4, 19.7), "faaah", 0.45),
+             (gd(5, 10.6), "glitch-1", 0.3), (gd(6, 9.12), "sparkle", 0.4), (gd(7, 3.56), "riser", 0.3), (gd(7, 5.6), "pop", 0.4),
+             (gd(7, 10.9), "impact-bass-1", 0.45), (gd(7, 10.9), "vine-boom-meme", 0.6), (gd(8, 0.0), "sparkle", 0.35),
+             (gd(8, 10.38), "ping", 0.4)],
+        # broll: (masa sumber, saat dalam gameplay.mp4[, kelajuan])
+        broll=[(None, 403.0),                                   # mode DPS (E 2 kali): nombor Electro kecik
+               (gd(1, 8.0), 6.2),                               # "sekali je": anchor jatuh
+               (gd(1, 11.4), 128.9),                            # "swap rahsia": close-up muka Danica (burst)
+               (gd(4, 0.0), 119.6),                             # step 1: anchor jatuh (pusingan 3)
+               (gd(4, 7.9), 538.5),                             # teks talent: RES 30%
+               (gd(4, 13.7), 404.0), (gd(4, 19.6), 406.0),      # mode DPS
+               (gd(5, 0.0), 122.8),                             # swap keluar (Tsaritsa / Alyosha)
+               (gd(5, 7.5), 124.0),                             # smack Electro dari luar
+               (gd(6, 0.0), 8.0, 0.35),                         # smack pusingan 1 (perlahan) ...
+               (gd(6, 7.0), 9.95, 0.35),                        # ... portrait Danica menyala
+               (gd(6, 11.7), 11.0, 0.4),                        # special swap: Danica masuk semula
+               (gd(7, 0.0), 12.0), (gd(7, 5.5), 14.0),          # burst Danica, team ATK naik
+               (gd(7, 8.5), 16.8),                              # swap Tsaritsa: burst
+               (gd(7, 10.9), 24.05, 0.3),                       # nuke 194,433 slow-mo
+               (gd(7, 12.9), 26.0),
+               (gd(8, 0.0), 128.0, 0.4),                        # latar cheat sheet (blur)
+               (gd(9, 0.0), 586.0)],                            # CTA: Danica open world
+        game=[(None, "cover", 0.5), (gd(4, 7.9), "cover", 0.2), (gd(4, 13.7), "cover", 0.5)],
+        hl=[(gd(1, 2.8), ("until", gd(1, 8.0)), 960, 540, 0, "", 1.0),                       # hook full screen (muka masuk pada "Sekali je")
+            (gd(4, 7.9), ("until", gd(4, 13.7)), 370, 322, 45, "RESIST MUSUH -30%", 1.05, (290, 48)),
+            (gd(6, 7.0), ("until", gd(6, 11.7)), 1690, 400, 40, "PORTRAIT MENYALA", 1.8, (150, 40)),
+            (gd(7, 10.9), ("until", gd(7, 12.9)), 860, 300, 0, "", 1.0)],
+        g_game={"preset": "deep-contrast", "intensity": 0.22,
+                "adjust": {"exposure": -0.06, "contrast": 0.06, "highlights": -0.45, "whites": -0.3, "shadows": 0.06,
+                           "vibrance": -0.05, "saturation": -0.16}},
+        avatar="abamkamil_v3",
+        music=("danica", 0, 0.075),
+        gold=["danica", "anchor", "30%", "swap", "portrait", "shield", "burst", "tsaritsa", "tsaritsa,", "nuke", "skill", "180%", "250%",
+              "screenshot", "bio", "komen", "rahsia", "smack", "dps", "issue", "issue.", "electro", "boof!"],
     ),
 }

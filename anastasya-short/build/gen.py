@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART = sys.argv[1]
 S = PARTS[PART]
 WJ = json.load(open(os.path.join(ROOT, "build", f"{PART}_words.json")))
-KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], 1.1
+KEEP, DUR, SPEED = WJ["keep"], WJ["dur"], S.get("speed", 1.1)
 CTA_LEN = 2.8
 
 def rt(src):
