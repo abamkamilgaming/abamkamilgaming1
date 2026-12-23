@@ -356,6 +356,8 @@ T = {"dur": DUR, "total": TOTAL, "hook": HOOK, "cta": CTA, "cuts": WJ["cuts"], "
 hk = S["hook"]
 T["cta_face"] = WJ["dur_main"]
 page = open(os.path.join(ROOT, "build", "template.html")).read()
+if "face_top" in S:   # naik/turunkan framing facecam per part
+    page = page.replace("#face { position: absolute; left: 0; top: -70px;", f"#face {{ position: absolute; left: 0; top: {S['face_top']}px;", 1)
 # stat card: duduk atas dada (bawah dagu) dalam panel muka, tak tutup muka & tak tutup gameplay
 scard_html = ""
 for k, sc in enumerate(S.get("statcards", [])):

@@ -231,6 +231,7 @@ PARTS = {
         num=1,
         offs=OFFSD,
         speed=1.2,                                 # cakap dalam rakaman agak perlahan: 1.2x supaya tak meleret
+        face_top=-115,                             # framing badan naik sikit: subtitle tak tutup dagu
         smooth=0.75,
         segs=[[gd(1, 2.8), gd(1, 18.0)],                    # hook: "Danica. Tekan skill dua kali? Skill issue. Sekali je..." -> "Empat step je"
               [gd(4, 0.0), gd(4, 21.7)],                    # step 1
@@ -251,11 +252,7 @@ PARTS = {
         hk3_at=gd(1, 6.58),                        # pil "SKILL ISSUE" masuk tepat bila disebut
         hook_dur=3.2,
         holds=[(gd(1, 4.9), 0.5),     # jeda punchline sebelum "Skill issue"
-               (gd(4, 6.2), 0.6),     # lepas "keluarkan anchor": anchor jatuh
-               (gd(4, 12.5), 0.8),    # lepas "30%": petak teks talent
-               (gd(4, 18.0), 0.4),    # sebelum "Haa, skill issue kan?"
                (gd(5, 13.4), 0.6),    # lepas "smack dari luar"
-               (gd(6, 10.3), 0.8),    # lepas "portrait dia menyala": petak portrait
                (gd(7, 11.2), 1.0)],   # lepas "BOOF": nuke slow-mo
         badge=("DANICA", "GAMEPLAY GUIDE"),
         nocap=[(gd(1, 0.0), gd(1, 11.4))],          # hook + kad RESIST -30% (subtitle tak bertindih)
@@ -263,13 +260,13 @@ PARTS = {
         tags=[(gd(4, 0.0), 2.0, "STEP 1", "TAP E SEKALI"), (gd(5, 0.0), 2.0, "STEP 2", "SWAP KELUAR"),
               (gd(6, 0.0), 2.0, "STEP 3", "SWAP RAHSIA"), (gd(7, 0.0), 2.0, "STEP 4", "BURST")],
         bubbles=[],
-        statcards=[(gd(1, 9.0), ("until", gd(1, 11.4)), "RESIST MUSUH", "-30%", gd(1, 10.6))],
+        statcards=[(gd(1, 8.14), ("until", gd(1, 11.4)), "RES SHRED", "-30%", gd(1, 10.6))],   # masuk tepat "Sekali je"
         stickers=[(gd(7, 5.6), 1.8, "ATK NAIK|SATU TEAM", "c-gold", ""),
                   (gd(9, 0.0), 2.6, "PULL|ATAU SIMPAN?", "c-gold", "KOMEN BAWAH"),
                   (gd(9, 12.6), 1.8, "LINK|DI BIO", "c-gold", "")],
         scenes=[
             (gd(8, 0.0), gd(8, 12.3), "list", dict(kicker="Screenshot ni · Danica support", hold=1.2, blurbg=True, stagger=0.35, items=[
-                (None, "ok", "1. Tap E SEKALI", "resist musuh -30%"),
+                (None, "ok", "1. Tap E SEKALI", "res shred -30%"),
                 (None, "ok", "2. Swap keluar", "Danica smack dari luar"),
                 (None, "ok", "3. Portrait menyala", "swap masuk: shield + skill refresh"),
                 (None, "ok", "4. Burst - swap Tsaritsa", "ATK team naik - nuke"),
@@ -304,14 +301,14 @@ PARTS = {
                (gd(9, 0.0), 586.0)],                            # CTA: Danica open world
         game=[(None, "cover", 0.5), (gd(4, 7.9), "cover", 0.2), (gd(4, 13.7), "cover", 0.5)],
         hl=[(gd(1, 2.8), ("until", gd(1, 8.0)), 960, 540, 0, "", 1.0),                       # hook full screen (muka masuk pada "Sekali je")
-            (gd(4, 7.9), ("until", gd(4, 13.7)), 370, 322, 45, "RESIST MUSUH -30%", 1.05, (290, 48)),
+            (gd(4, 7.9), ("until", gd(4, 13.7)), 370, 322, 45, "RES SHRED -30%", 1.05, (290, 48)),
             (gd(6, 7.0), ("until", gd(6, 11.7)), 1690, 400, 40, "PORTRAIT MENYALA", 1.8, (150, 40)),
             (gd(7, 10.9), ("until", gd(7, 12.9)), 860, 300, 0, "", 1.0)],
         g_game={"preset": "deep-contrast", "intensity": 0.22,
                 "adjust": {"exposure": -0.06, "contrast": 0.06, "highlights": -0.45, "whites": -0.3, "shadows": 0.06,
                            "vibrance": -0.05, "saturation": -0.16}},
         avatar="abamkamil_v3",
-        music=("danica", 0, 0.075),
+        music=("danica", 0, 0.1),
         gold=["danica", "anchor", "30%", "swap", "portrait", "shield", "burst", "tsaritsa", "tsaritsa,", "nuke", "skill", "180%", "250%",
               "screenshot", "bio", "komen", "rahsia", "smack", "dps", "issue", "issue.", "electro", "boof!"],
     ),
