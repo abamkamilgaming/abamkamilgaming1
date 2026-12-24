@@ -24,7 +24,8 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
         ("vsc", rt(gs(6, 2.4)), rt(gs(6, 4.95)),
          card("sk_card_tsaritsa", "", "l") + '<div class="vs-mid q">?</div>' + card("sk_card_danica", "", "r")),
     ]
-    h = "\n".join(f'      <div id="{i}" class="clip vs" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="18">{x}</div>'
+    bg = f'      <video id="hookbg" class="clip" src="assets/s1/face.mp4" data-start="0" data-duration="{f(HOOK)}" data-track-index="19" muted playsinline></video>\n'
+    h = bg + "\n".join(f'      <div id="{i}" class="clip vs" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="18">{x}</div>'
                   for i, a, b, x in blocks)
     css = f"""
       /* facecam portrait penuh; panel atas tunjuk kepala + dada */
@@ -34,6 +35,8 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       .w.g {{ color: #3db8ff; }}
       /* hook gaya video MLBB lama: 3 baris tengah skrin atas muka penuh */
       #hook.big {{ top: 1010px; height: 520px; }}
+      #hookbg {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 8;
+        filter: blur(34px) brightness(0.55) saturate(1.1); transform: scale(1.15); }}
       #hook.big::before {{ display: none; }}
       #hook.big #hk1 {{ font-size: 96px; color: #fff; -webkit-text-stroke: 9px #000; text-shadow: 0 8px 0 #000; }}
       #hook.big #hk2 {{ font-size: 124px; color: #ffd23f; -webkit-text-stroke: 10px #000; text-shadow: 0 9px 0 #000; }}
@@ -47,10 +50,10 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       .vs-card.l {{ left: 70px; transform: rotate(-6deg); }}
       .vs-card.r {{ left: 610px; transform: rotate(6deg); }}
       .vs-card.c {{ left: 340px; transform: rotate(-3deg); }}
-      #vsh {{ top: 1500px; z-index: 76; }}
-      .vs-card.hl {{ left: 170px; top: 0; width: 290px; height: 350px; transform: rotate(-6deg); border-width: 6px; }}
-      .vs-card.hr {{ left: 620px; top: 0; width: 290px; height: 350px; transform: rotate(6deg); border-width: 6px; }}
-      #vsh .vs-mk.x {{ background: rgba(0,0,0,0.12); }} #vsh .vs-mk {{ font-size: 220px; }} #vsh .vs-mk.ok {{ font-size: 190px; }}
+      #vsh {{ top: 560px; z-index: 76; }}
+      .vs-card.hl {{ left: 28px; top: 0; width: 230px; height: 278px; transform: rotate(-6deg); border-width: 6px; }}
+      .vs-card.hr {{ left: 822px; top: 0; width: 230px; height: 278px; transform: rotate(6deg); border-width: 6px; }}
+      #vsh .vs-mk.x {{ background: rgba(0,0,0,0.12); }} #vsh .vs-mk {{ font-size: 170px; }} #vsh .vs-mk.ok {{ font-size: 150px; }}
       .vs-mk {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
         font-size: 300px; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }}
       .vs-mk.x {{ color: #ff2b2b; background: rgba(0,0,0,0.35); }}
@@ -70,8 +73,8 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       tl.set("#face", {{ top: 0 }}, 0);
       tl.set(["#gamebox", "#seam"], {{ opacity: 0 }}, 0);
       tl.set("#hk3", {{ opacity: 1 }}, 0);
-      tl.fromTo("#facewrap", {{ scale: 1.0 }}, {{ scale: 1.2, duration: 0.7, ease: "power3.out" }}, 0.001);
-      tl.to("#facewrap", {{ scale: 1.26, duration: Math.max(0.3, T.hook - 0.75), ease: "none" }}, 0.71);
+      tl.fromTo("#facewrap", {{ scale: 0.8 }}, {{ scale: 0.88, duration: 0.7, ease: "power3.out" }}, 0.001);
+      tl.to("#facewrap", {{ scale: 0.91, duration: Math.max(0.3, T.hook - 0.75), ease: "none" }}, 0.71);
       tl.set("#facebox", {{ height: 780 }}, T.hook);
       tl.set("#face", {{ top: {FACE_TOP} }}, T.hook);
       tl.set("#facewrap", {{ scale: 1.0 }}, T.hook);
