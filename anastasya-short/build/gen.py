@@ -42,6 +42,7 @@ def esc(t): return html.escape(t)
 FIX = S.get("fix", {})
 GOLD = set(S.get("gold", [])) | {"genshin", "follow", "build"}
 CFIX = S.get("cta_fix", {})
+PURPLE = set(S.get("purple", []))         # kata kunci warna ungu (cth. elemen Stellar)
 words = []
 for item in WJ["words"]:
     w, s, e = item[:3]
@@ -76,7 +77,7 @@ if caps: caps[-1]["e"] = round(min(caps[-1]["e"] + 0.3, CTA), 3)
 def clean(w): return re.sub(r"[^\w]", "", w.lower())
 P = []
 for i, c in enumerate(caps):
-    spans = "".join(f'<span class="w{" g" if clean(w) in GOLD else ""}">{esc(w.strip(",.").upper())}</span>' for w in c["w"])
+    spans = "".join(f'<span class="w{" p" if clean(w) in PURPLE else " g" if clean(w) in GOLD else ""}">{esc(w.strip(",.").upper())}</span>' for w in c["w"])
     P.append(f'        <div id="cap-{i}" class="clip cap" data-start="{f(c["s"])}" data-duration="{f(max(0.1, c["e"] - c["s"]))}">'
              f'<div class="cap-in">{spans}</div></div>')
 cap_html = "\n".join(P)

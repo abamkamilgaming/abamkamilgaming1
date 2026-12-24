@@ -30,6 +30,7 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
     css = f"""
       /* facecam portrait penuh; panel atas tunjuk kepala + dada */
       #face {{ top: {FACE_TOP}px; height: 1920px; }}
+      .w.p {{ color: #b06cff; }}
       #facewrap {{ transform-origin: 50% 32%; }}
       /* subtitle gaya ChawnDo: kata kunci biru */
       .w.g {{ color: #3db8ff; }}
@@ -114,7 +115,7 @@ S1 = dict(
           [gs(6, 0.95), gs(6, 10.4)]],               # CTA
     drop=[[gs(5, 16.15), gs(5, 18.62)]],             # "for the next patch to pull for her": tarikh rerun belum disahkan
     fix={"Saritsa": "Tsaritsa", "Saritza": "Tsaritsa", "Syriza": "Tsaritsa", "Danika": "Danica", "Nika?": "Danica?", "Nika": "Danica",
-         "eletro.": "Electro.", "eletro": "Electro", "cryo": "Cryo", "resistor": "resistance", "Archon": "Archon", "the": "the"},
+         "eletro.": "Electro.", "eletro": "Electro", "cryo": "Cryo", "resistor": "resistance", "Archon": "Archon", "the": "the", "other": "Stellar"},   # caption: "Most Stellar teams" (user minta)
     fix_src={},
     hook=("3 REASONS TO", "SKIP TSARITSA", "& PULL DANICA"),
     hook_big=True,
@@ -169,5 +170,6 @@ S1 = dict(
     music=("danica", 0, 0.12),
     gold=["danica", "danica?", "tsaritsa", "healer", "healer.", "sustain", "sustain.", "shield", "shield.", "portrait", "cryo", "electro",
           "electro.", "30%", "30%.", "huge", "burst", "attack", "easy", "archon", "archon.", "rerun", "rerun.", "comments", "comments.", "follow", "build"],
+    purple=["stellar"],
     extra=_extra,
 )
