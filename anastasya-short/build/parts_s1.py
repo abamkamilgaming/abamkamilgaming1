@@ -104,11 +104,11 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
 S1 = dict(
     num=1,
     offs=OFFSS,
-    speed=1.1,
+    speed=1.15,                                    # padat: sasaran ~54s
     smooth=0.6,
     segs=[[gs(1, 1.56), gs(1, 6.1)],                 # hook: terus "3 reasons…" (buang "Here's": tiada mukadimah)
           [gs(2, 0.95), gs(2, 5.3)],                 # hold: "But only if one of these sounds like you."
-          [gs(3, 0.0), gs(3, 17.6)],                 # reason 1 (buang "I gotta tell you, it's really good")
+          [gs(3, 0.0), gs(3, 14.4)],                 # reason 1 (buang "And her shield is surprisingly good man…")
           [gs(4, 1.0), gs(4, 20.4)],                 # reason 2
           [gs(5, 1.6), gs(5, 19.3)],                 # reason 3
           [gs(6, 0.95), gs(6, 10.4)]],               # CTA
@@ -148,7 +148,6 @@ S1 = dict(
            (gs(3, 6.4), 11.0, 0.5),                  # "Danica gives you a shield": special swap
            (gs(3, 9.0), 9.95, 0.35),                 # portrait menyala (petak)
            (gs(3, 12.2), 11.0, 0.4),                 # swap masuk: shield
-           (gs(3, 15.4), 12.6),                      # "surprisingly good"
            (gs(4, 0.0), 16.8),                       # "main DPS Cryo or Electro": burst Tsaritsa
            (gs(4, 6.4), 6.2),                        # tap skill sekali: anchor
            (gs(4, 8.28), 538.5),                     # teks talent: RES 30%
