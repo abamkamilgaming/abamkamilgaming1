@@ -1,6 +1,6 @@
 # EN Video 1: "3 reasons to skip Tsaritsa and pull Danica"
 
-Talking head, simple English, about 35–40s. Hook format comes from the old MLBB video
+Talking head, simple English, about 40–45s. Hook format comes from the old MLBB video
 ("4 berita baik", 922.8K views): walk toward the camera, hold up the fingers, text hook on frame 0.
 Facts only from what our own footage shows (talent screen, shield, off-field smacks).
 
@@ -26,12 +26,17 @@ Tap her skill one time. Enemy Cryo and Electro RES go down by 30 percent.
 Her burst gives your whole team more attack."
 - B-roll: talent screen (red box "RES SHRED -30%"), Danica's burst, "TEAM ATK UP" sticker.
 
-## Reason 3 (about 27–34s): easy to play
+## Reason 3 (about 27–38s): easy to play + Tsaritsa will rerun
 "Reason three. She is super easy.
-Tap E once. Swap out. She hits from off-field every time your team attacks."
-- B-roll: tap E, then pink numbers while someone else is on field.
+Tap E once. Swap out. She hits from off-field every time your team attacks.
+Plus, Tsaritsa is the Cryo Archon. Archons always come back for a rerun.
+So no worries, my friend. You'll get another chance."
+- B-roll: tap E, then pink numbers while someone else is on field. At "Plus": Tsaritsa banner/splash
+  with the text `RERUN LATER` and a 😉 sticker.
+- Fact note: "soon" was left out on purpose. We don't know the rerun date, but every Archon so far
+  has had a rerun.
 
-## CTA (about 34–40s)
+## CTA (about 38–44s)
 "So… Tsaritsa or Danica? Tell me in the comments.
 Follow for the Danica build."
 - Pinned comment / caption: Primogem code LRZB39F4U84F, download link in bio.
