@@ -14,6 +14,8 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
         m = {"x": '<div class="vs-mk x">&#10005;</div>', "ok": '<div class="vs-mk ok">&#10003;</div>'}.get(mark, "")
         return f'<div class="vs-card {cls}"><img src="assets/img/{img}.png" alt="" />{m}</div>'
     blocks = [  # (id, t0, t1, inner)
+        ("vsh", 0.0, HOOK,                         # hook: watak Genshin nampak dari frame 0 (familiarity)
+         card("sk_card_tsaritsa", "x", "hl") + card("sk_card_danica", "ok", "hr")),
         ("vsa", rt(gs(2, 0.95)), rt(gs(3, 0.0)),
          card("sk_card_tsaritsa", "x", "l") + '<div class="vs-mid">VS</div>' + card("sk_card_danica", "ok", "r")
          + '<div class="vs-lab l">LATER</div><div class="vs-lab r">PULL</div>'),
@@ -45,6 +47,10 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       .vs-card.l {{ left: 70px; transform: rotate(-6deg); }}
       .vs-card.r {{ left: 610px; transform: rotate(6deg); }}
       .vs-card.c {{ left: 340px; transform: rotate(-3deg); }}
+      #vsh {{ top: 1500px; z-index: 76; }}
+      .vs-card.hl {{ left: 170px; top: 0; width: 290px; height: 350px; transform: rotate(-6deg); border-width: 6px; }}
+      .vs-card.hr {{ left: 620px; top: 0; width: 290px; height: 350px; transform: rotate(6deg); border-width: 6px; }}
+      #vsh .vs-mk.x {{ background: rgba(0,0,0,0.12); }} #vsh .vs-mk {{ font-size: 220px; }} #vsh .vs-mk.ok {{ font-size: 190px; }}
       .vs-mk {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
         font-size: 300px; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }}
       .vs-mk.x {{ color: #ff2b2b; background: rgba(0,0,0,0.35); }}
@@ -71,7 +77,11 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       tl.set("#facewrap", {{ scale: 1.0 }}, T.hook);
       tl.set(["#gamebox", "#seam"], {{ opacity: 1 }}, T.hook);
       // ---- kad watak ----
-      document.querySelectorAll(".vs").forEach((el) => {{
+      // kad hook: dah ada pada frame 0, cuma goyang sikit (tiada animasi masuk)
+      tl.fromTo("#vsh .vs-card.hl", {{ rotation: -6 }}, {{ rotation: -9, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }}, 0);
+      tl.fromTo("#vsh .vs-card.hr", {{ rotation: 6 }}, {{ rotation: 9, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }}, 0);
+      tl.to("#vsh", {{ opacity: 0, duration: 0.12 }}, T.hook - 0.15);
+      document.querySelectorAll(".vs:not(#vsh)").forEach((el) => {{
         const s = +el.dataset.start, d = +el.dataset.duration;
         const L = el.querySelector(".vs-card.l"), R = el.querySelector(".vs-card.r"), C = el.querySelector(".vs-card.c");
         if (L) tl.fromTo(L, {{ x: -520, rotation: -20 }}, {{ x: 0, rotation: -6, duration: 0.32, ease: "back.out(1.6)" }}, s);
