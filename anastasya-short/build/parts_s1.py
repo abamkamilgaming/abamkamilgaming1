@@ -34,13 +34,13 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       /* subtitle gaya ChawnDo: kata kunci biru */
       .w.g {{ color: #3db8ff; }}
       /* hook gaya video MLBB lama: 3 baris tengah skrin atas muka penuh */
-      #hook.big {{ top: 1010px; height: 520px; }}
+      #hook.big {{ top: 1010px; height: 520px; left: 30px; right: 150px; }}   /* elak button kanan TikTok */
       #hookbg {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 8;
         filter: blur(34px) brightness(0.55) saturate(1.1); transform: scale(1.15); }}
       #hook.big::before {{ display: none; }}
-      #hook.big #hk1 {{ font-size: 96px; color: #fff; -webkit-text-stroke: 9px #000; text-shadow: 0 8px 0 #000; }}
-      #hook.big #hk2 {{ font-size: 124px; color: #ffd23f; -webkit-text-stroke: 10px #000; text-shadow: 0 9px 0 #000; }}
-      #hook.big #hk3 {{ font-size: 112px; color: #b06cff; background: none; padding: 0; box-shadow: none; border-radius: 0;
+      #hook.big #hk1 {{ font-size: 84px; color: #fff; -webkit-text-stroke: 9px #000; text-shadow: 0 8px 0 #000; }}
+      #hook.big #hk2 {{ font-size: 104px; color: #ffd23f; -webkit-text-stroke: 10px #000; text-shadow: 0 9px 0 #000; }}
+      #hook.big #hk3 {{ font-size: 96px; color: #b06cff; background: none; padding: 0; box-shadow: none; border-radius: 0;
         -webkit-text-stroke: 10px #000; text-shadow: 0 9px 0 #000; transform: none; }}
       /* kad watak (gaya ChawnDo) dalam panel gameplay */
       .vs {{ position: absolute; left: 0; right: 0; top: 860px; height: 760px; z-index: 70; }}
@@ -52,7 +52,7 @@ def _extra(rt, f, esc, T, HOOK, CTA, TOTAL):
       .vs-card.c {{ left: 340px; transform: rotate(-3deg); }}
       #vsh {{ top: 560px; z-index: 76; }}
       .vs-card.hl {{ left: 28px; top: 0; width: 230px; height: 278px; transform: rotate(-6deg); border-width: 6px; }}
-      .vs-card.hr {{ left: 822px; top: 0; width: 230px; height: 278px; transform: rotate(6deg); border-width: 6px; }}
+      .vs-card.hr {{ left: 790px; top: 0; width: 230px; height: 278px; transform: rotate(6deg); border-width: 6px; }}
       #vsh .vs-mk.x {{ background: rgba(0,0,0,0.12); }} #vsh .vs-mk {{ font-size: 170px; }} #vsh .vs-mk.ok {{ font-size: 150px; }}
       .vs-mk {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display);
         font-size: 300px; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }}
