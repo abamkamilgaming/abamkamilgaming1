@@ -314,3 +314,6 @@ PARTS = {
               "screenshot", "bio", "komen", "rahsia", "smack", "dps", "issue", "issue.", "electro", "boof!"],
     ),
 }
+
+from parts_s1 import S1   # EN Video 1 (skip Tsaritsa, pull Danica)
+PARTS["s1"] = S1

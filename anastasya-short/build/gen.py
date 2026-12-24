@@ -368,6 +368,11 @@ for k, sc in enumerate(S.get("statcards", [])):
     pop = rt(sc[4]) if len(sc) > 4 else t0
     scard_html += (f'      <div id="scd-{k}" class="clip scard" data-start="{f(t0)}" data-duration="{f(t1 - t0)}" data-pop="{f(pop)}" data-track-index="9">'
                    f'<div class="sc-in"><span class="sc-lab">{esc(lab)}</span><span class="sc-val">{esc(val)}</span></div></div>\n')
+# extra: fungsi per part -> (html, css, js) untuk grafik khas (cth. kad watak gaya ChawnDo, hook muka penuh)
+if S.get("extra"):
+    _xh, _xc, _xj = S["extra"](rt=rt, f=f, esc=esc, T=T, HOOK=HOOK, CTA=CTA, TOTAL=TOTAL)
+    page = page.replace("{{TAGS}}", _xh + "\n{{TAGS}}", 1).replace("    </style>", _xc + "\n    </style>", 1)
+    page = page.replace("      window.__timelines = window.__timelines || {};", _xj + "\n      window.__timelines = window.__timelines || {};", 1)
 for k, v in {"{{TOTAL}}": f(TOTAL), "{{DUR}}": f(DUR), "{{PART}}": PART, "{{PNUM}}": str(S["num"]),
 
              "{{G_FACE}}": attr(G_FACE), "{{G_GAME}}": attr(G_GAME), "{{VFX}}": vfx_html, "{{HOOK_DUR}}": f(HOOK), "{{HOOK_CLS}}": " big" if S.get("hook_big") else "",
