@@ -162,6 +162,23 @@ Jangan biar muka bercakap lebih ~3 saat tanpa perubahan visual (cut, punch-in, k
 nombor). 10 saat talking head tanpa cut = orang bosan. Simpan **payoff di hujung** (cheat
 sheet, jawapan perbandingan) supaya orang tengok sampai habis.
 
+### 4.5e2 Satu fokus setiap masa (WAJIB, semua bahagian video)
+Sumber: feedback kawan user (25 Dis 2026) + banding ChawnDo + data EN V1 (lari 0:01). Mata orang
+yang scroll mesti nampak **satu benda je pada satu masa**. Terlalu banyak benda serentak = mata
+keliru = scroll. Kalau dia lepas 3 saat pertama, dia akan tengok lebih lama.
+- Contoh salah (EN V1 frame 0): 7 benda serentak: muka zoom, background blur, text 3 baris dalam
+  3 warna, 2 kad watak.
+- **Hook (frame 0):** satu text je, maksimum 4–5 perkataan, satu warna + satu perkataan highlight
+  (cth. "**SKIP** TSARITSA?"). Kad watak / imej keluar **selepas** text, ikut perkataan yang disebut,
+  bukan serentak.
+- **Subtitle:** 1–2 perkataan setiap kali, satu warna (kata kunci boleh highlight).
+- **Sticker / kad / kotak highlight:** bila satu keluar, subtitle hilang dulu. Tiada dua text atas
+  skrin serentak.
+- **Tiada badge / label tetap** sepanjang video (cth. "DANICA OR TSARITSA?").
+- Visual bawah tukar setiap 2–3 saat, tapi satu visual sahaja pada satu masa.
+- Semak setiap snapshot: kira benda yang bersaing untuk mata. Lebih dari 2 (muka + satu benda) =
+  buang atau jarakkan masa.
+
 ### 4.5f Uji hook (hook menentukan segalanya)
 Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi (0:1) ke 9:1.
 - Setiap video: **rekod 2–3 versi ayat hook** (klip 1 sahaja), pilih yang paling lulus checklist.
@@ -182,6 +199,7 @@ Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi
 - [ ] Saat pertama terus penuhi janji text hook / cover
 - [ ] Ada bridge hook pada setiap peralihan bahagian, payoff di hujung
 - [ ] Tiada talking head > 3 saat tanpa perubahan visual
+- [ ] Satu fokus setiap masa (4.5e2): frame 0 satu text ≤5 perkataan, tiada dua text serentak, tiada badge tetap
 - [ ] 2–3 versi hook dirakam
 
 ### 4.6b Data akaun sendiri (kemas kini setiap video)
