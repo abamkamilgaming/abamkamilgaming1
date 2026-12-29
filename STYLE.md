@@ -178,6 +178,17 @@ keliru = scroll. Kalau dia lepas 3 saat pertama, dia akan tengok lebih lama.
 - Visual bawah tukar setiap 2–3 saat, tapi satu visual sahaja pada satu masa.
 - Semak setiap snapshot: kira benda yang bersaing untuk mata. Lebih dari 2 (muka + satu benda) =
   buang atau jarakkan masa.
+- Contoh betul (video rujukan Genshin BM/Indonesia, "Bang, mending ambil… atau…", 29 Dis 2026):
+  1. **Hook satu perkataan, bergilir dengan imej:** frame 0 muka sahaja → "BANG" → "MENDING" →
+     "AMBIL" (satu perkataan besar putih di tengah setiap kali) → perkataan hilang, diganti imej
+     senjata/watak masa disebut → "ATAU" → imej lain. Text dan imej tak pernah serentak.
+  2. **Skrin penuh bergilir, bukan split screen:** muka penuh ↔ gameplay/splash art penuh. Setiap
+     visual satu label sahaja (cth. "Anastasya with Signature"). Split screen hanya bila perlu
+     (cth. muka bereaksi pada gameplay).
+  3. **Subtitle kecil & nipis di bawah** selepas hook; text besar hanya untuk 2–3 ayat penting
+     (cth. "KEJAR FLEKSIBILITAS PARTY LU!!"), supaya bila keluar orang perasan.
+  4. **Rakaman: background polos + baju polos** (dinding satu warna, baju satu warna, mic).
+     Elak bingkai/hiasan dan baju bercorak di belakang text — skrin nampak sibuk.
 
 ### 4.5f Uji hook (hook menentukan segalanya)
 Contoh data: iklan sama 90 saat, cuma 5 saat pertama ditukar → hasil dari rugi (0:1) ke 9:1.
