@@ -135,7 +135,9 @@ sfx = [(0.0, "impact-bass-1", 0.45)]
 for a, b, k, *_ in VIS: sfx.append((a - 0.04, "whoosh-short", 0.35))
 for a, b, _ in REACT: sfx.append((a - 0.03, "whoosh-short", 0.2))
 for a, b, ln, cls in TXT: sfx.append((a, "pop", 0.45))
-sfx += [(at("10", 1), "vine-boom-meme", 0.5), (at("ha"), "faaah", 0.0), (at("buff"), "glitch-1", 0.4), (at("komen"), "notification", 0.45)]
+sfx += [(at("10", 1), "vine-boom-meme", 0.5), (at("ha"), "faaah", 0.0), (at("buff"), "glitch-1", 0.4), (at("komen"), "notification", 0.45),
+        (at("meletup"), "faaah", 0.55),                                   # AOE 560%
+        (T_SIG := at("signature", 3), "ping", 0.6), (at("lionfang", 2), "ping", 0.6)]   # kotak Torrents / Lionfang
 sfx = [s for s in sfx if s[2] > 0]
 def sdur(n): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                           os.path.join(ROOT, "assets", "sfx", n + ".mp3")], capture_output=True, text=True).stdout)
@@ -210,10 +212,10 @@ PAGE = f"""<!doctype html>
       .credit {{ position: absolute; left: 36px; top: 190px; z-index: 60; }}
       .credit span {{ display: inline-block; font: 700 28px Montserrat, sans-serif; color: #fff; padding: 8px 18px; border-radius: 12px;
         background: rgba(0,0,0,0.55); }}
-      #pov {{ position: absolute; left: 40px; right: 150px; top: 230px; z-index: 70; text-align: center; }}
-      #pov .p1 {{ display: block; font: 900 64px Montserrat, sans-serif; color: #fff; line-height: 1.1;
+      #pov {{ position: absolute; left: 70px; right: 170px; top: 1120px; z-index: 70; text-align: center; }}
+      #pov .p1 {{ display: block; font: 900 58px Montserrat, sans-serif; color: #fff; line-height: 1.1;
         text-shadow: 0 5px 0 #000, 0 0 24px rgba(0,0,0,0.8); -webkit-text-stroke: 3px #000; paint-order: stroke fill; }}
-      #pov .p2 {{ display: block; font: 900 64px Montserrat, sans-serif; color: #fff; line-height: 1.1; margin-top: 6px;
+      #pov .p2 {{ display: block; font: 900 58px Montserrat, sans-serif; color: #fff; line-height: 1.1; margin-top: 6px;
         text-shadow: 0 5px 0 #000, 0 0 24px rgba(0,0,0,0.8); -webkit-text-stroke: 3px #000; paint-order: stroke fill; }}
       #pov .p2 b {{ color: #ffd23f; }}
       .txt {{ position: absolute; left: 40px; right: 150px; top: 760px; z-index: 70; text-align: center; }}
