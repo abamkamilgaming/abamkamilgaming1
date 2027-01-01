@@ -14,7 +14,7 @@ viewer sendiri tengah fikir.
 |---|---|---|
 | Perangai | Teruja, nak burn primo, sikit blur | Tenang, selamba, ada data |
 | Rupa | **Pakai topi** + baju polos warna A | Tanpa topi + baju polos warna B (lain dari A) |
-| Duduk | Sebelah **kiri** frame, pandang **kanan** | Sebelah **kanan** frame, pandang **kiri** |
+| Duduk | Tempat sama, pandang **sikit ke kanan** kamera | Tempat sama, pandang **sikit ke kanan** kamera (editor flip/mirror supaya B pandang kiri) |
 
 ## Skrip penuh
 
@@ -42,16 +42,17 @@ viewer sendiri tengah fikir.
 
 ## Senarai rakaman (ikut urutan, tak payah tukar baju banyak kali)
 
-**Pusingan 1: Watak A** (topi, duduk kiri, pandang kanan)
+**Pusingan 1: Watak A** (topi, pandang sikit ke kanan kamera)
 - #1 (3 versi hook), #3, #9, #12, #14
 - #14 pandang **terus ke kamera** (CTA)
 
-**Pusingan 2: Watak B** (tanpa topi, duduk kanan, pandang kiri)
+**Pusingan 2: Watak B** (tanpa topi, pandang sikit ke kanan kamera; editor mirror)
 - #2, #4, #5, #6, #7, #8, #10, #11, #13
 - #5 hingga #8 jadi VO atas visual, tapi tetap rakam depan kamera (muka boleh diguna sebagai selingan)
 
 **Tips:**
 - Kamera **sama tempat** untuk dua-dua pusingan, paras mata, depan dinding polos.
+- Editor akan **mirror (flip) klip B** supaya A dan B nampak berhadapan. Sebab tu elak baju / background ada tulisan atau logo (akan terbalik).
 - Baju polos, tiada corak. Pencahayaan sama.
 - Jeda 1 saat antara ayat. Kalau tersilap, ulang ayat tu sahaja.
 - Tenaga A tinggi (teruja, gelabah). B rendah dan selamba, itu yang buat kelakar.
