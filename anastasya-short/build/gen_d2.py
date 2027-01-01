@@ -7,6 +7,7 @@ import html, json, os, re, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART, MEDIA = "d2", "/home/user/media/d2"
 WJ = json.load(open(os.path.join(ROOT, "build", "d2_words.json")))
+import sys; sys.path.insert(0, os.path.join(ROOT, "build")); from parts_d2 import D2; SPEED = D2["speed"]
 DUR = WJ["dur"]; TAIL = 1.6; TOTAL = round(DUR + TAIL, 3)
 OUT = os.path.join(ROOT, "assets", PART)
 FIX = {"Ya,": "Weh,", "jam": "", "dan": "", "swipe": "swap", "gunalah": "guna lah", "agar,": "ke,", "cek": "", "omen": "komen!",
@@ -59,16 +60,28 @@ for a, b in (("/home/user/media/dweap/Raw Image/1798774441642.jpeg", "event.jpg"
 # (mula, tamat, jenis, src, sora?)  jenis: vid | img-cover | res
 E = lambda w, n=1: at(w, n, end=True)
 VIS = [
-    (at("signature", 1 + 1), at("cuma"), "vid", vclip("v_torrents_menu3", 309.2, 1.4, focus=0.9, zoom=1.0), True),
-    (at("blazing"), at("r5"), "vid", vclip("v_lion_menu3", 306.6, 2.4, focus=0.9, zoom=1.0), True),
+    (at("signature", 1 + 1), at("10", 1), "vid", vclip("v_torrents_menu4", 309.2, 1.6, focus=1.0, zoom=1.0), True),
+    (at("blazing"), at("r5"), "vid", vclip("v_lion_menu4", 306.6, 2.5, focus=1.0, zoom=1.0), True),
     (at("r5"), E("ni.", 1) + 0.15, "img", f"assets/{PART}/event.jpg", False),
-    (at("off"), at("kau", 5), "vid", vclip("v_lion_off", 63.0, 3.6, focus=0.5, zoom=1.0), True),
+    (at("off"), at("kau", 5), "vid", vclip("v_lion_off", 63.0, 3.9, focus=0.5, zoom=1.0), True),
     (at("kau", 5), E("lah.") + 0.2, "vid", vclip("v_lion_boom", 77.6, 3.2, focus=0.45, zoom=1.0), True),
     (at("kalau", 1), at("habis"), "res", RES, True),
-    (at("dps"), at("support"), "vid", vclip("v_torrents_dps", 214.5, 3.2, focus=0.5, zoom=1.0), True),
+    (at("dps"), at("support"), "vid", vclip("v_torrents_dps", 214.5, 4.8, focus=0.5, zoom=1.0), True),
     (at("support"), E("dah", 4) + 0.15, "vid", vclip("v_lion_support", 41.0, 2.0, focus=0.5, zoom=1.0), True),
     (at("claim"), at("18"), "img", f"assets/{PART}/event.jpg", False),
 ]
+# ---- reaksi A (cutaway senyap, suara B terus jalan) supaya dialog nampak real -------------------
+def rclip(name, clip, src_t, d):
+    p = os.path.join(OUT, f"{name}.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{src_t}", "-t", f"{d + 0.2}", "-i", os.path.join(MEDIA, "keyed", f"{clip}.mp4"),
+                    "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", p], check=True)
+    return f"assets/{PART}/{name}.mp4"
+REACT = []
+for name, clip, src_t, a, b in [("r_fikir", 15, 3.4, at("energy"), at("45.9")),             # tangan kat dagu, "hmm"
+                                ("r_angguk", 15, 9.3, at("guna", 2), at("dps")),           # angguk
+                                ("r_fikir2", 15, 6.0, at("cuma", 2), at("lebih")),          # fikir
+                                ("r_topi", 16, 3.2, at("tapi", 4), at("claim"))]:          # betulkan topi + angguk
+    REACT.append((a, b, rclip(name, clip, src_t, b - a)))
 # ---- text besar (satu fokus): (mula, tamat, baris, kelas) -------------------------------------
 TXT = [
     (at("10", 1), at("ha"), ["10%"], "big"),
@@ -114,7 +127,7 @@ def cap_html(t): return "".join(f'<span class="w{" k" if norm(x).strip("?!.,") i
 seg_start, acc = [], 0.0
 for k in WJ["keep"]:
     L = k[2] if len(k) > 2 else k[1] - k[0]
-    seg_start.append((acc / 1.2, int(k[0] // 100))); acc += L
+    seg_start.append((acc / SPEED, int(k[0] // 100))); acc += L
 lines = []
 for t, c in seg_start:
     if not lines or lines[-1][1] != c: lines.append((round(t, 3), c))
@@ -123,6 +136,7 @@ WHO = json.load(open(os.path.join(MEDIA, "map.json")))
 # ---- SFX ----------------------------------------------------------------------------------------
 sfx = [(0.0, "impact-bass-1", 0.45)]
 for a, b, k, *_ in VIS: sfx.append((a - 0.04, "whoosh-short", 0.35))
+for a, b, _ in REACT: sfx.append((a - 0.03, "whoosh-short", 0.2))
 for a, b, ln, cls in TXT: sfx.append((a, "pop", 0.45))
 sfx += [(at("10", 1), "vine-boom-meme", 0.5), (at("ha"), "faaah", 0.0), (at("buff"), "glitch-1", 0.4), (at("komen"), "notification", 0.45)]
 sfx = [s for s in sfx if s[2] > 0]
@@ -145,10 +159,13 @@ for i, (a, b, k, src, sora) in enumerate(VIS):
     else:
         H.append(f'      <div id="vis-{i}" class="clip vis res" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="{20 + i % 2}">'
                  f'<div class="res-card"><img src="{src}" alt="" /><div class="res-hl" id="rh1"></div><div class="res-hl" id="rh2"></div></div>'
-                 f'<div class="res-note">Ujian creator lain \u2022 Creator Experience Server (beta), angka boleh berubah</div></div>')
+                 f'<div class="res-note">Ujian damage oleh @sorahoshina</div></div>')
     if sora:
         H.append(f'      <div class="clip credit" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="{24 + i % 2}">'
                  f'<span>Footage: YouTube @sorahoshina</span></div>')
+for i, (a, b, src) in enumerate(REACT):
+    H.append(f'      <video id="re-{i}" class="clip vis react" src="{src}" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="{22 + i % 2}" '
+             f'muted playsinline data-color-grading="{attr(G_FACE)}"></video>')
 for i, (a, b, ln, cls) in enumerate(TXT):
     def fs(j, x):
         base = {"big": (150, 62), "lab": (84, 50)}["lab" if "lab" in cls else "big"]
@@ -280,4 +297,5 @@ json.dump({"id": f"anastasya-{PART}", "name": f"anastasya-{PART}", "createdAt": 
 json.dump({"name": f"anastasya-{PART}", "private": True, "type": "module"}, open(os.path.join(pd, "package.json"), "w"), indent=2)
 print(f"{PART}: speech {DUR}s total {TOTAL}s vis {len(VIS)} txt {len(TXT)} caps {len(C)} lines {len(lines)}")
 for a, b, k, src, s in VIS: print(f"  vis {a:6.2f}-{b:6.2f} {k} {src.split('/')[-1]}")
+for a, b, _ in REACT: print(f"  react {a:6.2f}-{b:6.2f}")
 for a, b, ln, c in TXT: print(f"  txt {a:6.2f}-{b:6.2f} {' / '.join(ln)}")
