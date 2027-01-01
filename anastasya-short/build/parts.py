@@ -317,3 +317,6 @@ PARTS = {
 
 from parts_s1 import S1   # EN Video 1 (skip Tsaritsa, pull Danica)
 PARTS["s1"] = S1
+
+from parts_d2 import D2   # Danica Video 2 (skit signature vs Lionfang)
+PARTS["d2"] = D2
