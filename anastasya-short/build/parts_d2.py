@@ -15,7 +15,7 @@ D2 = dict(
           [gs(7, 0.0), gs(7, 5.8)], [gs(16, 0.5), gs(16, 3.15)],   # A: "Oh, paham paham"
               # Kau swap masuk balik, memang meletup lah
           [gs(8, 1.2), gs(8, 12.6)],    # test creator lain: signature 159k, Lionfang 145k damage
-          [gs(9, 0.0), gs(9, 4.5)],     # Habis tu, signature tak guna lah
+          [gs(9, 0.0), gs(9, 4.8)],     # Habis tu, signature tak guna lah
           [gs(10, 2.3), gs(10, 11.8)],  # Guna, tapi kalau main DPS / damage max. Tapi support, Lionfang cukup dah
           [gs(11, 1.1), gs(11, 8.6)],   # Cuma satu: on-field lebih 10 sec, buff dia akan hilang
           [gs(12, 1.1), gs(12, 4.5)],   # ok lah ok lah... primo aku simpan lah

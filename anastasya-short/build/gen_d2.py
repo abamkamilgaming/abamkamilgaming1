@@ -77,10 +77,7 @@ def rclip(name, clip, src_t, d):
                     "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", p], check=True)
     return f"assets/{PART}/{name}.mp4"
 REACT = []
-for name, clip, src_t, a, b in [("r_fikir", 15, 3.4, at("energy"), at("45.9")),             # tangan kat dagu, "hmm"
-                                ("r_angguk", 15, 9.3, at("guna", 2), at("dps")),           # angguk
-                                ("r_fikir2", 15, 6.0, at("cuma", 2), at("lebih")),          # fikir
-                                ("r_topi", 16, 3.2, at("tapi", 4), at("claim"))]:          # betulkan topi + angguk
+for name, clip, src_t, a, b in [("r_fikir", 15, 3.4, at("energy"), at("45.9"))]:            # tangan kat dagu, "hmm" (yang lain user suruh tukar balik ke B)
     REACT.append((a, b, rclip(name, clip, src_t, b - a)))
 # ---- text besar (satu fokus): (mula, tamat, baris, kelas) -------------------------------------
 TXT = [
