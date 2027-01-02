@@ -60,8 +60,8 @@ for a, b in (("/home/user/media/dweap/Raw Image/1798774441642.jpeg", "event.jpg"
 # (mula, tamat, jenis, src, sora?)  jenis: vid | img-cover | res
 E = lambda w, n=1: at(w, n, end=True)
 VIS = [
-    (at("signature", 1 + 1), at("10", 1), "vid", vclip("v_torrents_menu4", 309.2, 1.6, focus=1.0, zoom=1.0), True),
-    (at("blazing"), at("r5"), "vid", vclip("v_lion_menu4", 306.6, 2.5, focus=1.0, zoom=1.0), True),
+    (at("signature", 1 + 1), at("10", 1), "vid", vclip("v_torrents_menu_c", 309.2, 1.6, focus=0.42, zoom=1.0), True),
+    (at("blazing"), at("r5"), "vid", vclip("v_lion_menu_c", 306.6, 2.5, focus=0.45, zoom=1.0), True),
     (at("r5"), E("ni.", 1) + 0.15, "img", f"assets/{PART}/event.jpg", False),
     (at("off"), at("kau", 5), "vid", vclip("v_lion_off", 63.0, 3.9, focus=0.5, zoom=1.0), True),
     (at("kau", 5), E("lah.") + 0.2, "vid", vclip("v_lion_boom", 77.6, 3.2, focus=0.45, zoom=1.0), True),
@@ -81,6 +81,9 @@ for name, clip, src_t, a, b in [("r_fikir", 15, 3.4, at("energy"), at("45.9"))]:
     REACT.append((a, b, rclip(name, clip, src_t, b - a)))
 # ---- text besar (satu fokus): (mula, tamat, baris, kelas) -------------------------------------
 TXT = [
+    # versi bersih: crop menu elak logo YouTube/Twitch + doodle watermark; nama weapon jadi label kita sendiri
+    (at("signature", 1 + 1), at("10", 1), ["TORRENTS OF SPRING", "signature 5\u2605"], "lab"),
+    (at("blazing"), at("r5"), ["BLAZING LIONFANG", "4\u2605 free"], "lab"),
     (at("10", 1), at("ha"), ["10%"], "big"),
     (at("45.9"), at("kau", 3), ["45.9%", "ENERGY RECHARGE"], "big"),
     (at("5", 1), at("atk"), ["5 SAAT", "OFF-FIELD"], "lab"),
@@ -161,7 +164,7 @@ for i, (a, b, k, src, sora) in enumerate(VIS):
                  f'<div class="res-note">Ujian damage oleh @sorahoshina</div></div>')
     if sora:
         H.append(f'      <div class="clip credit" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="{24 + i % 2}">'
-                 f'<span>Footage: YouTube @sorahoshina</span></div>')
+                 f'<span>Gameplay: @sorahoshina</span></div>')
 for i, (a, b, src) in enumerate(REACT):
     H.append(f'      <video id="re-{i}" class="clip vis react" src="{src}" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="{22 + i % 2}" '
              f'muted playsinline data-color-grading="{attr(G_FACE)}"></video>')
